@@ -43,7 +43,26 @@ const socialLinks = [
   },
 ];
 
-const linkClass = "text-[15px] text-ink-soft transition-colors duration-300 hover:text-plum";
+function SocialLinks({ className = "" }) {
+  return (
+    <div className={`gap-2 ${className}`}>
+      {socialLinks.map((s) => (
+        <a
+          key={s.label}
+          href={s.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={s.label}
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-plum/25 text-plum transition-colors duration-300 hover:bg-plum hover:text-cream"
+        >
+          {s.icon}
+        </a>
+      ))}
+    </div>
+  );
+}
+
+const linkClass = "text-ink-soft transition-colors duration-300 hover:text-plum";
 
 export default function Footer() {
   return (
@@ -51,8 +70,8 @@ export default function Footer() {
       <Wave className="-mb-px text-lilac-pale" />
       <div className="bg-lilac-pale pb-32 pt-8 lg:pb-10">
         <div className="shell">
-          <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-            <div>
+          <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-12">
+            <div className="text-center md:text-left">
               <Link href="/" aria-label="Sweetilo home" className="inline-block">
                 <Image
                   src="/sweetilo-logo.png"
@@ -63,68 +82,59 @@ export default function Footer() {
                   className="h-auto w-[200px]"
                 />
               </Link>
-              <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-ink-soft">
+              <p className="mx-auto mt-5 max-w-xs text-[15px] leading-relaxed text-ink-soft md:mx-0">
                 Lahore&apos;s micro-batch homemade bakery. COTHM certified baker, halal certified,
                 100% French butter.
               </p>
             </div>
 
-            <div>
-              <h2 className="text-[15px] font-medium text-ink">Collections</h2>
-              <ul className="mt-4 space-y-3">
-                {CATEGORIES.map((cat) => (
-                  <li key={cat.id}>
-                    <Link href={`/category/${cat.slug}`} className={linkClass}>
-                      {cat.name}
-                    </Link>
+            <div className="flex justify-between gap-3 text-[13px] sm:text-[15px] md:contents">
+              <div>
+                <h2 className="text-sm font-medium text-ink sm:text-[15px]">Collections</h2>
+                <ul className="mt-4 space-y-3">
+                  {CATEGORIES.map((cat) => (
+                    <li key={cat.id}>
+                      <Link href={`/category/${cat.slug}`} className={linkClass}>
+                        {cat.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h2 className="text-sm font-medium text-ink sm:text-[15px]">Sweetilo</h2>
+                <ul className="mt-4 space-y-3">
+                  <li><Link href="/menu" className={linkClass}>Full menu</Link></li>
+                  <li><Link href="/custom-order" className={linkClass}>Custom orders</Link></li>
+                  <li><Link href="/about" className={linkClass}>Our story</Link></li>
+                  <li><Link href="/reviews" className={linkClass}>Reviews</Link></li>
+                </ul>
+              </div>
+
+              <div>
+                <h2 className="text-sm font-medium text-ink sm:text-[15px]">Contact</h2>
+                <ul className="mt-4 space-y-3">
+                  <li className="text-ink-soft">10:00 AM – 1:00 AM daily</li>
+                  <li>
+                    <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                      +92 300 845-SWEET
+                    </a>
                   </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="text-[15px] font-medium text-ink">Sweetilo</h2>
-              <ul className="mt-4 space-y-3">
-                <li><Link href="/menu" className={linkClass}>Full menu</Link></li>
-                <li><Link href="/custom-order" className={linkClass}>Custom orders</Link></li>
-                <li><Link href="/about" className={linkClass}>Our story</Link></li>
-                <li><Link href="/reviews" className={linkClass}>Reviews</Link></li>
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="text-[15px] font-medium text-ink">Contact</h2>
-              <ul className="mt-4 space-y-3">
-                <li className="text-[15px] text-ink-soft">10:00 AM – 1:00 AM daily</li>
-                <li>
-                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                    +92 300 845-SWEET
-                  </a>
-                </li>
-                <li>
-                  <a href="mailto:sweetilo.pk@gmail.com" className={linkClass}>
-                    sweetilo.pk@gmail.com
-                  </a>
-                </li>
-              </ul>
-              <div className="mt-5 flex gap-2">
-                {socialLinks.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.label}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-plum/25 text-plum transition-colors duration-300 hover:bg-plum hover:text-cream"
-                  >
-                    {s.icon}
-                  </a>
-                ))}
+                  <li>
+                    <a href="mailto:sweetilo.pk@gmail.com" className={linkClass}>
+                      sweetilo.pk@gmail.com
+                    </a>
+                  </li>
+                </ul>
+                <SocialLinks className="mt-5 hidden md:flex" />
               </div>
             </div>
+
+            <SocialLinks className="flex justify-center md:hidden" />
           </div>
 
-          <p className="mt-14 border-t border-plum/15 pt-6 text-sm text-ink-soft">
+          <p className="mt-14 border-t border-plum/15 pt-6 text-center text-sm text-ink-soft md:text-left">
             © {new Date().getFullYear()} Sweetilo Homemade Bakery. Made with love in Lahore, Pakistan.
           </p>
         </div>
