@@ -144,7 +144,7 @@ export default function Navbar() {
       </header>
 
       {/* Mobile drawer */}
-      <div className={`fixed inset-0 z-[60] lg:hidden ${menuOpen ? "" : "pointer-events-none"}`} inert={!menuOpen}>
+      <div className={`fixed inset-0 z-[60] overflow-hidden lg:hidden ${menuOpen ? "" : "pointer-events-none"}`} inert={!menuOpen}>
         <div
           aria-hidden="true"
           onClick={() => setMenuOpen(false)}
