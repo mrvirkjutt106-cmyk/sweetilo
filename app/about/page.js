@@ -22,11 +22,11 @@ export default function AboutPage() {
         eyebrow="COTHM certified baker"
         title={<>The Story Behind <em>Sweetilo</em></>}
         image={{
-          src: "/cutouts/lavender-cake-plain.webp",
-          alt: "Lavender drip cake with purple and cream rosettes",
-          width: 827,
-          height: 769,
-          imageClass: "left-1/2 top-[6%] h-auto w-[72%] -translate-x-1/2",
+          src: "/cutouts/chocolate-tower.webp",
+          alt: "Five-tier chocolate cake with ganache rosettes and gold leaf",
+          width: 421,
+          height: 643,
+          imageClass: "bottom-[1%] left-1/2 h-[93%] w-auto -translate-x-1/2",
         }}
       >
         A homemade bakehouse born out of love for genuine craftsmanship and unforgettable sweetness.

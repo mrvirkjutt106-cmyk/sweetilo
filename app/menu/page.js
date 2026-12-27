@@ -10,11 +10,11 @@ export default function MenuPage() {
         eyebrow="Four collections"
         title={<>The Full <em>Menu</em></>}
         image={{
-          src: "/cutouts/cups.webp",
-          alt: "Saffron tres leches in a glass jar, topped with cream and pistachio",
-          width: 509,
-          height: 748,
-          imageClass: "bottom-[4%] left-1/2 h-[88%] w-auto -translate-x-1/2",
+          src: "/cutouts/menu-group.webp",
+          alt: "Ganache cake, chunk cookies, a tres leches cup and a bottle of pistachio milk",
+          width: 932,
+          height: 820,
+          imageClass: "bottom-[1%] left-1/2 h-[95%] w-auto max-w-none -translate-x-1/2",
         }}
       >
         Cakes, cookies, dessert cups and glass bottle milks, made with French butter, Belgian

@@ -252,11 +252,11 @@ export default function ReviewsPage() {
         eyebrow="Customer love"
         title={<>Loved in <em>Every Home</em></>}
         image={{
-          src: "/cutouts/cookies.webp",
-          alt: "Molten chocolate chunk cookie broken in half",
-          width: 792,
-          height: 451,
-          imageClass: "left-1/2 top-[20%] h-auto w-[78%] -translate-x-1/2",
+          src: "/cutouts/cookie-bite.webp",
+          alt: "Chocolate walnut cookie pulled apart, with melted chocolate inside",
+          width: 489,
+          height: 426,
+          imageClass: "left-1/2 top-[9%] h-[76%] w-auto -translate-x-1/2",
         }}
         actions={
           <>

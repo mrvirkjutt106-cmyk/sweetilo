@@ -409,11 +409,11 @@ export default function CustomOrderPage() {
           eyebrow="Made to order"
           title={<>Your Custom <em>Dream Cake</em></>}
           image={{
-            src: "/cutouts/lavender-cake-plain.webp",
-            alt: "Custom lavender drip cake with piped rosettes",
-            width: 827,
-            height: 769,
-            imageClass: "left-1/2 top-[6%] h-auto w-[72%] -translate-x-1/2",
+            src: "/cutouts/wedding-cake.webp",
+            alt: "White tiered cake with fresh roses and gold leaf",
+            width: 349,
+            height: 614,
+            imageClass: "bottom-[1%] left-1/2 h-[93%] w-auto -translate-x-1/2",
           }}
           actions={
             <Link href="/#cake-studio" className="text-link text-plum">
