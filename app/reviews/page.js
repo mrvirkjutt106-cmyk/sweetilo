@@ -419,7 +419,7 @@ export default function ReviewsPage() {
       {/* ── Interactive "Write a Review" Modal ── */}
       {modalOpen && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-ink/50 animate-fade-in">
-          <div className="bg-white rounded-card max-w-lg w-full p-6 sm:p-8 shadow-paper border border-plum/15 relative max-h-[92vh] overflow-y-auto" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Write a review">
+          <div className="bg-white rounded-card max-w-lg w-full p-4 sm:p-8 shadow-paper border border-plum/15 relative max-h-[92vh] overflow-y-auto" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Write a review">
             {/* Close button */}
             <button
               onClick={() => setModalOpen(false)}

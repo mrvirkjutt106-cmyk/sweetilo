@@ -433,7 +433,7 @@ export default function CustomOrderPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              className="bg-white rounded-card border border-plum/15 p-8 sm:p-14 shadow-paper max-w-3xl mx-auto text-center relative overflow-hidden"
+              className="bg-white rounded-card border border-plum/15 p-5 sm:p-14 shadow-paper max-w-3xl mx-auto text-center relative overflow-hidden"
             >
               {/* Background Glow */}
               <div className="absolute -top-20 -right-20 w-64 h-64 bg-lilac-pale rounded-full blur-3xl pointer-events-none" />
@@ -456,7 +456,7 @@ export default function CustomOrderPage() {
               </p>
 
               {/* Quote Reference Card */}
-              <div className="bg-lilac-mist rounded-card p-6 sm:p-8 border border-plum/15 text-left mt-8 max-w-xl mx-auto space-y-4">
+              <div className="bg-lilac-mist rounded-card p-4 sm:p-8 border border-plum/15 text-left mt-8 max-w-xl mx-auto space-y-4">
                 <div className="flex items-center justify-between border-b border-plum/15 pb-3">
                   <div>
                     <span className="text-sm font-medium text-ink-soft ">
@@ -569,7 +569,7 @@ export default function CustomOrderPage() {
               {/* Main Content: Form & Policies */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Left: Form Container */}
-                <div className="lg:col-span-8 bg-white rounded-card border border-plum/15 p-6 sm:p-10 shadow-paper">
+                <div className="lg:col-span-8 bg-white rounded-card border border-plum/15 p-4 sm:p-10 shadow-paper">
                   <div className="border-b border-plum/15 pb-5 mb-8">
                     <div className="flex items-center justify-between">
                       <div>
@@ -964,7 +964,7 @@ export default function CustomOrderPage() {
 
                     {/* ----------------- TERMS & CONDITIONS / ORDER POLICIES SECTION ----------------- */}
                     <div className="pt-6 border-t border-plum/15">
-                      <div className="rounded-card bg-lilac-mist border-2 border-plum/15 p-6 sm:p-8 space-y-6">
+                      <div className="rounded-card bg-lilac-mist border-2 border-plum/15 p-4 sm:p-8 space-y-6">
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 rounded-2xl bg-plum text-white flex items-center justify-center shrink-0 ">
                             <FileText className="w-5 h-5 text-lilac" />
@@ -982,7 +982,7 @@ export default function CustomOrderPage() {
                         {/* Three Structured Policy Cards */}
                         <div className="grid grid-cols-1 gap-4">
                           {/* 1. Advance Notice */}
-                          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-plum/15 flex items-start gap-3.5">
+                          <div className="bg-white rounded-2xl p-3 sm:p-5 border border-plum/15 flex items-start gap-3.5">
                             <div className="w-8 h-8 rounded-2xl bg-lilac-pale text-plum flex items-center justify-center shrink-0 mt-0.5">
                               <Clock className="w-4 h-4 text-plum" />
                             </div>
@@ -1003,7 +1003,7 @@ export default function CustomOrderPage() {
                           </div>
 
                           {/* 2. Payment Requirement */}
-                          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-plum/15 flex items-start gap-3.5">
+                          <div className="bg-white rounded-2xl p-3 sm:p-5 border border-plum/15 flex items-start gap-3.5">
                             <div className="w-8 h-8 rounded-2xl bg-lilac-pale text-plum flex items-center justify-center shrink-0 mt-0.5">
                               <ShieldCheck className="w-4 h-4 text-plum" />
                             </div>
@@ -1024,7 +1024,7 @@ export default function CustomOrderPage() {
                           </div>
 
                           {/* 3. Estimated Pricing Policy */}
-                          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-plum/15 flex items-start gap-3.5">
+                          <div className="bg-white rounded-2xl p-3 sm:p-5 border border-plum/15 flex items-start gap-3.5">
                             <div className="w-8 h-8 rounded-2xl bg-lilac-pale text-plum flex items-center justify-center shrink-0 mt-0.5">
                               <Scale className="w-4 h-4 text-plum" />
                             </div>
@@ -1105,7 +1105,7 @@ export default function CustomOrderPage() {
                 {/* Right: Bespoke Studio Sidebar */}
                 <div className="lg:col-span-4 space-y-6">
                   {/* Baker Consultation Card */}
-                  <div className="bg-white rounded-card p-6 sm:p-7 border border-plum/15 shadow-paper relative overflow-hidden">
+                  <div className="bg-white rounded-card p-4 sm:p-7 border border-plum/15 shadow-paper relative overflow-hidden">
                     <div className="w-12 h-12 rounded-2xl bg-lilac-pale text-plum flex items-center justify-center mb-4">
                       <Award className="w-6 h-6 text-plum" />
                     </div>
@@ -1138,7 +1138,7 @@ export default function CustomOrderPage() {
                   </div>
 
                   {/* 3-Step Process Guide */}
-                  <div className="bg-plum rounded-card p-6 sm:p-7 text-white shadow-paper space-y-4">
+                  <div className="bg-plum rounded-card p-4 sm:p-7 text-white shadow-paper space-y-4">
                     <span className="text-sm font-medium text-lilac">
                       The Sweetilo Journey
                     </span>

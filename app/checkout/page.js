@@ -145,11 +145,11 @@ export default function CheckoutPage() {
   // If order complete modal
   if (orderComplete) {
     return (
-      <div className="min-h-[80vh] py-16 flex items-center justify-center px-4">
+      <div className="min-h-[80vh] py-16 flex items-center justify-center px-2 sm:px-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="max-w-lg w-full bg-white rounded-card p-8 sm:p-10 shadow-paper border border-plum/15 text-center relative overflow-hidden"
+          className="max-w-lg w-full bg-white rounded-card p-5 sm:p-10 shadow-paper border border-plum/15 text-center relative overflow-hidden"
         >
           <div className="w-20 h-20 rounded-full bg-lilac-pale text-plum flex items-center justify-center mx-auto mb-6 ">
             <CheckCircle2 className="w-10 h-10 text-plum" />
@@ -216,7 +216,7 @@ export default function CheckoutPage() {
   // If empty bucket
   if (bucket.length === 0) {
     return (
-      <div className="min-h-[70vh] py-16 flex flex-col items-center justify-center px-4 text-center">
+      <div className="min-h-[70vh] py-16 flex flex-col items-center justify-center px-2 sm:px-4 text-center">
         <div className="w-20 h-20 rounded-full bg-lilac-pale text-plum flex items-center justify-center mb-6">
           <ShoppingBag className="w-10 h-10" />
         </div>
@@ -262,7 +262,7 @@ export default function CheckoutPage() {
           {/* Left Form: Details */}
           <div className="lg:col-span-7 space-y-8">
             {/* Step 1: Customer Contact */}
-            <div className="bg-white rounded-card p-6 sm:p-8 border border-plum/15 space-y-4">
+            <div className="bg-white rounded-card p-4 sm:p-8 border border-plum/15 space-y-4">
               <div className="flex items-center gap-3 pb-3 border-b border-plum/15">
                 <span className="w-7 h-7 rounded-full bg-plum text-white text-sm font-medium flex items-center justify-center">
                   1
@@ -317,7 +317,7 @@ export default function CheckoutPage() {
             </div>
 
             {/* Step 2: Delivery Destination */}
-            <div className="bg-white rounded-card p-6 sm:p-8 border border-plum/15 space-y-4">
+            <div className="bg-white rounded-card p-4 sm:p-8 border border-plum/15 space-y-4">
               <div className="flex items-center gap-3 pb-3 border-b border-plum/15">
                 <span className="w-7 h-7 rounded-full bg-plum text-white text-sm font-medium flex items-center justify-center">
                   2
@@ -362,7 +362,7 @@ export default function CheckoutPage() {
             </div>
 
             {/* Step 3: Delivery Window & Add-ons */}
-            <div className="bg-white rounded-card p-6 sm:p-8 border border-plum/15 space-y-4">
+            <div className="bg-white rounded-card p-4 sm:p-8 border border-plum/15 space-y-4">
               <div className="flex items-center gap-3 pb-3 border-b border-plum/15">
                 <span className="w-7 h-7 rounded-full bg-plum text-white text-sm font-medium flex items-center justify-center">
                   3
@@ -438,7 +438,7 @@ export default function CheckoutPage() {
           {/* Right Summary (Sticky, NO PRICES) */}
           <div className="lg:col-span-5">
             <div className="sticky top-24 space-y-6">
-              <div className="bg-white rounded-card p-6 sm:p-8 border border-plum/15 shadow-paper space-y-5">
+              <div className="bg-white rounded-card p-4 sm:p-8 border border-plum/15 shadow-paper space-y-5">
                 <div className="flex items-center justify-between pb-3 border-b border-plum/15">
                   <h3 className="text-xl font-medium text-ink">
                     Order Summary

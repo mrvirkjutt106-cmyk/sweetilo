@@ -145,7 +145,7 @@ export default function HomePage() {
         <Reveal>
           <SectionHeading lead="Loved" lines={["Across Lahore"]} className="mb-10 lg:mb-14" />
         </Reveal>
-        <div className="hide-scrollbar -mx-3.5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-3.5 pb-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0">
+        <div className="hide-scrollbar -mx-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-2 pb-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0">
           {TESTIMONIALS.map((t, i) => (
             <Reveal
               key={t.author}
