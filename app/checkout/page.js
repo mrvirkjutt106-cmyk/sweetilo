@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { useBucket } from "@/context/BucketContext";
-import { FALLBACK_IMAGE } from "@/lib/site";
+import ProductImage from "@/components/ui/ProductImage";
 
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -455,14 +455,9 @@ export default function CheckoutPage() {
                       key={item.product.id}
                       className="flex items-center gap-3 text-sm"
                     >
-                      <img
-                        src={item.product.image}
-                        alt={item.product.name}
-                        onError={(e) => {
-                          e.currentTarget.src = FALLBACK_IMAGE;
-                        }}
-                        className="w-12 h-12 rounded-2xl object-cover flex-shrink-0"
-                      />
+                      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl">
+                        <ProductImage src={item.product.image} alt={item.product.name} sizes="48px" />
+                      </div>
                       <div className="flex-1">
                         <h4 className="font-medium text-ink line-clamp-1">
                           {item.product.name}

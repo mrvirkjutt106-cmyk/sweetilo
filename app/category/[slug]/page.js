@@ -13,6 +13,11 @@ const IMAGE_CLASS = {
   drinks: "bottom-[2%] left-1/2 h-[92%] w-auto -translate-x-1/2",
 };
 
+// Build the four collection pages ahead of time so they open instantly
+export function generateStaticParams() {
+  return CATEGORIES.map(({ slug }) => ({ slug }));
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const category = CATEGORIES.find((c) => c.slug === slug);

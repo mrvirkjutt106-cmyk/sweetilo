@@ -3,8 +3,7 @@ import "./globals.css";
 import { BucketProvider } from "@/context/BucketContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import BucketSidebar from "@/components/BucketSidebar";
-import NotificationToast from "@/components/NotificationToast";
+import DeferredOverlays from "@/components/DeferredOverlays";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import WhatsAppFAB from "@/components/WhatsAppFAB";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
@@ -44,13 +43,12 @@ export default function RootLayout({ children }) {
       <body className="flex min-h-screen flex-col font-sans">
         <SmoothScrollProvider>
           <BucketProvider>
-            <NotificationToast />
             <Navbar />
             <main className="flex-grow">{children}</main>
             <Footer />
             <WhatsAppFAB />
             <MobileBottomNav />
-            <BucketSidebar />
+            <DeferredOverlays />
           </BucketProvider>
         </SmoothScrollProvider>
       </body>

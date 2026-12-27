@@ -250,7 +250,7 @@ export default function ReviewsPage() {
     <div className="min-h-screen text-ink">
       <PageHero
         eyebrow="Customer love"
-        title={<>Loved in <em>Every Home</em></>}
+        title={<>Loved in <br className="sm:hidden" /><em>Every Home</em></>}
         image={{
           src: "/cutouts/cookie-bite.webp",
           alt: "Chocolate walnut cookie pulled apart, with melted chocolate inside",

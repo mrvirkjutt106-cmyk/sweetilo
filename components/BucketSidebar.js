@@ -15,7 +15,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useBucket } from "@/context/BucketContext";
-import { FALLBACK_IMAGE } from "@/lib/site";
+import ProductImage from "@/components/ui/ProductImage";
 
 
 export default function BucketSidebar() {
@@ -60,7 +60,7 @@ export default function BucketSidebar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="w-screen max-w-md bg-white shadow-paper flex flex-col "
+              className="w-screen min-w-0 max-w-md bg-white shadow-paper flex flex-col"
             >
               {/* Header */}
               <div className="p-6 border-b border-plum/15 flex items-center justify-between bg-lilac-mist">
@@ -119,18 +119,10 @@ export default function BucketSidebar() {
                       className="flex gap-4 p-3.5 rounded-2xl border border-plum/15 bg-lilac-mist hover:bg-white hover:border-plum/15 transition-all "
                     >
                       <div className="relative w-20 h-20 rounded-2xl overflow-hidden flex-shrink-0 bg-lilac-mist ">
-                        <img
-                          src={item.product.image}
-                          alt={item.product.name}
-                          onError={(e) => {
-                            e.currentTarget.src = FALLBACK_IMAGE;
-                          }}
-                          className="w-full h-full object-cover"
-                          loading="lazy"
-                        />
+                        <ProductImage src={item.product.image} alt={item.product.name} sizes="80px" />
                       </div>
 
-                      <div className="flex-1 flex flex-col justify-between">
+                      <div className="min-w-0 flex-1 flex flex-col justify-between">
                         <div>
                           <div className="flex items-start justify-between gap-1">
                             <h4 className="text-sm font-medium text-ink leading-tight">
@@ -149,7 +141,7 @@ export default function BucketSidebar() {
                           </p>
                         </div>
 
-                        <div className="flex items-center justify-between mt-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mt-2">
                           {/* Quantity selector */}
                           <div className="flex items-center border border-plum/15 rounded-2xl bg-white px-1.5 py-0.5 ">
                             <button

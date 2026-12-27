@@ -78,7 +78,7 @@ export default function Footer() {
                   alt="Sweetilo — Baked on Cloud9, delivered to your heart"
                   width={900}
                   height={510}
-                  sizes="220px"
+                  sizes="(min-width: 768px) 165px, 128px"
                   className="h-auto w-[128px] md:w-[165px]"
                 />
               </Link>

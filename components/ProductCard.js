@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { Check, Plus, Star } from "lucide-react";
 import { useBucket } from "@/context/BucketContext";
-import { FALLBACK_IMAGE, formatPrice } from "@/lib/site";
+import ProductImage from "@/components/ui/ProductImage";
+import { formatPrice } from "@/lib/site";
 
 export default function ProductCard({ product }) {
   const { addToBucket } = useBucket();
@@ -18,16 +19,11 @@ export default function ProductCard({ product }) {
   return (
     <article className="group flex h-full flex-col">
       <div className="relative aspect-[4/5] overflow-hidden rounded-fold bg-lilac-pale">
-        <img
-          src={product.image || FALLBACK_IMAGE}
+        <ProductImage
+          src={product.image}
           alt={product.name}
-          onError={(e) => {
-            e.currentTarget.onerror = null;
-            e.currentTarget.src = FALLBACK_IMAGE;
-          }}
-          className="h-full w-full object-cover transition-transform duration-1000 ease-fold group-hover:scale-105"
-          loading="lazy"
-          decoding="async"
+          sizes="(min-width: 1280px) 300px, (min-width: 768px) 32vw, 48vw"
+          className="transition-transform duration-1000 ease-fold group-hover:scale-105"
         />
         {product.badge && (
           <span className="absolute right-3 top-3 max-w-[70%] truncate rounded-full bg-cream px-3 py-1 text-xs font-medium text-plum">

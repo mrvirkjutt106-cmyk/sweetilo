@@ -4,6 +4,9 @@ const nextConfig = {
   // Restrict to specific, verified external image hosts.
   // Never use a wildcard hostname. Constrain to exact paths where possible.
   images: {
+    // Smaller files for browsers that support them, kept for a month once made
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       {
         protocol: 'https',

@@ -89,7 +89,7 @@ export default function Navbar() {
               width={900}
               height={510}
               priority
-              sizes="130px"
+              sizes="(min-width: 1024px) 124px, 106px"
               className="h-[60px] w-auto lg:h-[70px]"
             />
           </Link>
@@ -156,7 +156,7 @@ export default function Navbar() {
           }`}
         >
           <div className="flex items-center justify-between">
-            <Image src="/sweetilo-logo.png" alt="" width={900} height={510} sizes="130px" className="h-[60px] w-auto" />
+            <Image src="/sweetilo-logo.png" alt="" width={900} height={510} sizes="(min-width: 1024px) 124px, 106px" className="h-[60px] w-auto" />
             <button type="button" onClick={() => setMenuOpen(false)} className={iconButton} aria-label="Close menu">
               <X className="h-6 w-6" strokeWidth={1.5} />
             </button>
