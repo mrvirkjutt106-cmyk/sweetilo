@@ -416,7 +416,7 @@ export default function CustomOrderPage() {
             imageClass: "bottom-[1%] left-1/2 h-[93%] w-auto -translate-x-1/2",
           }}
           actions={
-            <Link href="/#cake-studio" className="text-link text-plum">
+            <Link href="/#cake-studio" className="text-link">
               Or price a cake now
             </Link>
           }

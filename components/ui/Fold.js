@@ -1,44 +1,73 @@
 import Image from "next/image";
 
-// Folded-paper scenery shared by the home hero and every page header:
-// a plum petal, the product standing in front of it, and paper sheets that
-// sweep across the bottom.
-export function FoldScene({ src, alt, width, height, imageClass = "", priority = true }) {
+// Folded-paper scenery shared by the home hero and every page header: plum paper
+// that fills the hero edge to edge, the product standing in front of it, and
+// sheets that sweep across the bottom.
+function Paper({ id, viewBox, sheet, edge, fold, className }) {
   return (
-    <div className="relative h-full w-full">
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 800 700"
-        preserveAspectRatio="none"
-        className="absolute inset-0 h-full w-full"
-      >
-        <defs>
-          <linearGradient id="petal" x1="0" y1="0" x2="0.9" y2="1">
-            <stop offset="0" stopColor="#8A52AE" />
-            <stop offset="0.45" stopColor="#5F1C82" />
-            <stop offset="1" stopColor="#3D0757" />
-          </linearGradient>
-          <linearGradient id="petalEdge" x1="0" y1="0" x2="1" y2="0.6">
-            <stop offset="0" stopColor="#E3D2EF" />
-            <stop offset="1" stopColor="#A67CC3" />
-          </linearGradient>
-        </defs>
-        <path d="M800 0H210C70 34-14 170 22 330c42 186 236 300 470 322 130 12 230 0 308-20Z" fill="url(#petalEdge)" />
-        <path d="M800 0H236C100 40 22 174 56 326c40 178 226 286 452 306 124 10 220-2 292-22Z" fill="url(#petal)" />
-      </svg>
-      <Image
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        priority={priority}
-        sizes="(max-width: 1024px) 80vw, 640px"
-        className={`hero-rise absolute drop-shadow-[0_30px_30px_rgba(40,6,56,0.45)] ${imageClass}`}
-      />
-    </div>
+    <svg
+      aria-hidden="true"
+      viewBox={viewBox}
+      preserveAspectRatio="none"
+      className={`absolute inset-0 h-full w-full ${className}`}
+    >
+      <defs>
+        <linearGradient id={`${id}-paper`} x1="0" y1="0" x2="1" y2="0.7">
+          <stop offset="0" stopColor="#500870" />
+          <stop offset="1" stopColor="#3D0757" />
+        </linearGradient>
+        <linearGradient id={`${id}-fold`} x1="0" y1="0" x2="0.8" y2="1">
+          <stop offset="0" stopColor="#8A52AE" />
+          <stop offset="0.5" stopColor="#64238A" />
+          <stop offset="1" stopColor="#42085F" />
+        </linearGradient>
+      </defs>
+      <path d={sheet} fill={`url(#${id}-paper)`} />
+      <path d={edge} fill="#9A6CB8" opacity="0.55" />
+      <path d={fold} fill={`url(#${id}-fold)`} />
+    </svg>
   );
 }
 
+// The fold opens behind the product: on the right on desktop, below the text on phones.
+export function FoldBackdrop() {
+  return (
+    <>
+      <Paper
+        id="wide"
+        className="hidden lg:block"
+        viewBox="0 0 1440 700"
+        sheet="M0 0H1440V700H0Z"
+        edge="M1440 0H850C660 60 560 200 600 370C650 570 880 690 1440 690Z"
+        fold="M1440 0H880C700 66 604 204 640 366C688 556 910 668 1440 672Z"
+      />
+      <Paper
+        id="tall"
+        className="lg:hidden"
+        viewBox="0 0 390 700"
+        sheet="M0 0H390V700H0Z"
+        edge="M390 270C240 290 60 370 18 500C-8 590 40 680 130 700H390Z"
+        fold="M390 288C256 306 84 382 44 506C18 594 70 680 160 700H390Z"
+      />
+    </>
+  );
+}
+
+export function HeroCutout({ src, alt, width, height, imageClass = "", priority = true }) {
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      priority={priority}
+      sizes="(max-width: 1024px) 90vw, 760px"
+      className={`hero-rise absolute drop-shadow-[0_30px_30px_rgba(40,6,56,0.45)] ${imageClass}`}
+    />
+  );
+}
+
+// Paper sheets that sweep across the bottom of a hero.
 export function FoldRibbon({ className = "" }) {
   return (
     <svg

@@ -149,7 +149,7 @@ export default function SignatureCollection() {
       </div>
 
       {/* Swipe row: phones */}
-      <div className="hide-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 md:hidden">
+      <div className="hide-scrollbar -mx-3.5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-3.5 pb-6 md:hidden">
         {ITEMS.map((product, i) => (
           <article
             key={product.id}

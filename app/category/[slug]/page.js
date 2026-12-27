@@ -47,7 +47,7 @@ export default async function CategoryPage({ params }) {
         eyebrow="The collection"
         title={<>{first} <em>{rest.join(" ")}</em></>}
         image={{ ...category.cutout, alt: category.name, imageClass: IMAGE_CLASS[category.id] }}
-        actions={<Link href="/menu" className="text-link text-plum">See the full menu</Link>}
+        actions={<Link href="/menu" className="text-link">See the full menu</Link>}
       >
         {category.tagline}. Same-day dispatch across Lahore.
       </PageHero>

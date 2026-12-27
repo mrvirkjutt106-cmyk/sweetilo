@@ -260,12 +260,12 @@ export default function ReviewsPage() {
         }}
         actions={
           <>
-            <button type="button" onClick={() => setModalOpen(true)} className="btn btn-primary">
+            <button type="button" onClick={() => setModalOpen(true)} className="btn btn-light">
               Write a Review <Plus className="h-5 w-5" strokeWidth={1.5} />
             </button>
             <p className="flex items-center gap-3">
-              <span className="text-4xl tracking-[-0.03em] text-plum">4.96</span>
-              <span className="text-sm leading-snug text-ink-soft">
+              <span className="text-4xl tracking-[-0.03em] text-cream">4.96</span>
+              <span className="text-sm leading-snug text-lilac-pale">
                 out of 5
                 <br />
                 from 450+ reviews

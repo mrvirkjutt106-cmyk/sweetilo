@@ -17,7 +17,7 @@ export default function ExplorePage() {
           height: 860,
           imageClass: "bottom-[2%] left-1/2 h-[90%] w-auto -translate-x-1/2",
         }}
-        actions={<Link href="/menu" className="text-link text-plum">See the menu by collection</Link>}
+        actions={<Link href="/menu" className="text-link">See the menu by collection</Link>}
       >
         Search by flavour or ingredient and add anything you like to your bucket.
       </PageHero>

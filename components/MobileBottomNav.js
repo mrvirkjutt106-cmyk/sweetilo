@@ -26,7 +26,7 @@ export default function MobileBottomNav() {
   return (
     <nav
       aria-label="Quick navigation"
-      className="fixed inset-x-4 bottom-3 z-40 mx-auto flex max-w-md items-center rounded-full border border-plum/10 bg-white p-1.5 shadow-lift lg:hidden"
+      className="fixed inset-x-2.5 bottom-3 z-40 mx-auto flex max-w-md items-center rounded-full border border-plum/10 bg-white p-1.5 shadow-lift lg:hidden"
     >
       {link("/", "Home", Home, pathname === "/")}
       {link("/menu", "Menu", UtensilsCrossed, /^\/(menu|category|explore)/.test(pathname))}

@@ -6,7 +6,7 @@ import Process from "@/components/Process";
 import CakeStudio from "@/components/CakeStudio";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { FoldRibbon, FoldScene, Wave } from "@/components/ui/Fold";
+import { FoldBackdrop, FoldRibbon, HeroCutout, Wave } from "@/components/ui/Fold";
 import { CATEGORIES, TESTIMONIALS } from "@/data/data";
 import { whatsappLink } from "@/lib/site";
 
@@ -22,10 +22,11 @@ export default function HomePage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="relative lg:min-h-[640px] xl:min-h-[700px]">
+        <div className="relative bg-plum text-cream lg:min-h-[640px] xl:min-h-[700px]">
+          <FoldBackdrop />
           <div className="shell relative z-10 pt-10 lg:pt-20">
             <div className="lg:max-w-[46%]">
-              <p className="eyebrow text-ink-soft">
+              <p className="eyebrow text-lilac-pale">
                 Lahore&apos;s homemade
                 <br />
                 cloud bakehouse
@@ -35,12 +36,12 @@ export default function HomePage() {
                 <br />
                 <em>Cloud9</em>
               </h1>
-              <p className="mt-6 max-w-sm text-base leading-relaxed text-ink-soft sm:text-lg">
+              <p className="mt-6 max-w-sm text-base leading-relaxed text-lilac-pale sm:text-lg">
                 Handcrafted cakes, molten cookies, dessert cups and glass bottle milks, delivered to
                 your heart.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-7">
-                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-light">
                   Order Now <ArrowRight className="arrow h-5 w-5" strokeWidth={1.5} />
                 </a>
                 <Link href="/menu" className="text-link">
@@ -50,8 +51,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative ml-auto mt-8 h-[440px] w-[94%] sm:h-[560px] lg:absolute lg:right-0 lg:top-0 lg:mt-0 lg:h-[94%] lg:w-[58%]">
-            <FoldScene
+          <div className="relative mt-8 h-[440px] w-full sm:h-[560px] lg:absolute lg:right-0 lg:top-0 lg:mt-0 lg:h-[94%] lg:w-[58%]">
+            <HeroCutout
               src="/cutouts/lavender-cake-plain.webp"
               alt="Lavender drip cake with purple and cream rosettes"
               width={827}
@@ -144,7 +145,7 @@ export default function HomePage() {
         <Reveal>
           <SectionHeading lead="Loved" lines={["Across Lahore"]} className="mb-10 lg:mb-14" />
         </Reveal>
-        <div className="hide-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0">
+        <div className="hide-scrollbar -mx-3.5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-3.5 pb-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0">
           {TESTIMONIALS.map((t, i) => (
             <Reveal
               key={t.author}
