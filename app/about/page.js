@@ -45,7 +45,7 @@ export default function AboutPage() {
           </div>
         </Reveal>
         <Reveal delay={100}>
-          <blockquote className="text-[clamp(1.4rem,2.5vw,2.05rem)] leading-[1.38] tracking-[-0.015em]">
+          <blockquote className="text-[clamp(1.125rem,2.5vw,2.05rem)] leading-[1.5] lg:leading-[1.38] tracking-[-0.015em]">
             “Hi, I’m a COTHM Certified Baker. But more than a title, I’m someone with a dream. A dream
             of creating a little haven for all the sweet tooths out there. A place where it’s not just
             about cake, pastry, or dessert. It’s about <em className="font-light">a spoonful of joy. A taste of home.</em>{" "}
