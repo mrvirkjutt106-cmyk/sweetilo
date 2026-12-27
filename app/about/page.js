@@ -22,8 +22,8 @@ export default function AboutPage() {
         eyebrow="COTHM certified baker"
         title={<>The Story Behind <em>Sweetilo</em></>}
         image={{
-          src: "/cutouts/lavender-cake.webp",
-          alt: "Lavender drip cake decorated with the Sweetilo logo",
+          src: "/cutouts/lavender-cake-plain.webp",
+          alt: "Lavender drip cake with purple and cream rosettes",
           width: 827,
           height: 769,
           imageClass: "left-1/2 top-[6%] h-auto w-[72%] -translate-x-1/2",

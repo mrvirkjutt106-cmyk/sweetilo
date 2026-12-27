@@ -52,8 +52,8 @@ export default function HomePage() {
 
           <div className="relative ml-auto mt-8 h-[440px] w-[94%] sm:h-[560px] lg:absolute lg:right-0 lg:top-0 lg:mt-0 lg:h-[94%] lg:w-[58%]">
             <FoldScene
-              src="/cutouts/lavender-cake.webp"
-              alt="Lavender drip cake with purple and cream rosettes, decorated with the Sweetilo logo"
+              src="/cutouts/lavender-cake-plain.webp"
+              alt="Lavender drip cake with purple and cream rosettes"
               width={827}
               height={769}
               imageClass="left-1/2 top-[7%] h-auto w-[84%] max-w-[640px] -translate-x-1/2 lg:left-[47%] lg:w-[76%]"
@@ -142,9 +142,7 @@ export default function HomePage() {
       {/* Reviews */}
       <section id="reviews" className="shell py-16 lg:py-24">
         <Reveal>
-          <SectionHeading lead="Loved" lines={["Across Lahore"]} className="mb-10 lg:mb-14">
-            Kind words from birthdays, anniversaries and ordinary Tuesdays.
-          </SectionHeading>
+          <SectionHeading lead="Loved" lines={["Across Lahore"]} className="mb-10 lg:mb-14" />
         </Reveal>
         <div className="hide-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0">
           {TESTIMONIALS.map((t, i) => (

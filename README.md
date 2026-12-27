@@ -16,7 +16,7 @@
 ### 1. Folded-Paper Home Page
 - Hero, page headers and section edges share one set of folded-paper shapes (`components/ui/Fold.js`).
 - Signature Collection fan (`components/SignatureCollection.js`), driven by `data/data.js`.
-- 3D cake studio (`components/CakeStudio.js`); Three.js is only downloaded when the visitor scrolls near it.
+- "Design Your Cake" section (`components/CakeStudio.js`): glaze, size and toppings with a live price, sent to WhatsApp.
 
 ### 2. Bespoke Custom Order Studio (`/custom-order`)
 - Comprehensive design & quote request form:
@@ -104,7 +104,7 @@ sweetilo-prototype/
 │   ├── ui/                 # Fold shapes, page header, headings, product grid, reveal
 │   ├── SignatureCollection.js
 │   ├── Process.js
-│   ├── CakeStudio.js       # 3D cake designer
+│   ├── CakeStudio.js       # Cake options and price
 │   ├── MenuBrowser.js      # Search, filter and sort (menu + explore)
 │   ├── BucketSidebar.js    # Slide-over cart drawer
 │   ├── Footer.js
