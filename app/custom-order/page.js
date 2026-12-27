@@ -846,7 +846,7 @@ export default function CustomOrderPage() {
                               type="button"
                               key={flavor}
                               onClick={() => toggleFlavor(flavor)}
-                              className={`text-sm px-3 py-1.5 rounded-full transition-all flex items-center gap-1.5 border ${
+                              className={`text-sm px-3 py-1.5 min-h-[40px] sm:min-h-0 rounded-full transition-all flex items-center gap-1.5 border ${
  isSelected
  ? "bg-plum text-white border-plum font-medium "
                                   : "bg-white text-ink border-plum/15 hover:border-plum hover:bg-lilac-pale"

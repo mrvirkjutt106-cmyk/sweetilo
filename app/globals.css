@@ -18,6 +18,12 @@ html.lenis body {
 }
 
 @layer base {
+  /* Phones: everything a little smaller, so more of the page fits across */
+  @media (max-width: 639px) {
+    html {
+      font-size: 87.5%;
+    }
+  }
   body {
     @apply bg-cream text-ink;
     overflow-x: clip;
@@ -65,7 +71,7 @@ html.lenis body {
 
   /* Buttons */
   .btn {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-3 whitespace-nowrap rounded-full px-7 py-3 text-[15px] font-medium transition-[background-color,color,border-color,transform] duration-300 ease-fold active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-[48px] items-center justify-center gap-3 whitespace-nowrap rounded-full px-7 py-3 text-[14px] sm:text-[15px] font-medium transition-[background-color,color,border-color,transform] duration-300 ease-fold active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn svg {
     @apply transition-transform duration-300 ease-fold;
@@ -105,7 +111,7 @@ html.lenis body {
 
   /* Form fields */
   .field {
-    @apply min-h-[48px] w-full rounded-2xl border border-plum/20 bg-white px-4 py-3 text-[15px] text-ink transition-colors duration-200 placeholder:text-ink-soft/70 hover:border-plum/40 focus:border-plum focus:outline-none focus:ring-2 focus:ring-lilac;
+    @apply min-h-[48px] w-full rounded-2xl border border-plum/20 bg-white px-4 py-3 text-[16px] text-ink transition-colors duration-200 sm:text-[15px] placeholder:text-ink-soft/70 hover:border-plum/40 focus:border-plum focus:outline-none focus:ring-2 focus:ring-lilac;
   }
   .field-error {
     @apply border-rose-600 bg-rose-50;

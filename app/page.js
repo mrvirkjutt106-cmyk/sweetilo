@@ -51,7 +51,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative mt-8 h-[440px] w-full sm:h-[560px] lg:absolute lg:right-0 lg:top-0 lg:mt-0 lg:h-[94%] lg:w-[58%]">
+          <div className="relative mt-8 h-[390px] w-full sm:h-[560px] lg:absolute lg:right-0 lg:top-0 lg:mt-0 lg:h-[94%] lg:w-[58%]">
             <HeroCutout
               src="/cutouts/lavender-cake-plain.webp"
               alt="Lavender drip cake with purple and cream rosettes"
@@ -60,7 +60,7 @@ export default function HomePage() {
               imageClass="left-1/2 top-[7%] h-auto w-[84%] max-w-[640px] -translate-x-1/2 lg:left-[47%] lg:w-[76%]"
             />
           </div>
-          <FoldRibbon className="h-[130px] sm:h-[180px] lg:h-[230px]" />
+          <FoldRibbon className="h-[115px] sm:h-[180px] lg:h-[230px]" />
         </div>
 
         {/* Today at Sweetilo */}

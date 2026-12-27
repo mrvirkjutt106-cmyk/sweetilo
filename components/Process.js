@@ -38,7 +38,7 @@ export default function Process() {
         {STEPS.map((step, i) => (
           <li key={step.title} className="relative h-[150px] last:h-[235px] sm:h-[205px] sm:last:h-[320px]">
             <Reveal className="grid h-full grid-cols-[1.55fr_1fr] gap-5 sm:grid-cols-[2fr_1fr] sm:gap-8">
-              <div className="relative h-[230px] sm:h-[312px]" style={{ clipPath: "url(#slice)" }}>
+              <div className="relative h-[205px] sm:h-[312px]" style={{ clipPath: "url(#slice)" }}>
                 <Image
                   src={step.image}
                   alt=""

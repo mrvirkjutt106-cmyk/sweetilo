@@ -153,7 +153,7 @@ export default function SignatureCollection() {
         {ITEMS.map((product, i) => (
           <article
             key={product.id}
-            className={`relative h-[520px] w-[80vw] max-w-[340px] shrink-0 snap-center overflow-hidden bg-gradient-to-b ${TINTS[i]}`}
+            className={`relative h-[460px] w-[70vw] max-w-[300px] shrink-0 snap-center overflow-hidden bg-gradient-to-b ${TINTS[i]}`}
             style={{ borderRadius: "46% 2.5rem 46% 1.25rem / 16% 2.5rem 14% 1.25rem" }}
           >
             <div className="px-7 pt-16">
@@ -169,7 +169,7 @@ export default function SignatureCollection() {
               alt={product.name}
               width={product.cutout.width}
               height={product.cutout.height}
-              sizes="80vw"
+              sizes="60vw"
               className="absolute bottom-4 right-[6%] h-auto max-h-[46%] w-[80%] object-contain object-right-bottom drop-shadow-[0_18px_16px_rgba(40,6,56,0.35)]"
             />
           </article>

@@ -5,7 +5,7 @@ export default function PageHero({ eyebrow, title, children, image, actions }) {
   return (
     <section className="relative flex flex-col overflow-hidden bg-plum text-cream lg:block">
       <FoldBackdrop />
-      <div className="relative order-last h-[340px] w-full sm:h-[430px] lg:absolute lg:right-0 lg:top-0 lg:h-[90%] lg:w-1/2">
+      <div className="relative order-last h-[305px] w-full sm:h-[430px] lg:absolute lg:right-0 lg:top-0 lg:h-[90%] lg:w-1/2">
         <HeroCutout {...image} />
       </div>
       <FoldRibbon className="z-[1] h-20 sm:h-24 lg:h-32" />

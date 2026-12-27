@@ -24,6 +24,14 @@ module.exports = {
         cream: { DEFAULT: "#FBF7F3", deep: "#F4ECE8" },
         ink: { DEFAULT: "#280638", soft: "#65506F" },
       },
+      // The phone layout is scaled down in globals.css. These floors keep small
+      // text readable and round buttons at least 44px to tap.
+      fontSize: {
+        xs: ["max(0.75rem, 12px)", "1.3333"],
+        sm: ["max(0.875rem, 13px)", "1.4286"],
+        base: ["max(1rem, 15px)", "1.5"],
+      },
+      spacing: { 11: "max(2.75rem, 44px)", 12: "max(3rem, 44px)" },
       fontFamily: {
         sans: ["var(--font-hanken)", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
       },

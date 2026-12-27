@@ -81,7 +81,7 @@ export default function Navbar() {
           hidden ? "-translate-y-full" : scrolled ? "shadow-[0_10px_30px_-20px_rgba(56,5,79,0.45)]" : ""
         }`}
       >
-        <div className="shell flex h-[76px] items-center justify-between gap-6 lg:h-[88px]">
+        <div className="shell flex h-[68px] sm:h-[76px] items-center justify-between gap-6 lg:h-[88px]">
           <Link href="/" className="shrink-0" aria-label="Sweetilo home">
             <Image
               src="/sweetilo-logo.png"
@@ -90,7 +90,7 @@ export default function Navbar() {
               height={510}
               priority
               sizes="(min-width: 1024px) 124px, 106px"
-              className="h-[60px] w-auto lg:h-[70px]"
+              className="h-[54px] w-auto sm:h-[60px] lg:h-[70px]"
             />
           </Link>
 
