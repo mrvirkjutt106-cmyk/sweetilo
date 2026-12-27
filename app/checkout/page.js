@@ -15,8 +15,8 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { useBucket } from "@/context/BucketContext";
+import { FALLBACK_IMAGE } from "@/lib/site";
 
-const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SECURITY: Input sanitization helpers
@@ -125,6 +125,7 @@ export default function CheckoutPage() {
         date: new Date().toLocaleString(),
       };
       setOrderComplete(generatedOrder);
+      window.scrollTo(0, 0);
 
       // Confetti celebration
       try {
@@ -132,7 +133,7 @@ export default function CheckoutPage() {
           particleCount: 130,
           spread: 80,
           origin: { y: 0.6 },
-          colors: ["#4a196d", "#672696", "#E0A94A", "#F3B552", "#FAF7F2"],
+          colors: ["#500870", "#74409A", "#C9ABDD", "#F5EFF9"],
         });
       } catch { /* ignore confetti errors */ }
 
@@ -144,50 +145,50 @@ export default function CheckoutPage() {
   // If order complete modal
   if (orderComplete) {
     return (
-      <div className="min-h-[80vh] py-16 flex items-center justify-center px-4 bg-[#FAF7F2]">
+      <div className="min-h-[80vh] py-16 flex items-center justify-center px-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="max-w-lg w-full bg-white rounded-3xl p-8 sm:p-10 shadow-2xl border border-[#e5d2f2] text-center relative overflow-hidden"
+          className="max-w-lg w-full bg-white rounded-card p-8 sm:p-10 shadow-paper border border-plum/15 text-center relative overflow-hidden"
         >
-          <div className="w-20 h-20 rounded-full bg-[#F6EFFC] text-[#4a196d] flex items-center justify-center mx-auto mb-6 shadow-sm">
-            <CheckCircle2 className="w-10 h-10 text-[#4a196d]" />
+          <div className="w-20 h-20 rounded-full bg-lilac-pale text-plum flex items-center justify-center mx-auto mb-6 ">
+            <CheckCircle2 className="w-10 h-10 text-plum" />
           </div>
 
-          <span className="text-xs uppercase font-bold tracking-widest text-[#4a196d]">
+          <span className="text-sm font-medium text-plum">
             Baked on Cloud9 • Dispatched
           </span>
-          <h1 className="font-serif text-3xl font-bold text-[#1F0F29] mt-1 mb-2">
+          <h1 className="text-3xl font-medium text-ink mt-1 mb-2">
             Order Confirmed!
           </h1>
-          <p className="text-xs text-stone-500 max-w-sm mx-auto mb-6 leading-relaxed">
+          <p className="text-sm text-ink-soft max-w-sm mx-auto mb-6 leading-relaxed">
             Your sweet treats are officially in the oven. Our COTHM certified bakers are preparing your micro-batch packaging right now.
           </p>
 
-          <div className="bg-[#FAF7F2] rounded-2xl p-4 text-left text-xs space-y-2 mb-6 border border-[#e5d2f2]">
+          <div className="bg-lilac-mist rounded-2xl p-4 text-left text-sm space-y-2 mb-6 border border-plum/15">
             <div className="flex justify-between">
-              <span className="text-stone-500">Order ID:</span>
-              <strong className="text-[#4a196d] font-mono text-sm">{orderComplete.orderId}</strong>
+              <span className="text-ink-soft">Order ID:</span>
+              <strong className="text-plum font-mono text-sm">{orderComplete.orderId}</strong>
             </div>
             <div className="flex justify-between">
-              <span className="text-stone-500">Recipient:</span>
-              <strong className="text-stone-800">
+              <span className="text-ink-soft">Recipient:</span>
+              <strong className="text-ink">
                 {orderComplete.customer.fullName} ({orderComplete.customer.city})
               </strong>
             </div>
             <div className="flex justify-between">
-              <span className="text-stone-500">Delivery Address:</span>
-              <span className="text-stone-700 text-right line-clamp-1 max-w-[240px]">
+              <span className="text-ink-soft">Delivery Address:</span>
+              <span className="text-ink text-right line-clamp-1 max-w-[240px]">
                 {orderComplete.customer.address}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-stone-500">Estimated Dispatch:</span>
-              <strong className="text-emerald-700 font-bold">35 – 45 Minutes</strong>
+              <span className="text-ink-soft">Estimated Dispatch:</span>
+              <strong className="text-plum font-medium">35 – 45 Minutes</strong>
             </div>
-            <div className="flex justify-between pt-2 border-t border-[#e5d2f2] font-semibold text-xs text-[#1F0F29]">
+            <div className="flex justify-between pt-2 border-t border-plum/15 font-medium text-sm text-ink">
               <span>Items in Batch:</span>
-              <span className="text-[#4a196d] font-bold">
+              <span className="text-plum font-medium">
                 {orderComplete.items.reduce((s, i) => s + i.quantity, 0)} Handcrafted Treats
               </span>
             </div>
@@ -196,13 +197,13 @@ export default function CheckoutPage() {
           <div className="space-y-3">
             <Link
               href="/"
-              className="block w-full py-3.5 rounded-2xl bg-[#4a196d] text-white text-xs font-semibold hover:bg-[#340f4e] transition-colors shadow-md"
+              className="btn btn-primary w-full"
             >
               Back to Home
             </Link>
             <Link
               href="/about"
-              className="block w-full py-3 rounded-2xl bg-stone-100 text-stone-700 text-xs font-semibold hover:bg-stone-200 transition-colors"
+              className="btn btn-outline w-full"
             >
               Read Our Baker Story
             </Link>
@@ -215,19 +216,19 @@ export default function CheckoutPage() {
   // If empty bucket
   if (bucket.length === 0) {
     return (
-      <div className="min-h-[70vh] py-16 flex flex-col items-center justify-center px-4 text-center bg-[#FAF7F2]">
-        <div className="w-20 h-20 rounded-full bg-[#F6EFFC] text-[#4a196d] flex items-center justify-center mb-6">
+      <div className="min-h-[70vh] py-16 flex flex-col items-center justify-center px-4 text-center">
+        <div className="w-20 h-20 rounded-full bg-lilac-pale text-plum flex items-center justify-center mb-6">
           <ShoppingBag className="w-10 h-10" />
         </div>
-        <h1 className="font-serif text-3xl font-bold text-[#1F0F29] mb-2">
+        <h1 className="text-3xl font-medium text-ink mb-2">
           Your Bakery Bucket is Empty
         </h1>
-        <p className="text-stone-500 text-xs sm:text-sm max-w-sm mb-6">
+        <p className="text-ink-soft text-sm max-w-sm mb-6">
           You haven&apos;t selected any cakes, cookies, or dessert cups yet. Choose your favorites to place your order.
         </p>
         <Link
           href="/"
-          className="px-8 py-3.5 rounded-full bg-[#4a196d] text-white text-xs font-semibold hover:bg-[#340f4e] transition-all shadow-card"
+          className="btn btn-primary"
         >
           Explore Collections
         </Link>
@@ -236,13 +237,13 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="py-10 md:py-16 bg-[#FAF7F2] min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="py-10 md:py-16 min-h-screen">
+      <div className="shell">
         {/* Back Link */}
         <div className="mb-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500 hover:text-[#4a196d] transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft hover:text-plum transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Continue Browsing</span>
@@ -250,12 +251,9 @@ export default function CheckoutPage() {
         </div>
 
         <div className="mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F6EFFC] text-[#4a196d] border border-[#e5d2f2] text-xs font-semibold uppercase tracking-wider mb-2">
-            <Sparkles className="w-3.5 h-3.5" />
-            Seamless Local Order
-          </div>
-          <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1F0F29]">
-            Order Confirmation & Details
+          <p className="eyebrow text-ink-soft">Almost there</p>
+          <h1 className="title mt-2">
+            Your <em>Order</em>
           </h1>
         </div>
 
@@ -264,19 +262,19 @@ export default function CheckoutPage() {
           {/* Left Form: Details */}
           <div className="lg:col-span-7 space-y-8">
             {/* Step 1: Customer Contact */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e5d2f2] shadow-sm space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-stone-100">
-                <span className="w-7 h-7 rounded-full bg-[#4a196d] text-white text-xs font-bold flex items-center justify-center">
+            <div className="bg-white rounded-card p-6 sm:p-8 border border-plum/15 space-y-4">
+              <div className="flex items-center gap-3 pb-3 border-b border-plum/15">
+                <span className="w-7 h-7 rounded-full bg-plum text-white text-sm font-medium flex items-center justify-center">
                   1
                 </span>
-                <h3 className="font-serif text-lg font-bold text-[#1F0F29]">
+                <h3 className="text-lg font-medium text-ink">
                   Contact Information
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-semibold text-stone-700 block mb-1.5">
+                  <label className="label">
                     Full Name *
                   </label>
                   <input
@@ -285,12 +283,12 @@ export default function CheckoutPage() {
                     required
                     value={formData.fullName}
                     onChange={handleChange}
-                    className="w-full bg-stone-50/80 border border-stone-200 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#4a196d]/30"
+                    className="field"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-stone-700 block mb-1.5">
+                  <label className="label">
                     Phone (WhatsApp updates) *
                   </label>
                   <input
@@ -299,12 +297,12 @@ export default function CheckoutPage() {
                     required
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full bg-stone-50/80 border border-stone-200 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#4a196d]/30"
+                    className="field"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="text-xs font-semibold text-stone-700 block mb-1.5">
+                  <label className="label">
                     Email Address
                   </label>
                   <input
@@ -312,30 +310,30 @@ export default function CheckoutPage() {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full bg-stone-50/80 border border-stone-200 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#4a196d]/30"
+                    className="field"
                   />
                 </div>
               </div>
             </div>
 
             {/* Step 2: Delivery Destination */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e5d2f2] shadow-sm space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-stone-100">
-                <span className="w-7 h-7 rounded-full bg-[#4a196d] text-white text-xs font-bold flex items-center justify-center">
+            <div className="bg-white rounded-card p-6 sm:p-8 border border-plum/15 space-y-4">
+              <div className="flex items-center gap-3 pb-3 border-b border-plum/15">
+                <span className="w-7 h-7 rounded-full bg-plum text-white text-sm font-medium flex items-center justify-center">
                   2
                 </span>
-                <h3 className="font-serif text-lg font-bold text-[#1F0F29]">
+                <h3 className="text-lg font-medium text-ink">
                   Delivery Destination
                 </h3>
               </div>
 
-              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F6EFFC] border border-purple-200 text-xs font-bold text-[#4a196d]">
-                <MapPin className="w-4 h-4 text-[#7e22ce] shrink-0" />
-                <span>📍 Delivering across all areas of Lahore (DHA, Gulberg, Model Town, Bahria & more)</span>
+              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-lilac-pale border border-plum/15 text-sm font-medium text-plum">
+                <MapPin className="w-4 h-4 text-plum shrink-0" />
+                <span>Delivering across all areas of Lahore (DHA, Gulberg, Model Town, Bahria & more)</span>
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-stone-700 block mb-1.5">
+                <label className="label">
                   Complete Street Address (House/Apartment, Phase/Block) *
                 </label>
                 <textarea
@@ -344,12 +342,12 @@ export default function CheckoutPage() {
                   required
                   value={formData.address}
                   onChange={handleChange}
-                  className="w-full bg-stone-50/80 border border-stone-200 rounded-xl p-3 text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#4a196d]/30"
+                  className="field"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-stone-700 block mb-1.5">
+                <label className="label">
                   Special Instructions (e.g. Cake Message, Ring Bell)
                 </label>
                 <input
@@ -358,56 +356,56 @@ export default function CheckoutPage() {
                   value={formData.notes}
                   onChange={handleChange}
                   placeholder="e.g. Write 'Happy Birthday Sarah' on the greeting note"
-                  className="w-full bg-stone-50/80 border border-stone-200 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:outline-none focus:ring-2 focus:ring-[#4a196d]/30"
+                  className="field"
                 />
               </div>
             </div>
 
             {/* Step 3: Delivery Window & Add-ons */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e5d2f2] shadow-sm space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-stone-100">
-                <span className="w-7 h-7 rounded-full bg-[#4a196d] text-white text-xs font-bold flex items-center justify-center">
+            <div className="bg-white rounded-card p-6 sm:p-8 border border-plum/15 space-y-4">
+              <div className="flex items-center gap-3 pb-3 border-b border-plum/15">
+                <span className="w-7 h-7 rounded-full bg-plum text-white text-sm font-medium flex items-center justify-center">
                   3
                 </span>
-                <h3 className="font-serif text-lg font-bold text-[#1F0F29]">
+                <h3 className="text-lg font-medium text-ink">
                   Delivery Slot & Celebration Kit
                 </h3>
               </div>
 
               <div className="space-y-2">
-                <label className="flex items-center gap-3 p-3.5 rounded-xl border border-stone-200 bg-stone-50/60 hover:bg-[#F6EFFC]/30 cursor-pointer">
+                <label className="flex items-center gap-3 p-3.5 rounded-2xl border border-plum/15 bg-lilac-mist hover:bg-lilac-pale cursor-pointer">
                   <input
                     type="radio"
                     name="deliverySlot"
                     value="express"
                     checked={formData.deliverySlot === "express"}
                     onChange={handleChange}
-                    className="accent-[#4a196d]"
+                    className="accent-plum"
                   />
-                  <div className="text-xs">
-                    <strong className="text-[#1F0F29]">
-                      🚀 Cloud9 Priority Dispatch (45 – 60 Mins)
+                  <div className="text-sm">
+                    <strong className="text-ink">
+                      Cloud9 Priority Dispatch (45 – 60 Mins)
                     </strong>
-                    <p className="text-stone-500 text-[11px]">
+                    <p className="text-ink-soft text-sm">
                       Dispatched straight from our nearest bakehouse oven.
                     </p>
                   </div>
                 </label>
 
-                <label className="flex items-center gap-3 p-3.5 rounded-xl border border-stone-200 bg-stone-50/60 hover:bg-[#F6EFFC]/30 cursor-pointer">
+                <label className="flex items-center gap-3 p-3.5 rounded-2xl border border-plum/15 bg-lilac-mist hover:bg-lilac-pale cursor-pointer">
                   <input
                     type="radio"
                     name="deliverySlot"
                     value="evening"
                     checked={formData.deliverySlot === "evening"}
                     onChange={handleChange}
-                    className="accent-[#4a196d]"
+                    className="accent-plum"
                   />
-                  <div className="text-xs">
-                    <strong className="text-[#1F0F29]">
-                      🌙 Evening Celebration Slot (7:00 PM – 9:00 PM)
+                  <div className="text-sm">
+                    <strong className="text-ink">
+                      Evening Celebration Slot (7:00 PM – 9:00 PM)
                     </strong>
-                    <p className="text-stone-500 text-[11px]">
+                    <p className="text-ink-soft text-sm">
                       Perfect for dinner parties and surprise gifts.
                     </p>
                   </div>
@@ -416,19 +414,19 @@ export default function CheckoutPage() {
 
               {/* Sparkler & Card Addon */}
               <div className="pt-2">
-                <label className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F6EFFC] border border-[#e5d2f2] cursor-pointer">
+                <label className="flex items-center gap-3 p-3.5 rounded-2xl bg-lilac-pale border border-plum/15 cursor-pointer">
                   <input
                     type="checkbox"
                     name="includeSparkler"
                     checked={formData.includeSparkler}
                     onChange={handleChange}
-                    className="w-4 h-4 rounded accent-[#4a196d]"
+                    className="w-4 h-4 rounded accent-plum"
                   />
-                  <div className="text-xs">
-                    <strong className="text-[#4a196d] block">
-                      ✨ Complimentary Gold Sparkler Candle + Handwritten Greeting Card
+                  <div className="text-sm">
+                    <strong className="text-plum block">
+                      Complimentary Gold Sparkler Candle + Handwritten Greeting Card
                     </strong>
-                    <p className="text-purple-900/70 text-[11px]">
+                    <p className="text-ink-soft text-sm">
                       Includes 1 smokeless gold celebration fountain sparkler and custom calligraphy card.
                     </p>
                   </div>
@@ -440,12 +438,12 @@ export default function CheckoutPage() {
           {/* Right Summary (Sticky, NO PRICES) */}
           <div className="lg:col-span-5">
             <div className="sticky top-24 space-y-6">
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e5d2f2] shadow-xl space-y-5">
-                <div className="flex items-center justify-between pb-3 border-b border-[#e5d2f2]">
-                  <h3 className="font-serif text-xl font-bold text-[#1F0F29]">
+              <div className="bg-white rounded-card p-6 sm:p-8 border border-plum/15 shadow-paper space-y-5">
+                <div className="flex items-center justify-between pb-3 border-b border-plum/15">
+                  <h3 className="text-xl font-medium text-ink">
                     Order Summary
                   </h3>
-                  <span className="text-xs bg-[#F6EFFC] text-[#4a196d] font-bold px-2.5 py-1 rounded-full border border-[#e5d2f2]">
+                  <span className="text-sm bg-lilac-pale text-plum font-medium px-2.5 py-1 rounded-full border border-plum/15">
                     {totalItems} Delights
                   </span>
                 </div>
@@ -455,7 +453,7 @@ export default function CheckoutPage() {
                   {bucket.map((item) => (
                     <div
                       key={item.product.id}
-                      className="flex items-center gap-3 text-xs"
+                      className="flex items-center gap-3 text-sm"
                     >
                       <img
                         src={item.product.image}
@@ -463,17 +461,17 @@ export default function CheckoutPage() {
                         onError={(e) => {
                           e.currentTarget.src = FALLBACK_IMAGE;
                         }}
-                        className="w-12 h-12 rounded-xl object-cover flex-shrink-0"
+                        className="w-12 h-12 rounded-2xl object-cover flex-shrink-0"
                       />
                       <div className="flex-1">
-                        <h4 className="font-semibold text-stone-800 line-clamp-1">
+                        <h4 className="font-medium text-ink line-clamp-1">
                           {item.product.name}
                         </h4>
-                        <span className="text-stone-400 text-[11px]">
+                        <span className="text-ink-soft text-sm">
                           Qty: {item.quantity} • {item.product.categoryName}
                         </span>
                       </div>
-                      <span className="text-[11px] font-semibold text-[#4a196d]">
+                      <span className="text-sm font-medium text-plum">
                         Micro-Batch
                       </span>
                     </div>
@@ -481,18 +479,18 @@ export default function CheckoutPage() {
                 </div>
 
                 {/* Packaging & Service Specs */}
-                <div className="space-y-2 text-xs border-t border-[#e5d2f2] pt-4 text-stone-600">
+                <div className="space-y-2 text-sm border-t border-plum/15 pt-4 text-ink-soft">
                   <div className="flex justify-between">
                     <span>Packaging</span>
-                    <strong className="text-stone-800">Insulated Cooling Tote</strong>
+                    <strong className="text-ink">Insulated Cooling Tote</strong>
                   </div>
                   <div className="flex justify-between">
                     <span>Dispatch Mode</span>
-                    <strong className="text-emerald-700">Priority Handcrafted</strong>
+                    <strong className="text-plum">Priority Handcrafted</strong>
                   </div>
                   <div className="flex justify-between">
                     <span>Baker Standard</span>
-                    <strong className="text-[#4a196d]">COTHM Certified</strong>
+                    <strong className="text-plum">COTHM Certified</strong>
                   </div>
                 </div>
 
@@ -500,20 +498,20 @@ export default function CheckoutPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 rounded-2xl bg-[#4a196d] hover:bg-[#340f4e] text-white font-bold text-sm shadow-card hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 mt-4"
+                  className="btn btn-primary w-full"
                 >
                   {isSubmitting ? (
                     <span className="animate-pulse">Placing Bakery Order...</span>
                   ) : (
                     <>
-                      <Sparkles className="w-4 h-4 text-amber-300" />
+                      <Sparkles className="w-4 h-4 text-lilac" />
                       <span>Confirm & Place Order</span>
                     </>
                   )}
                 </button>
 
-                <div className="flex items-center justify-center gap-2 text-[11px] text-stone-400 pt-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                <div className="flex items-center justify-center gap-2 text-sm text-ink-soft pt-1">
+                  <ShieldCheck className="w-3.5 h-3.5 text-plum" />
                   <span>100% Satisfaction Guarantee • Fresh Baked Promise</span>
                 </div>
               </div>

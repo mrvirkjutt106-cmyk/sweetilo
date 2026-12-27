@@ -52,11 +52,12 @@ function validateBucketItem(item) {
       id: sanitizeString(product.id, 50),
       name: sanitizeString(product.name),
       price: product.price,
-      // Constrain the image URL to the only trusted CDN we allow.
+      // Constrain the image URL to our own /public photos or the one CDN we allow.
       // Any other URL is replaced with empty string and the UI falls back.
       image:
         typeof product.image === "string" &&
-        product.image.startsWith("https://images.unsplash.com/")
+        (/^\/[\w-]+\.jpg$/.test(product.image) ||
+          product.image.startsWith("https://images.unsplash.com/"))
           ? sanitizeString(product.image, 400)
           : "",
       categoryName: sanitizeString(product.categoryName, 100),

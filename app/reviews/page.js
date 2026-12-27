@@ -12,10 +12,12 @@ import {
   X,
   ThumbsUp,
   Filter,
-  PlusCircle,
+  Plus,
   ArrowRight,
 } from "lucide-react";
 import confetti from "canvas-confetti";
+import PageHero from "@/components/ui/PageHero";
+import { Wave } from "@/components/ui/Fold";
 import { TESTIMONIALS, PRODUCTS } from "@/data/data";
 import { sanitizeString, generateSecureId } from "@/lib/security";
 
@@ -142,6 +144,18 @@ export default function ReviewsPage() {
     }
   }, []);
 
+  // Hold the page still behind the dialog, and let Escape close it
+  useEffect(() => {
+    if (!modalOpen) return;
+    window.lenis?.stop();
+    const onKey = (e) => e.key === "Escape" && setModalOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.lenis?.start();
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [modalOpen]);
+
   const handleHelpful = (id) => {
     if (helpfulMap[id]) return;
     setHelpfulMap((prev) => ({ ...prev, [id]: true }));
@@ -202,7 +216,7 @@ export default function ReviewsPage() {
         particleCount: 80,
         spread: 60,
         origin: { y: 0.6 },
-        colors: ["#4a196d", "#9333ea", "#E0A94A", "#f43f5e"],
+        colors: ["#500870", "#74409A", "#C9ABDD", "#F5EFF9"],
       });
     } catch {
       // Confetti fallback
@@ -233,90 +247,47 @@ export default function ReviewsPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] text-[#1B0D24]">
-      {/* ── Top Hero Banner ── */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#F6EFFC]/40 to-[#FAF7F2] pt-10 sm:pt-14 pb-12 sm:pb-16 border-b border-purple-100/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F6EFFC] border border-purple-200/80 mb-3">
-                <Sparkles className="w-4 h-4 text-[#4a196d]" />
-                <span className="text-xs font-bold text-[#4a196d] uppercase tracking-wider">
-                  Customer Testimonials
-                </span>
-              </div>
-              <h1 className="font-sans text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#1B0D24] tracking-tight leading-tight">
-                Baked on Cloud9,{" "}
-                <span className="text-[#4a196d] font-script font-normal text-4xl sm:text-5xl lg:text-6xl">
-                  Loved in Every Home.
-                </span>
-              </h1>
-              <p className="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
-                Real feedback from cake lovers, dessert enthusiasts, and celebration hosts across Lahore.
-              </p>
-
-              {/* Trust Badges */}
-              <div className="flex flex-wrap items-center gap-4 mt-5 text-xs text-stone-600 font-semibold">
-                <div className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-purple-100 shadow-xs">
-                  <ShieldCheck className="w-4 h-4 text-emerald-500" />
-                  <span>100% Verified Orders</span>
-                </div>
-                <div className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-purple-100 shadow-xs">
-                  <Heart className="w-4 h-4 text-rose-500 fill-rose-500" />
-                  <span>French Butter &amp; Belgian Chocolate</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right: Rating Card & Write Review CTA */}
-            <div className="w-full lg:w-auto bg-white p-6 sm:p-7 rounded-[28px] border border-purple-200/70 shadow-[0_12px_40px_rgba(74,25,109,0.08)] flex flex-col sm:flex-row lg:flex-col items-center gap-5 sm:gap-8 lg:gap-5 shrink-0">
-              <div className="text-center sm:text-left lg:text-center">
-                <div className="flex items-center justify-center sm:justify-start lg:justify-center gap-2">
-                  <span className="font-sans text-5xl font-black text-[#4a196d]">
-                    4.96
-                  </span>
-                  <div className="flex flex-col items-start">
-                    <div className="flex items-center gap-1 text-[#E0A94A]">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-current" />
-                      ))}
-                    </div>
-                    <span className="text-[11px] font-bold text-stone-500 mt-0.5">
-                      Based on 450+ reviews
-                    </span>
-                  </div>
-                </div>
-                <p className="text-xs text-stone-500 mt-2">
-                  98% of customers recommend Sweetilo
-                </p>
-              </div>
-
-              <button
-                onClick={() => setModalOpen(true)}
-                className="w-full sm:w-auto lg:w-full pill-btn bg-[#4a196d] hover:bg-[#5c1b89] text-white shadow-[0_8px_24px_rgba(74,25,109,0.30)] text-sm py-3 px-6 flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5"
-              >
-                <PlusCircle className="w-4 h-4 text-emerald-300" />
-                <span>Write a Review</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+    <div className="min-h-screen text-ink">
+      <PageHero
+        eyebrow="Customer love"
+        title={<>Loved in <em>Every Home</em></>}
+        image={{
+          src: "/cutouts/cookies.webp",
+          alt: "Molten chocolate chunk cookie broken in half",
+          width: 792,
+          height: 451,
+          imageClass: "left-1/2 top-[20%] h-auto w-[78%] -translate-x-1/2",
+        }}
+        actions={
+          <>
+            <button type="button" onClick={() => setModalOpen(true)} className="btn btn-primary">
+              Write a Review <Plus className="h-5 w-5" strokeWidth={1.5} />
+            </button>
+            <p className="flex items-center gap-3">
+              <span className="text-4xl tracking-[-0.03em] text-plum">4.96</span>
+              <span className="text-sm leading-snug text-ink-soft">
+                out of 5
+                <br />
+                from 450+ reviews
+              </span>
+            </p>
+          </>
+        }
+      >
+        Real feedback from cake lovers, dessert enthusiasts and celebration hosts across Lahore.
+      </PageHero>
 
       {/* ── Filters & Controls ── */}
-      <section className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-8">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-6 border-b border-purple-100">
+      <section className="shell py-8">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-6 border-b border-plum/15">
           {/* Category Tabs */}
           <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto hide-scrollbar pb-1 md:pb-0">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`text-xs sm:text-sm font-bold px-4 py-2 rounded-full whitespace-nowrap transition-all ${
-                  selectedCategory === cat.id
-                    ? "bg-[#4a196d] text-white shadow-sm"
-                    : "bg-white text-stone-600 hover:bg-[#F6EFFC] hover:text-[#4a196d] border border-purple-100"
-                }`}
+                aria-pressed={selectedCategory === cat.id}
+                className={`chip ${selectedCategory === cat.id ? "chip-active" : ""}`}
               >
                 {cat.name}
               </button>
@@ -325,17 +296,17 @@ export default function ReviewsPage() {
 
           {/* Rating Filter Dropdown */}
           <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end">
-            <span className="text-xs font-semibold text-stone-500">
+            <span className="text-sm font-medium text-ink-soft">
               Showing {filteredReviews.length} reviews
             </span>
             <select
               value={selectedRating}
               onChange={(e) => setSelectedRating(e.target.value)}
-              className="text-xs font-bold bg-white border border-purple-200/80 rounded-xl px-3 py-2 text-stone-700 focus:outline-none focus:ring-2 focus:ring-[#4a196d]"
+              className="field !w-auto !rounded-full pr-8"
             >
               <option value="all">All Star Ratings</option>
-              <option value="5">5 Stars Only ★★★★★</option>
-              <option value="4">4 Stars Only ★★★★☆</option>
+              <option value="5">5 Stars Only</option>
+              <option value="4">4 Stars Only</option>
             </select>
           </div>
         </div>
@@ -345,21 +316,21 @@ export default function ReviewsPage() {
           {filteredReviews.map((item) => (
             <div
               key={item.id}
-              className={`bg-white rounded-[24px] sm:rounded-[28px] p-5 sm:p-6 border border-purple-200/70 shadow-[0_6px_24px_rgba(74,25,109,0.05)] hover:shadow-[0_14px_36px_rgba(74,25,109,0.12)] hover:border-[#9333ea]/40 transition-all duration-300 flex flex-col justify-between relative ${
-                item.isNew ? "ring-2 ring-emerald-500/50 bg-emerald-50/10" : ""
+              className={`bg-white rounded-card sm:rounded-card p-5 sm:p-6 border border-plum/15 shadow-[0_6px_24px_rgba(74,25,109,0.05)] hover:shadow-[0_14px_36px_rgba(74,25,109,0.12)] hover:border-plum transition-all duration-300 flex flex-col justify-between relative ${
+ item.isNew ? "ring-2 ring-plum/20 bg-lilac-pale" : ""
               }`}
             >
               <div>
                 {/* Header: Stars + Verified Badge */}
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <div className="flex items-center gap-1 text-[#E0A94A]">
+                  <div className="flex items-center gap-1 text-plum">
                     {[...Array(item.rating)].map((_, i) => (
                       <Star key={i} className="w-4 h-4 fill-current" />
                     ))}
                   </div>
                   {item.verified && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200/60">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                    <span className="inline-flex items-center gap-1 text-sm font-medium text-plum bg-lilac-pale px-2.5 py-1 rounded-full border border-plum/20">
+                      <CheckCircle2 className="w-3 h-3 text-plum" />
                       Verified
                     </span>
                   )}
@@ -367,32 +338,32 @@ export default function ReviewsPage() {
 
                 {/* Product Tag */}
                 <div className="mb-3">
-                  <span className="text-[11px] font-bold text-[#4a196d] bg-[#F6EFFC] px-3 py-1 rounded-full border border-purple-200/60 inline-block">
+                  <span className="text-sm font-medium text-plum bg-lilac-pale px-3 py-1 rounded-full border border-plum/15 inline-block">
                     {item.item}
                   </span>
                 </div>
 
                 {/* Review Text */}
-                <p className="text-stone-700 text-xs sm:text-sm leading-relaxed italic mb-5 font-sans">
+                <p className="text-ink text-sm leading-relaxed italic mb-5">
                   &ldquo;{item.quote}&rdquo;
                 </p>
               </div>
 
               {/* Footer: Author Info & Helpful Action */}
-              <div className="pt-4 border-t border-purple-100 flex items-center justify-between text-xs">
+              <div className="pt-4 border-t border-plum/15 flex items-center justify-between text-sm">
                 <div>
-                  <h3 className="font-extrabold text-[#1B0D24] text-xs sm:text-sm">
+                  <h3 className="font-medium text-ink text-sm">
                     {item.author}
                   </h3>
-                  <p className="text-[11px] text-stone-400 mt-0.5">{item.city}</p>
+                  <p className="text-sm text-ink-soft mt-0.5">{item.city}</p>
                 </div>
 
                 <button
                   onClick={() => handleHelpful(item.id)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all ${
-                    helpfulMap[item.id]
-                      ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                      : "bg-stone-50 hover:bg-[#F6EFFC] text-stone-500 hover:text-[#4a196d] border border-stone-200/60"
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
+ helpfulMap[item.id]
+ ? "bg-lilac-pale text-plum border border-plum/20"
+                      : "bg-lilac-mist hover:bg-lilac-pale text-ink-soft hover:text-plum border border-plum/15"
                   }`}
                   aria-label="Mark review as helpful"
                 >
@@ -406,10 +377,10 @@ export default function ReviewsPage() {
 
         {/* Empty state if filtered to 0 */}
         {filteredReviews.length === 0 && (
-          <div className="text-center py-16 bg-white rounded-3xl border border-purple-100 p-8 my-8">
-            <MessageSquare className="w-12 h-12 text-purple-300 mx-auto mb-3" />
-            <h3 className="text-lg font-bold text-[#1B0D24]">No reviews found</h3>
-            <p className="text-sm text-stone-500 mt-1">
+          <div className="text-center py-16 bg-white rounded-card border border-plum/15 p-8 my-8">
+            <MessageSquare className="w-12 h-12 text-lilac-pale mx-auto mb-3" />
+            <h3 className="text-lg font-medium text-ink">No reviews found</h3>
+            <p className="text-sm text-ink-soft mt-1">
               Try selecting another category or be the first to leave a review!
             </p>
             <button
@@ -417,7 +388,7 @@ export default function ReviewsPage() {
                 setSelectedCategory("all");
                 setSelectedRating("all");
               }}
-              className="mt-4 text-xs font-bold text-[#4a196d] hover:underline"
+              className="mt-4 text-sm font-medium text-plum hover:underline"
             >
               Reset Filters
             </button>
@@ -425,45 +396,34 @@ export default function ReviewsPage() {
         )}
       </section>
 
-      {/* ── Bottom Order CTA ── */}
-      <section className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-12">
-        <div className="bg-gradient-to-r from-[#4a196d] to-[#6d28d9] rounded-[32px] p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl relative overflow-hidden">
-          <div className="relative z-10 max-w-lg text-center md:text-left">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#E0A94A] block mb-2">
-              Experience the Taste
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-              Ready to Taste Cloud9?
-            </h2>
-            <p className="text-purple-200 text-xs sm:text-sm mt-2 leading-relaxed">
-              Order fresh micro-batch treats delivered directly to your doorstep in pristine temperature-controlled boxes.
-            </p>
-          </div>
-          <div className="relative z-10 flex flex-wrap gap-3 justify-center">
-            <Link
-              href="/menu"
-              className="pill-btn bg-[#E0A94A] text-[#230737] hover:bg-[#f59e0b] shadow-lg text-sm py-3 px-6 font-bold"
-            >
-              Explore Our Menu <ArrowRight className="w-4 h-4 ml-1 inline" />
+      <Wave className="-mb-px text-plum" />
+      <section className="bg-plum text-cream">
+        <div className="shell flex flex-col items-start justify-between gap-8 py-12 md:flex-row md:items-center lg:py-16">
+          <h2 className="title">
+            Ready to taste <em>Cloud9?</em>
+          </h2>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link href="/menu" className="btn btn-light">
+              See the menu <ArrowRight className="arrow h-5 w-5" strokeWidth={1.5} />
             </Link>
-            <button
-              onClick={() => setModalOpen(true)}
-              className="pill-btn bg-white/10 hover:bg-white/20 text-white border border-white/30 text-sm py-3 px-6 font-bold backdrop-blur-sm"
-            >
-              Leave a Review
+            <button type="button" onClick={() => setModalOpen(true)} className="text-link">
+              Leave a review
             </button>
           </div>
         </div>
       </section>
+      <div className="bg-plum">
+        <Wave className="-mb-px text-cream" flip />
+      </div>
 
       {/* ── Interactive "Write a Review" Modal ── */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white rounded-[32px] max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-purple-100 relative max-h-[92vh] overflow-y-auto">
+        <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-ink/50 animate-fade-in">
+          <div className="bg-white rounded-card max-w-lg w-full p-6 sm:p-8 shadow-paper border border-plum/15 relative max-h-[92vh] overflow-y-auto" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Write a review">
             {/* Close button */}
             <button
               onClick={() => setModalOpen(false)}
-              className="absolute top-5 right-5 p-2 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors"
+              className="absolute top-5 right-5 p-2 rounded-full text-ink-soft hover:text-ink hover:bg-lilac-mist transition-colors"
               aria-label="Close review dialog"
             >
               <X className="w-5 h-5" />
@@ -471,26 +431,26 @@ export default function ReviewsPage() {
 
             {submitSuccess ? (
               <div className="text-center py-10 space-y-3">
-                <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto animate-bounce">
+                <div className="w-16 h-16 rounded-full bg-lilac-pale text-plum flex items-center justify-center mx-auto animate-bounce">
                   <CheckCircle2 className="w-10 h-10" />
                 </div>
-                <h3 className="text-2xl font-extrabold text-[#1B0D24]">
+                <h3 className="text-2xl font-medium text-ink">
                   Thank You for Your Love!
                 </h3>
-                <p className="text-sm text-stone-600 max-w-xs mx-auto">
+                <p className="text-sm text-ink-soft max-w-xs mx-auto">
                   Your review has been successfully published to the Sweetilo wall of love.
                 </p>
               </div>
             ) : (
               <>
                 <div className="mb-6">
-                  <span className="text-[11px] font-black uppercase tracking-wider text-[#4a196d] bg-[#F6EFFC] px-3 py-1 rounded-full border border-purple-200">
+                  <span className="text-sm font-medium text-plum bg-lilac-pale px-3 py-1 rounded-full border border-plum/15">
                     Share Your Feedback
                   </span>
-                  <h3 className="text-2xl font-extrabold text-[#1B0D24] mt-2">
+                  <h3 className="text-2xl font-medium text-ink mt-2">
                     Write a Sweetilo Review
                   </h3>
-                  <p className="text-xs text-stone-500 mt-1">
+                  <p className="text-sm text-ink-soft mt-1">
                     Help fellow dessert lovers discover their next favorite micro-batch creation!
                   </p>
                 </div>
@@ -498,7 +458,7 @@ export default function ReviewsPage() {
                 <form onSubmit={handleSubmitReview} className="space-y-4">
                   {/* Rating Selector */}
                   <div>
-                    <label className="block text-xs font-bold text-stone-700 mb-1.5">
+                    <label className="label">
                       Your Rating *
                     </label>
                     <div className="flex items-center gap-2">
@@ -515,20 +475,20 @@ export default function ReviewsPage() {
                         >
                           <Star
                             className={`w-7 h-7 ${
-                              (hoverRating || formData.rating) >= star
-                                ? "text-[#E0A94A] fill-[#E0A94A]"
-                                : "text-stone-200 fill-stone-100"
+ (hoverRating || formData.rating) >= star
+ ? "text-plum fill-plum"
+                                : "text-lilac fill-transparent"
                             }`}
                           />
                         </button>
                       ))}
-                      <span className="text-xs font-bold text-stone-600 ml-2">
+                      <span className="text-sm font-medium text-ink-soft ml-2">
                         {formData.rating === 5
-                          ? "5 - Exceptional! ✨"
+                          ? "5 - Exceptional!"
                           : formData.rating === 4
-                          ? "4 - Very Good! 😋"
+                          ? "4 - Very Good!"
                           : formData.rating === 3
-                          ? "3 - Good 🙂"
+                          ? "3 - Good"
                           : formData.rating === 2
                           ? "2 - Fair"
                           : "1 - Needs Improvement"}
@@ -539,7 +499,7 @@ export default function ReviewsPage() {
                   {/* Name & City Row */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-stone-700 mb-1">
+                      <label className="label">
                         Your Name *
                       </label>
                       <input
@@ -554,11 +514,11 @@ export default function ReviewsPage() {
                             name: e.target.value,
                           }))
                         }
-                        className="w-full text-xs font-medium px-3.5 py-2.5 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-[#4a196d]"
+                        className="field"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-stone-700 mb-1">
+                      <label className="label">
                         City / Area
                       </label>
                       <select
@@ -569,7 +529,7 @@ export default function ReviewsPage() {
                             city: e.target.value,
                           }))
                         }
-                        className="w-full text-xs font-medium px-3.5 py-2.5 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-[#4a196d] bg-white"
+                        className="field"
                       >
                         <option value="Lahore">Lahore</option>
                         <option value="DHA, Lahore">DHA, Lahore</option>
@@ -584,7 +544,7 @@ export default function ReviewsPage() {
                   {/* Product Category & Item Name */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-stone-700 mb-1">
+                      <label className="label">
                         Category
                       </label>
                       <select
@@ -595,7 +555,7 @@ export default function ReviewsPage() {
                             category: e.target.value,
                           }))
                         }
-                        className="w-full text-xs font-medium px-3.5 py-2.5 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-[#4a196d] bg-white"
+                        className="field"
                       >
                         <option value="cakes">Premium Cakes</option>
                         <option value="cookies">NYC Cookies</option>
@@ -605,7 +565,7 @@ export default function ReviewsPage() {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-stone-700 mb-1">
+                      <label className="label">
                         Item Ordered
                       </label>
                       <input
@@ -619,14 +579,14 @@ export default function ReviewsPage() {
                             item: e.target.value,
                           }))
                         }
-                        className="w-full text-xs font-medium px-3.5 py-2.5 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-[#4a196d]"
+                        className="field"
                       />
                     </div>
                   </div>
 
                   {/* Review Text */}
                   <div>
-                    <label className="block text-xs font-bold text-stone-700 mb-1">
+                    <label className="label">
                       Your Review * (min 10 characters)
                     </label>
                     <textarea
@@ -642,9 +602,9 @@ export default function ReviewsPage() {
                           quote: e.target.value,
                         }))
                       }
-                      className="w-full text-xs font-medium p-3.5 rounded-xl border border-purple-200 focus:outline-none focus:ring-2 focus:ring-[#4a196d] resize-none"
+                      className="field resize-none"
                     />
-                    <div className="flex justify-between text-[10px] text-stone-400 mt-1">
+                    <div className="flex justify-between text-sm text-ink-soft mt-1">
                       <span>Be descriptive and honest</span>
                       <span>{formData.quote.length}/500</span>
                     </div>
@@ -661,9 +621,9 @@ export default function ReviewsPage() {
                           recommended: e.target.checked,
                         }))
                       }
-                      className="w-4 h-4 text-[#4a196d] rounded border-purple-300 focus:ring-[#4a196d]"
+                      className="w-4 h-4 text-plum rounded border-plum/15 focus:ring-plum"
                     />
-                    <span className="text-xs text-stone-700 font-semibold">
+                    <span className="text-sm text-ink font-medium">
                       I recommend Sweetilo to my friends &amp; family
                     </span>
                   </label>
@@ -672,9 +632,9 @@ export default function ReviewsPage() {
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="w-full pill-btn bg-[#4a196d] hover:bg-[#5c1b89] text-white py-3 rounded-full font-bold text-sm shadow-md transition-all"
+                      className="btn btn-primary w-full"
                     >
-                      Publish My Review →
+                      Publish My Review
                     </button>
                   </div>
                 </form>

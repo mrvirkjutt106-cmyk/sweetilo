@@ -10,8 +10,8 @@ export const CATEGORIES = [
     slug: "cakes",
     tagline: "Velvety Belgian ganache, airy sponges & cloud frostings",
     image: "/ganache-cake.jpg",
+    cutout: { src: "/cutouts/ganache.webp", width: 649, height: 664 },
     itemCount: 6,
-    accentColor: "#4a196d",
   },
   {
     id: "cookies",
@@ -19,8 +19,8 @@ export const CATEGORIES = [
     slug: "cookies",
     tagline: "Thick NYC molten chunks, caramelized edges & Maldon sea salt",
     image: "/artisan-cookies.jpg",
+    cutout: { src: "/cutouts/cookies.webp", width: 792, height: 451 },
     itemCount: 6,
-    accentColor: "#D97706",
   },
   {
     id: "cups",
@@ -28,8 +28,8 @@ export const CATEGORIES = [
     slug: "cups",
     tagline: "Saffron Tres Leches tubs, Lotus trifles & mascarpone pots",
     image: "/dessert-cups.jpg",
+    cutout: { src: "/cutouts/cups.webp", width: 509, height: 748 },
     itemCount: 6,
-    accentColor: "#BE185D",
   },
   {
     id: "drinks",
@@ -37,8 +37,8 @@ export const CATEGORIES = [
     slug: "drinks",
     tagline: "Vintage slow-steeped pistachio milk & salted caramel cold brew",
     image: "/glass-bottle-milk.jpg",
+    cutout: { src: "/cutouts/milk.webp", width: 303, height: 825 },
     itemCount: 6,
-    accentColor: "#059669",
   },
 ];
 
@@ -59,6 +59,7 @@ export const PRODUCTS = [
     description:
       "Multi-tiered 70% dark Belgian Callebaut chocolate sponge infused with espresso syrup, finished with a glossy ganache mirror glaze and edible gold leaf.",
     image: "/ganache-cake.jpg",
+    cutout: { src: "/cutouts/ganache.webp", width: 649, height: 664 },
     ingredients: [
       "Belgian Couverture Chocolate",
       "French Butter",
@@ -204,6 +205,7 @@ export const PRODUCTS = [
     description:
       "Giant thick-style Levain cookie packed with pooled pockets of semi-sweet Guittard dark chocolate, toasted walnuts, and a gooey molten center.",
     image: "/artisan-cookies.jpg",
+    cutout: { src: "/cutouts/cookies.webp", width: 792, height: 451 },
     ingredients: [
       "Guittard Semi-Sweet Chocolate",
       "Toasted California Walnuts",
@@ -349,6 +351,7 @@ export const PRODUCTS = [
     description:
       "Ultra-soaked airy sponge saturated in saffron three-milk reduction, crowned with chantilly whipped cream and slivered pistachios in a crystal jar.",
     image: "/dessert-cups.jpg",
+    cutout: { src: "/cutouts/cups.webp", width: 509, height: 748 },
     ingredients: [
       "Condensed Milk",
       "Evaporated Milk",
@@ -495,6 +498,7 @@ export const PRODUCTS = [
     description:
       "Whole buffalo milk slow-simmered for 6 hours into thick rabri cream with crushed green pistachios, saffron threads, and cardamom in an embossed bottle.",
     image: "/glass-bottle-milk.jpg",
+    cutout: { src: "/cutouts/milk.webp", width: 303, height: 825 },
     ingredients: [
       "Whole Farm Milk",
       "Slow-Reduced Rabri",

@@ -13,11 +13,10 @@
 
 ## ✨ Key Features & Architecture
 
-### 1. Dynamic Auto-Scrolling Hero Carousel
-- Built with **Framer Motion** (`AnimatePresence`).
-- Auto-scrolls every 5 seconds through curated top-selling creations (`heroFeaturedProducts`).
-- Pauses smoothly on hover and supports manual navigation via circular glassmorphic arrow buttons and active dot indicators.
-- **Future-Proof**: Built dynamically by mapping over data arrays in `data/data.js` — new items added to the data file automatically appear in the carousel without touching UI components.
+### 1. Folded-Paper Home Page
+- Hero, page headers and section edges share one set of folded-paper shapes (`components/ui/Fold.js`).
+- Signature Collection fan (`components/SignatureCollection.js`), driven by `data/data.js`.
+- 3D cake studio (`components/CakeStudio.js`); Three.js is only downloaded when the visitor scrolls near it.
 
 ### 2. Bespoke Custom Order Studio (`/custom-order`)
 - Comprehensive design & quote request form:
@@ -35,11 +34,10 @@
   - **Estimated Pricing Policy**: Initial payment is based on an estimated quote; final costs exceeding the estimate are settled by the customer, and any surplus is strictly refunded by Sweetilo.
 - Interactive submission flow with confetti celebration, unique Quote ID generation (`#SWQ-XXXXX`), and direct WhatsApp link to the Head Baker.
 
-### 3. Glassmorphic Navigation & Brand Identity
-- Sticky glassmorphic navigation bar displaying the official brand logo (`public/Official Logo.png`).
-- Side-by-side category buttons (`Premium Cakes`, `Artisan Cookies`, `Dessert Cups`, `Glass Bottles`, `Custom Order`, and `About Us`).
-- Dedicated mobile drawer menu with touch-friendly navigation.
-- Deep Purple (`#4a196d`) brand theme accents paired with warm cream (`#FAF7F2`) and white surfaces.
+### 3. Navigation & Brand Identity
+- Sticky header with the official logo (`public/sweetilo-logo.png`, a trimmed web-size copy of `public/Official Logo.png`).
+- One palette in `tailwind.config.js`: logo purple (`plum`, `#500870`), its tints (`lilac`) and warm `cream`.
+- One type family, Hanken Grotesk. Shared `.btn`, `.chip`, `.field` and `.title` classes live in `app/globals.css`.
 
 ### 4. Floating Interactive Bucket (Cart) Drawer
 - Dynamic slide-over drawer powered by React Context (`BucketContext`).
@@ -103,14 +101,15 @@ sweetilo-prototype/
 │   ├── layout.js           # Root layout with Navbar, Footer & Bucket Context
 │   └── page.js             # Homepage with Hero Carousel & chef showcases
 ├── components/
-│   ├── BrandFeatures.js    # 3-pillar brand value cards
+│   ├── ui/                 # Fold shapes, page header, headings, product grid, reveal
+│   ├── SignatureCollection.js
+│   ├── Process.js
+│   ├── CakeStudio.js       # 3D cake designer
+│   ├── MenuBrowser.js      # Search, filter and sort (menu + explore)
 │   ├── BucketSidebar.js    # Slide-over cart drawer
-│   ├── FeaturedGrid.js     # Top collection showcase
-│   ├── FloatingBucketButton.js # Mobile floating cart shortcut
-│   ├── Footer.js           # Comprehensive footer with city hubs & contacts
-│   ├── HeroCarousel.js     # Dynamic auto-scrolling Framer Motion carousel
-│   ├── Navbar.js           # Sticky header with official logo & navigation
-│   └── ProductCard.js      # Individual creation card with fallback handling
+│   ├── Footer.js
+│   ├── Navbar.js
+│   └── ProductCard.js
 ├── context/
 │   └── BucketContext.js    # Global cart state & local storage synchronization
 ├── data/

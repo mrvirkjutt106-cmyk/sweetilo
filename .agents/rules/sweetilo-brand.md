@@ -3,7 +3,7 @@ trigger: always_on
 ---
 
 # Sweetilo Brand Guidelines
-- **Primary Color:** Deep Purple (Hex: #4a196d)
+- **Primary Color:** Logo Purple (Hex: #500870, `plum` in Tailwind)
 - **Background/Accent Colors:** Soft cream, white, and light lavender.
 - **Slogan:** "Baked on Cloud9, delivered to your heart"
 - **Vibe:** Premium, homemade, elegant, modern.

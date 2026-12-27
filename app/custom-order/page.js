@@ -27,6 +27,8 @@ import {
   ChevronDown,
 } from "lucide-react";
 import confetti from "canvas-confetti";
+import PageHero from "@/components/ui/PageHero";
+import { whatsappLink } from "@/lib/site";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SECURITY: Input sanitization
@@ -392,7 +394,7 @@ export default function CustomOrderPage() {
           particleCount: 120,
           spread: 80,
           origin: { y: 0.6 },
-          colors: ["#4a196d", "#672696", "#E0A94A", "#F3B552", "#FAF7F2"],
+          colors: ["#500870", "#74409A", "#C9ABDD", "#F5EFF9"],
         });
       } catch { /* ignore confetti errors */ }
 
@@ -401,17 +403,29 @@ export default function CustomOrderPage() {
   };
 
   return (
-    <div className="bg-[#FAF7F2] min-h-screen py-10 md:py-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Navigation Breadcrumb */}
-        <div className="mb-6 flex items-center gap-2 text-xs text-stone-500 font-medium">
-          <Link href="/" className="hover:text-[#4a196d] transition-colors">
-            Home
-          </Link>
-          <span>/</span>
-          <span className="text-[#4a196d] font-semibold">Custom Order & Bespoke Quote</span>
-        </div>
-
+    <div className="min-h-screen">
+      {!submissionResult && (
+        <PageHero
+          eyebrow="Made to order"
+          title={<>Your Custom <em>Dream Cake</em></>}
+          image={{
+            src: "/cutouts/lavender-cake.webp",
+            alt: "Custom lavender drip cake with piped rosettes",
+            width: 827,
+            height: 769,
+            imageClass: "left-1/2 top-[6%] h-auto w-[72%] -translate-x-1/2",
+          }}
+          actions={
+            <Link href="/#cake-studio" className="text-link text-plum">
+              Or design one in 3D
+            </Link>
+          }
+        >
+          Birthday cakes, wedding centrepieces and dessert boxes, baked from scratch. Tell us the
+          details and we&apos;ll reply on WhatsApp with an estimate.
+        </PageHero>
+      )}
+      <div className="shell pb-20 pt-10">
         {/* ----------------- SUBMISSION SUCCESS RECEIPT STATE ----------------- */}
         <AnimatePresence>
           {submissionResult ? (
@@ -419,84 +433,84 @@ export default function CustomOrderPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              className="bg-white rounded-[36px] border border-[#e5d2f2] p-8 sm:p-14 shadow-card max-w-3xl mx-auto text-center relative overflow-hidden"
+              className="bg-white rounded-card border border-plum/15 p-8 sm:p-14 shadow-paper max-w-3xl mx-auto text-center relative overflow-hidden"
             >
               {/* Background Glow */}
-              <div className="absolute -top-20 -right-20 w-64 h-64 bg-[#F6EFFC] rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute -top-20 -right-20 w-64 h-64 bg-lilac-pale rounded-full blur-3xl pointer-events-none" />
 
-              <div className="w-20 h-20 rounded-full bg-[#F6EFFC] text-[#4a196d] flex items-center justify-center mx-auto mb-5 shadow-sm border border-[#e5d2f2]">
-                <CheckCircle2 className="w-10 h-10 text-[#4a196d]" />
+              <div className="w-20 h-20 rounded-full bg-lilac-pale text-plum flex items-center justify-center mx-auto mb-5 border border-plum/15">
+                <CheckCircle2 className="w-10 h-10 text-plum" />
               </div>
 
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F6EFFC] text-[#4a196d] border border-[#e5d2f2] text-xs font-bold uppercase tracking-wider mb-2">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lilac-pale text-plum border border-plum/15 text-sm font-medium mb-2">
                 <Sparkles className="w-3.5 h-3.5" />
                 Quote Request Received
               </div>
 
-              <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1F0F29] tracking-tight">
+              <h1 className="text-3xl sm:text-4xl font-medium text-ink tracking-tight">
                 Thank You, {submissionResult.data.fullName.split(" ")[0]}!
               </h1>
 
-              <p className="text-stone-600 text-sm max-w-lg mx-auto mt-3 leading-relaxed">
+              <p className="text-ink-soft text-sm max-w-lg mx-auto mt-3 leading-relaxed">
                 Your custom creation details have been dispatched to our COTHM Certified Head Baker. We will calculate an estimated quote and contact your WhatsApp shortly.
               </p>
 
               {/* Quote Reference Card */}
-              <div className="bg-[#FAF7F2] rounded-3xl p-6 sm:p-8 border border-[#e5d2f2] text-left mt-8 max-w-xl mx-auto space-y-4">
-                <div className="flex items-center justify-between border-b border-[#e5d2f2] pb-3">
+              <div className="bg-lilac-mist rounded-card p-6 sm:p-8 border border-plum/15 text-left mt-8 max-w-xl mx-auto space-y-4">
+                <div className="flex items-center justify-between border-b border-plum/15 pb-3">
                   <div>
-                    <span className="text-[11px] font-bold text-stone-500 uppercase tracking-wider">
+                    <span className="text-sm font-medium text-ink-soft ">
                       Quote Reference
                     </span>
-                    <p className="font-mono text-lg font-black text-[#4a196d]">
+                    <p className="font-mono text-lg font-medium text-plum">
                       {submissionResult.quoteId}
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="text-[11px] font-bold text-stone-500 uppercase tracking-wider">
+                    <span className="text-sm font-medium text-ink-soft ">
                       Status
                     </span>
-                    <span className="block text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full mt-0.5">
+                    <span className="block text-sm font-medium text-plum bg-lilac-pale px-2.5 py-0.5 rounded-full mt-0.5">
                       Reviewing Details
                     </span>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                   <div>
-                    <span className="text-stone-500 font-medium">Product Type:</span>
-                    <p className="font-semibold text-stone-800 capitalize mt-0.5">
+                    <span className="text-ink-soft font-medium">Product Type:</span>
+                    <p className="font-medium text-ink capitalize mt-0.5">
                       {submissionResult.data.productType}
                     </p>
                   </div>
                   <div>
-                    <span className="text-stone-500 font-medium">Delivery Date:</span>
-                    <p className="font-semibold text-stone-800 mt-0.5">
+                    <span className="text-ink-soft font-medium">Delivery Date:</span>
+                    <p className="font-medium text-ink mt-0.5">
                       {submissionResult.data.deliveryDate} ({submissionResult.data.deliveryTime})
                     </p>
                   </div>
                   <div>
-                    <span className="text-stone-500 font-medium">Serving Size:</span>
-                    <p className="font-semibold text-stone-800 mt-0.5">
+                    <span className="text-ink-soft font-medium">Serving Size:</span>
+                    <p className="font-medium text-ink mt-0.5">
                       {submissionResult.data.servingSize || submissionResult.data.customGuestCount}
                     </p>
                   </div>
                   <div>
-                    <span className="text-stone-500 font-medium">WhatsApp Contact:</span>
-                    <p className="font-semibold text-stone-800 mt-0.5">
+                    <span className="text-ink-soft font-medium">WhatsApp Contact:</span>
+                    <p className="font-medium text-ink mt-0.5">
                       {submissionResult.data.phone}
                     </p>
                   </div>
                   <div className="sm:col-span-2">
-                    <span className="text-stone-500 font-medium">Theme & Notes:</span>
-                    <p className="font-semibold text-stone-800 mt-0.5 italic">
+                    <span className="text-ink-soft font-medium">Theme & Notes:</span>
+                    <p className="font-medium text-ink mt-0.5 italic">
                       &ldquo;{submissionResult.data.themeDescription}&rdquo;
                     </p>
                   </div>
                   {submissionResult.filesCount > 0 && (
                     <div className="sm:col-span-2">
-                      <span className="text-stone-500 font-medium">Reference Images Attached:</span>
-                      <p className="font-semibold text-stone-800 mt-0.5">
+                      <span className="text-ink-soft font-medium">Reference Images Attached:</span>
+                      <p className="font-medium text-ink mt-0.5">
                         {submissionResult.filesCount} image(s) uploaded for baker review
                       </p>
                     </div>
@@ -505,14 +519,12 @@ export default function CustomOrderPage() {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-8">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3.5 mt-8">
                 <a
-                  href={`https://wa.me/923008457933?text=${encodeURIComponent(
-                    `Hi Sweetilo! I just submitted a Custom Order Quote with ID ${submissionResult.quoteId}. Can we connect about the details?`
-                  )}`}
+                  href={whatsappLink(`Hi Sweetilo! I just submitted a Custom Order Quote with ID ${submissionResult.quoteId}. Can we connect about the details?`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition-colors shadow-md"
+                  className="btn btn-primary w-full sm:w-auto"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Chat on WhatsApp with Baker</span>
@@ -538,14 +550,14 @@ export default function CustomOrderPage() {
                     setUploadedFiles([]);
                     setTermsAgreed(false);
                   }}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#FAF7F2] text-[#4a196d] border border-[#e5d2f2] text-xs font-bold hover:bg-[#F6EFFC] transition-colors"
+                  className="btn btn-outline w-full sm:w-auto"
                 >
                   <span>Submit Another Custom Request</span>
                 </button>
 
                 <Link
                   href="/"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white text-stone-700 border border-stone-200 text-xs font-bold hover:bg-stone-50 transition-colors"
+                  className="btn btn-outline w-full sm:w-auto"
                 >
                   <span>Return to Homepage</span>
                 </Link>
@@ -554,69 +566,21 @@ export default function CustomOrderPage() {
           ) : (
             /* ----------------- CUSTOM ORDER FORM VIEW ----------------- */
             <div>
-              {/* Header Hero Banner */}
-              <div className="text-center max-w-3xl mx-auto mb-12">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F6EFFC] text-[#4a196d] border border-[#e5d2f2] text-xs font-bold uppercase tracking-wider mb-4">
-                  <Award className="w-4 h-4 text-[#4a196d]" />
-                  Bespoke Studio • COTHM Certified Baker
-                </div>
-
-                <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1F0F29] tracking-tight leading-tight">
-                  Design Your <span className="text-[#4a196d] italic font-serif">Custom Dream</span> Creation
-                </h1>
-
-                <p className="text-stone-600 text-xs sm:text-sm md:text-base mt-4 leading-relaxed font-sans max-w-2xl mx-auto">
-                  From vintage lambeth birthday cakes and celebratory multi-tiered wedding centerpieces to personalized dessert boxes, we bake your vision to life from scratch using 100% French grass-fed butter and pure Belgian chocolate.
-                </p>
-
-                {/* Trust Highlights */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6 text-left">
-                  <div className="bg-white rounded-2xl p-3.5 border border-[#e5d2f2] shadow-xs flex items-center gap-2.5">
-                    <Clock className="w-4 h-4 text-[#4a196d] shrink-0" />
-                    <div>
-                      <span className="block text-[11px] font-bold text-[#1F0F29]">3-Day Notice</span>
-                      <span className="text-[10px] text-stone-500">Carefully handcrafted</span>
-                    </div>
-                  </div>
-                  <div className="bg-white rounded-2xl p-3.5 border border-[#e5d2f2] shadow-xs flex items-center gap-2.5">
-                    <ShieldCheck className="w-4 h-4 text-[#4a196d] shrink-0" />
-                    <div>
-                      <span className="block text-[11px] font-bold text-[#1F0F29]">Full Prepayment</span>
-                      <span className="text-[10px] text-stone-500">Secures your date slot</span>
-                    </div>
-                  </div>
-                  <div className="bg-white rounded-2xl p-3.5 border border-[#e5d2f2] shadow-xs flex items-center gap-2.5">
-                    <Scale className="w-4 h-4 text-[#4a196d] shrink-0" />
-                    <div>
-                      <span className="block text-[11px] font-bold text-[#1F0F29]">Fair Estimation</span>
-                      <span className="text-[10px] text-stone-500">Transparent refund/balance</span>
-                    </div>
-                  </div>
-                  <div className="bg-white rounded-2xl p-3.5 border border-[#e5d2f2] shadow-xs flex items-center gap-2.5">
-                    <MessageSquare className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <div>
-                      <span className="block text-[11px] font-bold text-[#1F0F29]">WhatsApp Consult</span>
-                      <span className="text-[10px] text-stone-500">Direct design review</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
               {/* Main Content: Form & Policies */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Left: Form Container */}
-                <div className="lg:col-span-8 bg-white rounded-[32px] border border-[#e5d2f2] p-6 sm:p-10 shadow-card">
-                  <div className="border-b border-purple-50 pb-5 mb-8">
+                <div className="lg:col-span-8 bg-white rounded-card border border-plum/15 p-6 sm:p-10 shadow-paper">
+                  <div className="border-b border-plum/15 pb-5 mb-8">
                     <div className="flex items-center justify-between">
                       <div>
-                        <h2 className="font-serif text-2xl font-bold text-[#1F0F29]">
+                        <h2 className="text-2xl font-medium text-ink">
                           Bespoke Order Specifications
                         </h2>
-                        <p className="text-xs text-stone-500 mt-1">
+                        <p className="text-sm text-ink-soft mt-1">
                           Please provide accurate details so our bakers can prepare an exact estimate.
                         </p>
                       </div>
-                      <span className="hidden sm:inline-block text-[11px] font-semibold text-[#4a196d] bg-[#F6EFFC] px-3 py-1 rounded-full border border-[#e5d2f2]">
+                      <span className="hidden sm:inline-block text-sm font-medium text-plum bg-lilac-pale px-3 py-1 rounded-full border border-plum/15">
                         * Required Fields
                       </span>
                     </div>
@@ -627,26 +591,22 @@ export default function CustomOrderPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {/* Full Name */}
                       <div>
-                        <label className="block text-xs font-bold text-[#1F0F29] uppercase tracking-wider mb-2">
-                          Full Name <span className="text-rose-500">*</span>
+                        <label className="label">
+                          Full Name <span className="text-rose-700">*</span>
                         </label>
                         <div className="relative">
-                          <User className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <User className="w-4 h-4 text-ink-soft absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                           <input
                             type="text"
                             name="fullName"
                             value={formData.fullName}
                             onChange={handleInputChange}
                             placeholder="e.g., Sarah Fatima"
-                            className={`w-full pl-10 pr-4 py-3 rounded-2xl border text-xs sm:text-sm font-sans focus:outline-hidden focus:ring-2 transition-all ${
-                              formErrors.fullName
-                                ? "border-rose-400 bg-rose-50/30 focus:ring-rose-200"
-                                : "border-stone-200 focus:border-[#4a196d] focus:ring-[#e5d2f2]"
-                            }`}
+                            className={`field pl-11 ${formErrors.fullName ? "field-error" : ""}`}
                           />
                         </div>
                         {formErrors.fullName && (
-                          <p className="text-rose-500 text-[11px] font-medium mt-1.5 flex items-center gap-1">
+                          <p className="text-rose-700 text-sm font-medium mt-1.5 flex items-center gap-1">
                             <AlertCircle className="w-3.5 h-3.5" />
                             {formErrors.fullName}
                           </p>
@@ -656,30 +616,26 @@ export default function CustomOrderPage() {
                       {/* Phone Number (WhatsApp preferred) */}
                       <div>
                         <div className="flex items-center justify-between mb-2">
-                          <label className="block text-xs font-bold text-[#1F0F29] uppercase tracking-wider">
-                            Phone Number <span className="text-rose-500">*</span>
+                          <label className="label">
+                            Phone Number <span className="text-rose-700">*</span>
                           </label>
-                          <span className="text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                          <span className="text-sm text-plum font-medium bg-lilac-pale px-2 py-0.5 rounded-full border border-plum/20">
                             WhatsApp Preferred
                           </span>
                         </div>
                         <div className="relative">
-                          <Phone className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <Phone className="w-4 h-4 text-ink-soft absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                           <input
                             type="tel"
                             name="phone"
                             value={formData.phone}
                             onChange={handleInputChange}
                             placeholder="+92 300 1234567"
-                            className={`w-full pl-10 pr-4 py-3 rounded-2xl border text-xs sm:text-sm font-sans focus:outline-hidden focus:ring-2 transition-all ${
-                              formErrors.phone
-                                ? "border-rose-400 bg-rose-50/30 focus:ring-rose-200"
-                                : "border-stone-200 focus:border-[#4a196d] focus:ring-[#e5d2f2]"
-                            }`}
+                            className={`field pl-11 ${formErrors.phone ? "field-error" : ""}`}
                           />
                         </div>
                         {formErrors.phone && (
-                          <p className="text-rose-500 text-[11px] font-medium mt-1.5 flex items-center gap-1">
+                          <p className="text-rose-700 text-sm font-medium mt-1.5 flex items-center gap-1">
                             <AlertCircle className="w-3.5 h-3.5" />
                             {formErrors.phone}
                           </p>
@@ -691,27 +647,27 @@ export default function CustomOrderPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       {/* City Selector */}
                       <div className="sm:col-span-1">
-                        <label className="block text-xs font-bold text-[#1F0F29] uppercase tracking-wider mb-2">
-                          City Hub <span className="text-rose-500">*</span>
+                        <label className="label">
+                          City Hub <span className="text-rose-700">*</span>
                         </label>
                         <div className="relative">
-                          <MapPin className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <MapPin className="w-4 h-4 text-ink-soft absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                           <select
                             name="city"
                             value={formData.city}
                             onChange={handleInputChange}
-                            className="w-full pl-10 pr-8 py-3 rounded-2xl border border-stone-200 text-xs sm:text-sm font-sans focus:outline-hidden focus:ring-2 focus:border-[#4a196d] focus:ring-[#e5d2f2] appearance-none bg-white cursor-pointer"
+                            className="field pl-11 pr-11 appearance-none cursor-pointer"
                           >
                             <option value="Lahore">Lahore (All Areas)</option>
                           </select>
-                          <ChevronDown className="w-4 h-4 text-stone-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <ChevronDown className="w-4 h-4 text-ink-soft absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                       </div>
 
                       {/* Delivery Address */}
                       <div className="sm:col-span-2">
-                        <label className="block text-xs font-bold text-[#1F0F29] uppercase tracking-wider mb-2">
-                          Delivery Address <span className="text-rose-500">*</span>
+                        <label className="label">
+                          Delivery Address <span className="text-rose-700">*</span>
                         </label>
                         <div className="relative">
                           <input
@@ -720,15 +676,11 @@ export default function CustomOrderPage() {
                             value={formData.address}
                             onChange={handleInputChange}
                             placeholder="House #, Street, Phase/Sector, Landmark..."
-                            className={`w-full px-4 py-3 rounded-2xl border text-xs sm:text-sm font-sans focus:outline-hidden focus:ring-2 transition-all ${
-                              formErrors.address
-                                ? "border-rose-400 bg-rose-50/30 focus:ring-rose-200"
-                                : "border-stone-200 focus:border-[#4a196d] focus:ring-[#e5d2f2]"
-                            }`}
+                            className={`field ${formErrors.address ? "field-error" : ""}`}
                           />
                         </div>
                         {formErrors.address && (
-                          <p className="text-rose-500 text-[11px] font-medium mt-1.5 flex items-center gap-1">
+                          <p className="text-rose-700 text-sm font-medium mt-1.5 flex items-center gap-1">
                             <AlertCircle className="w-3.5 h-3.5" />
                             {formErrors.address}
                           </p>
@@ -741,35 +693,31 @@ export default function CustomOrderPage() {
                       {/* Desired Delivery Date with Calendar Picker */}
                       <div>
                         <div className="flex items-center justify-between mb-2">
-                          <label className="block text-xs font-bold text-[#1F0F29] uppercase tracking-wider">
-                            Desired Delivery Date <span className="text-rose-500">*</span>
+                          <label className="label">
+                            Desired Delivery Date <span className="text-rose-700">*</span>
                           </label>
-                          <span className="text-[10px] text-[#4a196d] font-bold">
+                          <span className="text-sm text-plum font-medium">
                             Min. 3 Days Notice
                           </span>
                         </div>
                         <div className="relative">
-                          <Calendar className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <Calendar className="w-4 h-4 text-ink-soft absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                           <input
                             type="date"
                             name="deliveryDate"
                             min={minDeliveryDate}
                             value={formData.deliveryDate}
                             onChange={handleInputChange}
-                            className={`w-full pl-10 pr-4 py-3 rounded-2xl border text-xs sm:text-sm font-sans focus:outline-hidden focus:ring-2 transition-all bg-white ${
-                              formErrors.deliveryDate
-                                ? "border-rose-400 bg-rose-50/30 focus:ring-rose-200"
-                                : "border-stone-200 focus:border-[#4a196d] focus:ring-[#e5d2f2]"
-                            }`}
+                            className={`field pl-11 ${formErrors.deliveryDate ? "field-error" : ""}`}
                           />
                         </div>
                         {formErrors.deliveryDate ? (
-                          <p className="text-rose-500 text-[11px] font-medium mt-1.5 flex items-center gap-1">
+                          <p className="text-rose-700 text-sm font-medium mt-1.5 flex items-center gap-1">
                             <AlertCircle className="w-3.5 h-3.5" />
                             {formErrors.deliveryDate}
                           </p>
                         ) : (
-                          <p className="text-[11px] text-stone-500 mt-1">
+                          <p className="text-sm text-ink-soft mt-1">
                             Earliest available slot: {minDeliveryDate}
                           </p>
                         )}
@@ -777,20 +725,16 @@ export default function CustomOrderPage() {
 
                       {/* Desired Delivery Time */}
                       <div>
-                        <label className="block text-xs font-bold text-[#1F0F29] uppercase tracking-wider mb-2">
-                          Desired Delivery Time <span className="text-rose-500">*</span>
+                        <label className="label">
+                          Desired Delivery Time <span className="text-rose-700">*</span>
                         </label>
                         <div className="relative">
-                          <Clock className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <Clock className="w-4 h-4 text-ink-soft absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                           <select
                             name="deliveryTime"
                             value={formData.deliveryTime}
                             onChange={handleInputChange}
-                            className={`w-full pl-10 pr-8 py-3 rounded-2xl border text-xs sm:text-sm font-sans focus:outline-hidden focus:ring-2 transition-all appearance-none bg-white cursor-pointer ${
-                              formErrors.deliveryTime
-                                ? "border-rose-400 bg-rose-50/30 focus:ring-rose-200"
-                                : "border-stone-200 focus:border-[#4a196d] focus:ring-[#e5d2f2]"
-                            }`}
+                            className={`field pl-11 pr-11 appearance-none cursor-pointer ${formErrors.deliveryTime ? "field-error" : ""}`}
                           >
                             {TIME_SLOTS.map((slot) => (
                               <option key={slot.value} value={slot.value}>
@@ -798,10 +742,10 @@ export default function CustomOrderPage() {
                               </option>
                             ))}
                           </select>
-                          <ChevronDown className="w-4 h-4 text-stone-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <ChevronDown className="w-4 h-4 text-ink-soft absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                         {formErrors.deliveryTime && (
-                          <p className="text-rose-500 text-[11px] font-medium mt-1.5 flex items-center gap-1">
+                          <p className="text-rose-700 text-sm font-medium mt-1.5 flex items-center gap-1">
                             <AlertCircle className="w-3.5 h-3.5" />
                             {formErrors.deliveryTime}
                           </p>
@@ -811,19 +755,15 @@ export default function CustomOrderPage() {
 
                     {/* 4. Type of Product Dropdown */}
                     <div>
-                      <label className="block text-xs font-bold text-[#1F0F29] uppercase tracking-wider mb-2">
-                        Type of Product <span className="text-rose-500">*</span>
+                      <label className="label">
+                        Type of Product <span className="text-rose-700">*</span>
                       </label>
                       <div className="relative">
                         <select
                           name="productType"
                           value={formData.productType}
                           onChange={handleInputChange}
-                          className={`w-full px-4 py-3 rounded-2xl border text-xs sm:text-sm font-sans focus:outline-hidden focus:ring-2 transition-all appearance-none bg-white cursor-pointer ${
-                            formErrors.productType
-                              ? "border-rose-400 bg-rose-50/30 focus:ring-rose-200"
-                              : "border-stone-200 focus:border-[#4a196d] focus:ring-[#e5d2f2]"
-                          }`}
+                          className={`field appearance-none cursor-pointer ${formErrors.productType ? "field-error" : ""}`}
                         >
                           {PRODUCT_TYPES.map((type) => (
                             <option key={type.value} value={type.value}>
@@ -831,10 +771,10 @@ export default function CustomOrderPage() {
                             </option>
                           ))}
                         </select>
-                        <ChevronDown className="w-4 h-4 text-stone-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <ChevronDown className="w-4 h-4 text-ink-soft absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       </div>
                       {formErrors.productType && (
-                        <p className="text-rose-500 text-[11px] font-medium mt-1.5 flex items-center gap-1">
+                        <p className="text-rose-700 text-sm font-medium mt-1.5 flex items-center gap-1">
                           <AlertCircle className="w-3.5 h-3.5" />
                           {formErrors.productType}
                         </p>
@@ -844,19 +784,15 @@ export default function CustomOrderPage() {
                     {/* 5. Serving Size / Number of Guests */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bold text-[#1F0F29] uppercase tracking-wider mb-2">
-                          Serving Size / Guests <span className="text-rose-500">*</span>
+                        <label className="label">
+                          Serving Size / Guests <span className="text-rose-700">*</span>
                         </label>
                         <div className="relative">
                           <select
                             name="servingSize"
                             value={formData.servingSize}
                             onChange={handleInputChange}
-                            className={`w-full px-4 py-3 rounded-2xl border text-xs sm:text-sm font-sans focus:outline-hidden focus:ring-2 transition-all appearance-none bg-white cursor-pointer ${
-                              formErrors.servingSize
-                                ? "border-rose-400 bg-rose-50/30 focus:ring-rose-200"
-                                : "border-stone-200 focus:border-[#4a196d] focus:ring-[#e5d2f2]"
-                            }`}
+                            className={`field appearance-none cursor-pointer ${formErrors.servingSize ? "field-error" : ""}`}
                           >
                             {SERVING_OPTIONS.map((opt) => (
                               <option key={opt.value} value={opt.value}>
@@ -864,10 +800,10 @@ export default function CustomOrderPage() {
                               </option>
                             ))}
                           </select>
-                          <ChevronDown className="w-4 h-4 text-stone-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                          <ChevronDown className="w-4 h-4 text-ink-soft absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                         </div>
                         {formErrors.servingSize && (
-                          <p className="text-rose-500 text-[11px] font-medium mt-1.5 flex items-center gap-1">
+                          <p className="text-rose-700 text-sm font-medium mt-1.5 flex items-center gap-1">
                             <AlertCircle className="w-3.5 h-3.5" />
                             {formErrors.servingSize}
                           </p>
@@ -876,7 +812,7 @@ export default function CustomOrderPage() {
 
                       {/* Custom number if preferred */}
                       <div>
-                        <label className="block text-xs font-bold text-[#1F0F29] uppercase tracking-wider mb-2">
+                        <label className="label">
                           Exact Headcount or Weight (Optional)
                         </label>
                         <input
@@ -885,7 +821,7 @@ export default function CustomOrderPage() {
                           value={formData.customGuestCount}
                           onChange={handleInputChange}
                           placeholder="e.g. 18 Guests or 3.5 lbs cake"
-                          className="w-full px-4 py-3 rounded-2xl border border-stone-200 text-xs sm:text-sm font-sans focus:outline-hidden focus:ring-2 focus:border-[#4a196d] focus:ring-[#e5d2f2]"
+                          className="field"
                         />
                       </div>
                     </div>
@@ -893,11 +829,11 @@ export default function CustomOrderPage() {
                     {/* 6. Flavor Preferences */}
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <label className="block text-xs font-bold text-[#1F0F29] uppercase tracking-wider">
-                          Flavor Preferences <span className="text-rose-500">*</span>
+                        <label className="label">
+                          Flavor Preferences <span className="text-rose-700">*</span>
                         </label>
-                        <span className="text-[10px] text-stone-500">
-                          Select one or multiple options
+                        <span className="text-sm text-ink-soft">
+                          Pick one or more
                         </span>
                       </div>
 
@@ -910,14 +846,14 @@ export default function CustomOrderPage() {
                               type="button"
                               key={flavor}
                               onClick={() => toggleFlavor(flavor)}
-                              className={`text-xs px-3 py-1.5 rounded-full transition-all flex items-center gap-1.5 border ${
-                                isSelected
-                                  ? "bg-[#4a196d] text-white border-[#4a196d] font-bold shadow-xs"
-                                  : "bg-white text-stone-700 border-stone-200 hover:border-[#4a196d] hover:bg-[#F6EFFC]"
+                              className={`text-sm px-3 py-1.5 rounded-full transition-all flex items-center gap-1.5 border ${
+ isSelected
+ ? "bg-plum text-white border-plum font-medium "
+                                  : "bg-white text-ink border-plum/15 hover:border-plum hover:bg-lilac-pale"
                               }`}
                             >
                               <span>{flavor}</span>
-                              {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-amber-300" />}
+                              {isSelected && <CheckCircle2 className="w-3.5 h-3.5 text-lilac" />}
                             </button>
                           );
                         })}
@@ -930,10 +866,10 @@ export default function CustomOrderPage() {
                         value={formData.customFlavorNotes}
                         onChange={handleInputChange}
                         placeholder="Special flavor combination or dietary requests (e.g. Eggless, Low Sugar, Nut-Free)..."
-                        className="w-full px-4 py-2.5 rounded-2xl border border-stone-200 text-xs sm:text-sm font-sans focus:outline-hidden focus:ring-2 focus:border-[#4a196d] focus:ring-[#e5d2f2]"
+                        className="field"
                       />
                       {formErrors.flavor && (
-                        <p className="text-rose-500 text-[11px] font-medium mt-1.5 flex items-center gap-1">
+                        <p className="text-rose-700 text-sm font-medium mt-1.5 flex items-center gap-1">
                           <AlertCircle className="w-3.5 h-3.5" />
                           {formErrors.flavor}
                         </p>
@@ -942,8 +878,8 @@ export default function CustomOrderPage() {
 
                     {/* 7. Theme / Design Description (Text Area) */}
                     <div>
-                      <label className="block text-xs font-bold text-[#1F0F29] uppercase tracking-wider mb-2">
-                        Theme / Design Description <span className="text-rose-500">*</span>
+                      <label className="label">
+                        Theme / Design Description <span className="text-rose-700">*</span>
                       </label>
                       <textarea
                         name="themeDescription"
@@ -951,14 +887,10 @@ export default function CustomOrderPage() {
                         value={formData.themeDescription}
                         onChange={handleInputChange}
                         placeholder="Describe your design vision: occasion (birthday, wedding, anniversary), color scheme, personalized message on cake/box, aesthetic style (e.g. vintage piping, modern floral, gold leaf accents), or cake topper requests..."
-                        className={`w-full p-4 rounded-2xl border text-xs sm:text-sm font-sans focus:outline-hidden focus:ring-2 transition-all leading-relaxed ${
-                          formErrors.themeDescription
-                            ? "border-rose-400 bg-rose-50/30 focus:ring-rose-200"
-                            : "border-stone-200 focus:border-[#4a196d] focus:ring-[#e5d2f2]"
-                        }`}
+                        className={`field ${formErrors.themeDescription ? "field-error" : ""}`}
                       />
                       {formErrors.themeDescription && (
-                        <p className="text-rose-500 text-[11px] font-medium mt-1.5 flex items-center gap-1">
+                        <p className="text-rose-700 text-sm font-medium mt-1.5 flex items-center gap-1">
                           <AlertCircle className="w-3.5 h-3.5" />
                           {formErrors.themeDescription}
                         </p>
@@ -967,14 +899,14 @@ export default function CustomOrderPage() {
 
                     {/* 8. File Upload (For Reference Images) */}
                     <div>
-                      <label className="block text-xs font-bold text-[#1F0F29] uppercase tracking-wider mb-2">
+                      <label className="label">
                         File Upload (Reference Images / Design Inspiration)
                       </label>
 
                       {/* Dropzone container */}
                       <div
                         onClick={() => fileInputRef.current?.click()}
-                        className="border-2 border-dashed border-[#e5d2f2] hover:border-[#4a196d] bg-[#FAF7F2]/60 hover:bg-[#F6EFFC]/40 rounded-2xl p-6 text-center cursor-pointer transition-all group"
+                        className="border-2 border-dashed border-plum/15 hover:border-plum bg-lilac-mist hover:bg-lilac-pale rounded-2xl p-6 text-center cursor-pointer transition-all group"
                       >
                         <input
                           ref={fileInputRef}
@@ -984,14 +916,14 @@ export default function CustomOrderPage() {
                           onChange={handleFileChange}
                           className="hidden"
                         />
-                        <div className="w-12 h-12 rounded-full bg-white text-[#4a196d] shadow-sm flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
-                          <UploadCloud className="w-6 h-6 text-[#4a196d]" />
+                        <div className="w-12 h-12 rounded-full bg-white text-plum flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">
+                          <UploadCloud className="w-6 h-6 text-plum" />
                         </div>
-                        <p className="text-xs sm:text-sm font-bold text-[#1F0F29]">
+                        <p className="text-sm font-medium text-ink">
                           Click or drag photos here to upload
                         </p>
-                        <p className="text-[11px] text-stone-500 mt-1">
-                          Upload Pinterest inspiration, color palettes, sketch, or greeting font ideas (PNG, JPG, WEBP up to 10MB)
+                        <p className="text-sm text-ink-soft mt-1">
+                          Upload Pinterest inspiration, color palettes, sketch, or greeting font ideas (PNG, JPG, WEBP up to 5MB)
                         </p>
                       </div>
 
@@ -1001,7 +933,7 @@ export default function CustomOrderPage() {
                           {uploadedFiles.map((fileObj) => (
                             <div
                               key={fileObj.id}
-                              className="relative group rounded-2xl overflow-hidden border border-[#e5d2f2] bg-white shadow-xs aspect-square"
+                              className="relative group rounded-2xl overflow-hidden border border-plum/15 bg-white aspect-square"
                             >
                               <img
                                 src={fileObj.previewUrl}
@@ -1009,7 +941,7 @@ export default function CustomOrderPage() {
                                 className="w-full h-full object-cover"
                               />
                               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-2">
-                                <span className="text-[10px] text-white truncate font-medium">
+                                <span className="text-sm text-white truncate font-medium">
                                   {fileObj.name} ({fileObj.size}MB)
                                 </span>
                                 <button
@@ -1031,17 +963,17 @@ export default function CustomOrderPage() {
                     </div>
 
                     {/* ----------------- TERMS & CONDITIONS / ORDER POLICIES SECTION ----------------- */}
-                    <div className="pt-6 border-t border-[#e5d2f2]">
-                      <div className="rounded-3xl bg-[#FAF7F2] border-2 border-[#e5d2f2] p-6 sm:p-8 space-y-6">
+                    <div className="pt-6 border-t border-plum/15">
+                      <div className="rounded-card bg-lilac-mist border-2 border-plum/15 p-6 sm:p-8 space-y-6">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-2xl bg-[#4a196d] text-white flex items-center justify-center shrink-0 shadow-sm">
-                            <FileText className="w-5 h-5 text-amber-300" />
+                          <div className="w-10 h-10 rounded-2xl bg-plum text-white flex items-center justify-center shrink-0 ">
+                            <FileText className="w-5 h-5 text-lilac" />
                           </div>
                           <div>
-                            <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1F0F29]">
+                            <h3 className="text-lg sm:text-xl font-medium text-ink">
                               Order Policies & Important Notes
                             </h3>
-                            <p className="text-xs text-stone-600">
+                            <p className="text-sm text-ink-soft">
                               Please review our bespoke baking guidelines prior to submitting your quote request.
                             </p>
                           </div>
@@ -1050,63 +982,63 @@ export default function CustomOrderPage() {
                         {/* Three Structured Policy Cards */}
                         <div className="grid grid-cols-1 gap-4">
                           {/* 1. Advance Notice */}
-                          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#e5d2f2] shadow-xs flex items-start gap-3.5">
-                            <div className="w-8 h-8 rounded-xl bg-[#F6EFFC] text-[#4a196d] flex items-center justify-center shrink-0 mt-0.5">
-                              <Clock className="w-4 h-4 text-[#4a196d]" />
+                          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-plum/15 flex items-start gap-3.5">
+                            <div className="w-8 h-8 rounded-2xl bg-lilac-pale text-plum flex items-center justify-center shrink-0 mt-0.5">
+                              <Clock className="w-4 h-4 text-plum" />
                             </div>
                             <div className="space-y-1">
-                              <h4 className="text-xs font-bold text-[#1F0F29] uppercase tracking-wider flex items-center gap-2">
+                              <h4 className="text-sm font-medium text-ink flex items-center gap-2">
                                 <span>Advance Notice</span>
-                                <span className="text-[10px] font-bold text-[#4a196d] bg-[#F6EFFC] px-2 py-0.5 rounded-full">
+                                <span className="text-sm font-medium text-plum bg-lilac-pale px-2 py-0.5 rounded-full">
                                   Policy 01
                                 </span>
                               </h4>
-                              <p className="text-xs sm:text-sm text-stone-700 font-semibold leading-relaxed">
+                              <p className="text-sm text-ink font-medium leading-relaxed">
                                 All custom orders must be placed a maximum of 3 days prior to the desired delivery date.
                               </p>
-                              <p className="text-[11px] text-stone-500 leading-normal">
+                              <p className="text-sm text-ink-soft leading-normal">
                                 This allows our certified pastry artists adequate time to prep micro-batches, curate specialty imported ingredients, and execute intricate sugar craft.
                               </p>
                             </div>
                           </div>
 
                           {/* 2. Payment Requirement */}
-                          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#e5d2f2] shadow-xs flex items-start gap-3.5">
-                            <div className="w-8 h-8 rounded-xl bg-[#F6EFFC] text-[#4a196d] flex items-center justify-center shrink-0 mt-0.5">
-                              <ShieldCheck className="w-4 h-4 text-[#4a196d]" />
+                          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-plum/15 flex items-start gap-3.5">
+                            <div className="w-8 h-8 rounded-2xl bg-lilac-pale text-plum flex items-center justify-center shrink-0 mt-0.5">
+                              <ShieldCheck className="w-4 h-4 text-plum" />
                             </div>
                             <div className="space-y-1">
-                              <h4 className="text-xs font-bold text-[#1F0F29] uppercase tracking-wider flex items-center gap-2">
+                              <h4 className="text-sm font-medium text-ink flex items-center gap-2">
                                 <span>Payment Requirement</span>
-                                <span className="text-[10px] font-bold text-[#4a196d] bg-[#F6EFFC] px-2 py-0.5 rounded-full">
+                                <span className="text-sm font-medium text-plum bg-lilac-pale px-2 py-0.5 rounded-full">
                                   Policy 02
                                 </span>
                               </h4>
-                              <p className="text-xs sm:text-sm text-stone-700 font-semibold leading-relaxed">
+                              <p className="text-sm text-ink font-medium leading-relaxed">
                                 Custom orders are only confirmed upon full payment in advance.
                               </p>
-                              <p className="text-[11px] text-stone-500 leading-normal">
+                              <p className="text-sm text-ink-soft leading-normal">
                                 Since each creation is completely customized to your bespoke theme, our bakehouse reserves baking schedule and slots exclusively following payment receipt.
                               </p>
                             </div>
                           </div>
 
                           {/* 3. Estimated Pricing Policy */}
-                          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#e5d2f2] shadow-xs flex items-start gap-3.5">
-                            <div className="w-8 h-8 rounded-xl bg-[#F6EFFC] text-[#4a196d] flex items-center justify-center shrink-0 mt-0.5">
-                              <Scale className="w-4 h-4 text-[#4a196d]" />
+                          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-plum/15 flex items-start gap-3.5">
+                            <div className="w-8 h-8 rounded-2xl bg-lilac-pale text-plum flex items-center justify-center shrink-0 mt-0.5">
+                              <Scale className="w-4 h-4 text-plum" />
                             </div>
                             <div className="space-y-1">
-                              <h4 className="text-xs font-bold text-[#1F0F29] uppercase tracking-wider flex items-center gap-2">
+                              <h4 className="text-sm font-medium text-ink flex items-center gap-2">
                                 <span>Estimated Pricing Policy</span>
-                                <span className="text-[10px] font-bold text-[#4a196d] bg-[#F6EFFC] px-2 py-0.5 rounded-full">
+                                <span className="text-sm font-medium text-plum bg-lilac-pale px-2 py-0.5 rounded-full">
                                   Policy 03
                                 </span>
                               </h4>
-                              <p className="text-xs sm:text-sm text-stone-700 font-semibold leading-relaxed">
+                              <p className="text-sm text-ink font-medium leading-relaxed">
                                 The initial payment for a custom order is based on an estimated price. This price may change depending on specific design circumstances or ingredient requirements. If the final cost exceeds the estimate, the customer is required to pay the remaining balance. If the final cost is less than the estimate, Sweetilo is bound to refund the difference to the customer.
                               </p>
-                              <p className="text-[11px] text-stone-500 leading-normal">
+                              <p className="text-sm text-ink-soft leading-normal">
                                 Guaranteed 100% fair and transparent accounting. Zero hidden fees or unjustified surcharges.
                               </p>
                             </div>
@@ -1125,14 +1057,14 @@ export default function CustomOrderPage() {
                                   setFormErrors((prev) => ({ ...prev, terms: null }));
                                 }
                               }}
-                              className="mt-1 h-4 w-4 rounded-md border-stone-300 text-[#4a196d] focus:ring-[#4a196d] cursor-pointer"
+                              className="mt-1 h-4 w-4 rounded-2xl border-plum/15 text-plum focus:ring-plum cursor-pointer"
                             />
-                            <span className="text-xs text-stone-700 font-medium group-hover:text-[#4a196d] transition-colors leading-relaxed">
+                            <span className="text-sm text-ink font-medium group-hover:text-plum transition-colors leading-relaxed">
                               I have read, understood, and accept the <strong>Sweetilo Order Policies</strong> (3-Day Advance Notice, Full Advance Prepayment, and Estimated Pricing Adjustment/Refund Guarantee).
                             </span>
                           </label>
                           {formErrors.terms && (
-                            <p className="text-rose-500 text-[11px] font-medium mt-2 flex items-center gap-1">
+                            <p className="text-rose-700 text-sm font-medium mt-2 flex items-center gap-1">
                               <AlertCircle className="w-3.5 h-3.5" />
                               {formErrors.terms}
                             </p>
@@ -1148,7 +1080,7 @@ export default function CustomOrderPage() {
                         whileTap={{ scale: 0.99 }}
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full py-4 px-8 rounded-full bg-gradient-to-r from-[#4a196d] via-[#6f22a5] to-[#7e22ce] hover:from-[#3a1357] hover:to-[#6b21a8] text-white text-sm sm:text-base font-bold shadow-vibrant-purple hover:shadow-xl transition-all flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                        className="w-full py-4 px-8 rounded-full bg-plum hover:bg-plum-deep text-white text-sm sm:text-base font-medium shadow-paper hover:shadow-paper transition-all flex items-center justify-center gap-3 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                       >
                         {isSubmitting ? (
                           <>
@@ -1157,13 +1089,13 @@ export default function CustomOrderPage() {
                           </>
                         ) : (
                           <>
-                            <Sparkles className="w-5 h-5 text-amber-300" />
+                            <Sparkles className="w-5 h-5 text-lilac" />
                             <span>Request Custom Quote</span>
-                            <ArrowRight className="w-5 h-5 text-amber-300" />
+                            <ArrowRight className="w-5 h-5 text-lilac" />
                           </>
                         )}
                       </motion.button>
-                      <p className="text-center text-[11px] text-stone-500 mt-2.5">
+                      <p className="text-center text-sm text-ink-soft mt-2.5">
                         Our head baker usually replies on WhatsApp within 2 to 4 business hours.
                       </p>
                     </div>
@@ -1173,79 +1105,79 @@ export default function CustomOrderPage() {
                 {/* Right: Bespoke Studio Sidebar */}
                 <div className="lg:col-span-4 space-y-6">
                   {/* Baker Consultation Card */}
-                  <div className="bg-white rounded-3xl p-6 sm:p-7 border border-[#e5d2f2] shadow-card relative overflow-hidden">
-                    <div className="w-12 h-12 rounded-2xl bg-[#F6EFFC] text-[#4a196d] flex items-center justify-center mb-4">
-                      <Award className="w-6 h-6 text-[#4a196d]" />
+                  <div className="bg-white rounded-card p-6 sm:p-7 border border-plum/15 shadow-paper relative overflow-hidden">
+                    <div className="w-12 h-12 rounded-2xl bg-lilac-pale text-plum flex items-center justify-center mb-4">
+                      <Award className="w-6 h-6 text-plum" />
                     </div>
 
-                    <h3 className="font-serif text-xl font-bold text-[#1F0F29] mb-1">
+                    <h3 className="text-xl font-medium text-ink mb-1">
                       COTHM Certified Craft
                     </h3>
-                    <p className="text-xs text-stone-500 mb-4 leading-relaxed">
+                    <p className="text-sm text-ink-soft mb-4 leading-relaxed">
                       Every custom centerpiece is individually overseen by our certified pastry chef with uncompromising passion.
                     </p>
 
-                    <div className="space-y-3 text-xs text-stone-700 pt-2 border-t border-purple-50">
+                    <div className="space-y-3 text-sm text-ink pt-2 border-t border-plum/15">
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-plum shrink-0" />
                         <span>100% French Grass-fed Butter</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-plum shrink-0" />
                         <span>Pure Belgian Couverture Chocolate</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-plum shrink-0" />
                         <span>Zero Artificial Preservatives or Fillers</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-plum shrink-0" />
                         <span>Climate-Controlled Shockproof Delivery</span>
                       </div>
                     </div>
                   </div>
 
                   {/* 3-Step Process Guide */}
-                  <div className="bg-gradient-to-br from-[#4a196d] to-[#340f4e] rounded-3xl p-6 sm:p-7 text-white shadow-xl space-y-4">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-amber-300">
+                  <div className="bg-plum rounded-card p-6 sm:p-7 text-white shadow-paper space-y-4">
+                    <span className="text-sm font-medium text-lilac">
                       The Sweetilo Journey
                     </span>
-                    <h3 className="font-serif text-xl font-bold leading-tight">
+                    <h3 className="text-xl font-medium leading-tight">
                       How Custom Ordering Works
                     </h3>
 
-                    <div className="space-y-4 pt-2 text-xs">
+                    <div className="space-y-4 pt-2 text-sm">
                       <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded-full bg-white/20 text-amber-300 font-bold flex items-center justify-center shrink-0 text-xs">
+                        <div className="w-6 h-6 rounded-full bg-white/20 text-lilac font-medium flex items-center justify-center shrink-0 text-sm">
                           1
                         </div>
                         <div>
-                          <strong className="block text-white font-semibold">1. Submit Details</strong>
-                          <span className="text-purple-200 text-[11px]">
+                          <strong className="block text-white font-medium">1. Submit Details</strong>
+                          <span className="text-lilac-pale text-sm">
                             Share your date, serving size, flavor profile, and inspiration images.
                           </span>
                         </div>
                       </div>
 
                       <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded-full bg-white/20 text-amber-300 font-bold flex items-center justify-center shrink-0 text-xs">
+                        <div className="w-6 h-6 rounded-full bg-white/20 text-lilac font-medium flex items-center justify-center shrink-0 text-sm">
                           2
                         </div>
                         <div>
-                          <strong className="block text-white font-semibold">2. WhatsApp Consultation</strong>
-                          <span className="text-purple-200 text-[11px]">
+                          <strong className="block text-white font-medium">2. WhatsApp Consultation</strong>
+                          <span className="text-lilac-pale text-sm">
                             We review details, finalize colors/flavor nuances, and share estimated quote.
                           </span>
                         </div>
                       </div>
 
                       <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded-full bg-white/20 text-amber-300 font-bold flex items-center justify-center shrink-0 text-xs">
+                        <div className="w-6 h-6 rounded-full bg-white/20 text-lilac font-medium flex items-center justify-center shrink-0 text-sm">
                           3
                         </div>
                         <div>
-                          <strong className="block text-white font-semibold">3. Fresh Cloud9 Dispatch</strong>
-                          <span className="text-purple-200 text-[11px]">
+                          <strong className="block text-white font-medium">3. Fresh Cloud9 Dispatch</strong>
+                          <span className="text-lilac-pale text-sm">
                             Baked micro-batch and delivered on your requested date in pristine condition.
                           </span>
                         </div>
@@ -1254,23 +1186,23 @@ export default function CustomOrderPage() {
                   </div>
 
                   {/* Immediate WhatsApp Contact */}
-                  <div className="bg-white rounded-3xl p-6 border border-[#e5d2f2] shadow-xs text-center space-y-3">
-                    <div className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
-                      <MessageSquare className="w-5 h-5 text-emerald-600" />
+                  <div className="bg-white rounded-card p-6 border border-plum/15 text-center space-y-3">
+                    <div className="w-10 h-10 rounded-full bg-lilac-pale text-plum flex items-center justify-center mx-auto">
+                      <MessageSquare className="w-5 h-5 text-plum" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-[#1F0F29] uppercase tracking-wider">
+                      <h4 className="text-sm font-medium text-ink ">
                         Have Urgent Questions?
                       </h4>
-                      <p className="text-[11px] text-stone-500 mt-0.5">
+                      <p className="text-sm text-ink-soft mt-0.5">
                         Direct concierge line open 10:00 AM – 1:00 AM daily
                       </p>
                     </div>
                     <a
-                      href="https://wa.me/923008457933?text=Hi%20Sweetilo!%20I%20have%20an%20urgent%20question%20regarding%20a%20custom%20order."
+                      href={whatsappLink("Hi Sweetilo! I have an urgent question regarding a custom order.")}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-full bg-[#FAF7F2] text-[#4a196d] hover:bg-[#F6EFFC] border border-[#e5d2f2] text-xs font-bold transition-colors"
+                      className="btn btn-outline w-full"
                     >
                       <Phone className="w-3.5 h-3.5" />
                       <span>+92 300 845-SWEET</span>

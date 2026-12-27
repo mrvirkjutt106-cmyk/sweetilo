@@ -2,233 +2,156 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #FAF7F2;
-  --foreground: #1B0D24;
-  --primary-purple: #4a196d;
-  --radiant-purple: #9333ea;
-  --vibrant-gold: #F59E0B;
-  --lavender-glow: rgba(147, 51, 234, 0.12);
-}
-
+/* ---- Lenis smooth scroll ---- */
 html.lenis,
 html.lenis body {
   height: auto;
 }
-
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
-
 .lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
-
 .lenis.lenis-stopped {
   overflow: clip;
 }
 
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
+@layer base {
+  body {
+    @apply bg-cream text-ink;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-plum text-cream;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-plum-mid;
+  }
 }
 
-html {
-  scroll-behavior: auto;
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
+  }
+
+  /* Type */
+  .display {
+    @apply font-normal leading-[1.02] tracking-[-0.03em];
+    font-size: clamp(2.9rem, 6.4vw, 5.5rem);
+  }
+  .display em,
+  .title em {
+    @apply font-light italic;
+  }
+  .title {
+    @apply font-normal leading-[1.05] tracking-[-0.025em];
+    font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+  }
+  .eyebrow {
+    @apply text-base sm:text-lg font-light uppercase leading-snug tracking-[0.05em];
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-3 whitespace-nowrap rounded-full px-7 py-3 text-[15px] font-medium transition-[background-color,color,border-color,transform] duration-300 ease-fold active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn svg {
+    @apply transition-transform duration-300 ease-fold;
+  }
+  .btn:hover .arrow,
+  .text-link:hover .arrow {
+    transform: translateX(4px);
+  }
+  .btn-primary {
+    @apply bg-plum text-cream hover:bg-plum-deep;
+  }
+  .btn-light {
+    @apply bg-cream text-plum hover:bg-lilac-pale;
+  }
+  .btn-outline {
+    @apply border border-plum/30 text-plum hover:border-plum hover:bg-plum hover:text-cream;
+  }
+  .btn-outline-light {
+    @apply border border-cream/40 text-cream hover:border-cream hover:bg-cream hover:text-plum;
+  }
+  .text-link {
+    @apply inline-flex items-center gap-2 border-b border-current pb-1 text-[15px] font-medium transition-opacity duration-300 hover:opacity-70;
+  }
+
+  /* Surfaces */
+  .card {
+    @apply rounded-card bg-white shadow-paper;
+  }
+
+  /* Filter chips */
+  .chip {
+    @apply inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-plum/20 px-5 text-sm font-medium text-ink transition-colors duration-300 hover:border-plum;
+  }
+  .chip-active {
+    @apply border-plum bg-plum text-cream;
+  }
+
+  /* Form fields */
+  .field {
+    @apply min-h-[48px] w-full rounded-2xl border border-plum/20 bg-white px-4 py-3 text-[15px] text-ink transition-colors duration-200 placeholder:text-ink-soft/70 hover:border-plum/40 focus:border-plum focus:outline-none focus:ring-2 focus:ring-lilac;
+  }
+  .field-error {
+    @apply border-rose-600 bg-rose-50;
+  }
+  .label {
+    @apply mb-2 block text-sm font-medium text-ink;
+  }
 }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  overflow-x: hidden;
-  font-family: var(--font-outfit), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+/* ---- Motion ---- */
+.page-enter {
+  animation: pageEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+  }
 }
 
-::selection {
-  background-color: #4a196d;
-  color: #ffffff;
+/* Reveal only ever hides content that JavaScript has confirmed is below the fold */
+.reveal {
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.reveal-wait {
+  opacity: 0;
+  transform: translateY(28px);
 }
 
-/* ================= HARDWARE-ACCELERATED GPU LAYERS ================= */
-.gpu-accelerate {
-  transform: translate3d(0, 0, 0);
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-  perspective: 1000px;
+.hero-rise {
+  animation: heroRise 1.1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    translate: 0 40px; /* not transform: that would override the centring utilities */
+  }
 }
 
-/* ================= VIBRANT SHIMMER SKELETON (LOADS INSTANTLY ON 2G/3G) ================= */
-/* Renders a luscious warm confectionery shimmer before images download */
-.vibrant-shimmer {
-  background: linear-gradient(
-    90deg,
-    #F6EFFC 0%,
-    #FFF8F0 25%,
-    #EDE3F7 50%,
-    #FFF8F0 75%,
-    #F6EFFC 100%
-  );
-  background-size: 250% 100%;
-  animation: shimmerFast 1.8s ease-in-out infinite;
-}
-
-/* Ensure offscreen sections are always rendered reliably without scroll popping or blank frames */
-.content-auto {
-  content-visibility: visible;
-}
-
-/* ================= VIBRANT GLASSMORPHISM & AURORA PANELS ================= */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(229, 210, 242, 0.85);
-  box-shadow: 0 10px 32px 0 rgba(74, 25, 109, 0.05);
-}
-
-.glass-vibrant-card {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(229, 210, 242, 0.9);
-  box-shadow: 0 12px 36px -10px rgba(74, 25, 109, 0.09), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
-}
-
-.glass-vibrant-card:hover {
-  border-color: rgba(147, 51, 234, 0.45);
-  box-shadow: 0 20px 44px -10px rgba(74, 25, 109, 0.18), 0 0 20px rgba(147, 51, 234, 0.12);
-}
-
-.glass-panel-dark {
-  background: rgba(35, 7, 55, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(229, 210, 242, 0.2);
-  box-shadow: 0 20px 50px rgba(27, 13, 36, 0.5);
-}
-
-/* ================= VIBRANT RADIAL GLOWS & AURORA ACCENTS ================= */
-.cloud-aurora {
-  background: radial-gradient(
-    circle at 50% 40%,
-    rgba(147, 51, 234, 0.15) 0%,
-    rgba(245, 158, 11, 0.08) 35%,
-    rgba(230, 212, 242, 0.15) 60%,
-    rgba(250, 247, 242, 0) 80%
-  );
-}
-
-.vibrant-glow-purple {
-  box-shadow: 0 0 30px rgba(147, 51, 234, 0.25);
-}
-
-.vibrant-glow-gold {
-  box-shadow: 0 0 30px rgba(245, 158, 11, 0.3);
-}
-
-/* ================= VIBRANT GRADIENT TEXT STYLING ================= */
-.vibrant-title-gradient {
-  background: linear-gradient(135deg, #320b4d 0%, #4a196d 40%, #7e22ce 75%, #9333ea 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
-}
-
-.vibrant-gold-gradient {
-  background: linear-gradient(135deg, #B45309 0%, #D97706 40%, #F59E0B 75%, #FBBF24 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
-}
-
-.vibrant-berry-gradient {
-  background: linear-gradient(135deg, #4a196d 0%, #a21caf 50%, #e11d48 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block;
-}
-
-/* Legacy gradient names preserved for safety */
-.purple-gradient-text {
-  background: linear-gradient(135deg, #4a196d 0%, #7e22ce 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.gold-gradient-text {
-  background: linear-gradient(135deg, #4a196d 0%, #D97706 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ================= VIBRANT PILL & BADGE GRAPHICS ================= */
-.badge-signature {
-  background: linear-gradient(135deg, #4a196d 0%, #7e22ce 60%, #9333ea 100%);
-  color: #ffffff;
-  box-shadow: 0 4px 15px -2px rgba(126, 34, 206, 0.4);
-}
-
-.badge-bestseller {
-  background: linear-gradient(135deg, #320b4d 0%, #4a196d 50%, #C67D24 100%);
-  color: #FDE68A;
-  border: 1px solid rgba(251, 191, 36, 0.35);
-  box-shadow: 0 4px 14px -2px rgba(245, 158, 11, 0.3);
-}
-
-.badge-fresh {
-  background: linear-gradient(135deg, #065F46 0%, #059669 100%);
-  color: #ECFDF5;
-  box-shadow: 0 4px 12px -2px rgba(5, 150, 105, 0.3);
-}
-
-/* ================= ULTRA-LIGHTWEIGHT CSS ANIMATION CLASSES ================= */
-/* These trigger immediately without waiting for JS bundle download on slow 2G/3G */
-.animate-enter-fade {
-  animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-float-cloud {
-  animation: floatGentle 5s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: vibrantGlow 3.5s ease-in-out infinite;
-}
-
-/* ================= SMOOTH SCROLLBAR ================= */
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-
-::-webkit-scrollbar-track {
-  background: #FAF7F2;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #D8B4FE;
-  border-radius: 9999px;
-  border: 2px solid #FAF7F2;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #7e22ce;
-}
-
-.hide-scrollbar::-webkit-scrollbar,
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
-}
-.hide-scrollbar,
-.scrollbar-none {
+.hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
 
-/* ================= ACCESSIBILITY: REDUCED MOTION ================= */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
@@ -238,158 +161,4 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* ================= ARTISAN BAKERY RESTYLING — NEW UTILITIES ================= */
-
-/* ---- Scroll-reveal: progressive enhancement ---- */
-.reveal {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-.reveal.is-visible,
-.is-visible .reveal {
-  opacity: 1 !important;
-  transform: translate3d(0, 0, 0) !important;
-}
-.reveal-delay-1 { transition-delay: 0.06s; }
-.reveal-delay-2 { transition-delay: 0.12s; }
-.reveal-delay-3 { transition-delay: 0.18s; }
-.reveal-delay-4 { transition-delay: 0.24s; }
-
-/* ---- Blob slow float + subtle rotate ---- */
-@keyframes blobFloat {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-  33%       { transform: translate3d(6px, -14px, 0) rotate(2deg) scale(1.02); }
-  66%       { transform: translate3d(-5px, -8px, 0) rotate(-1.5deg) scale(0.98); }
-}
-.animate-blob {
-  animation: blobFloat 9s ease-in-out infinite;
-}
-.animate-blob-slow {
-  animation: blobFloat 13s ease-in-out 2s infinite;
-}
-
-/* ---- Hero image gentle float (scale in on load) ---- */
-@keyframes heroImageIn {
-  from { opacity: 0; transform: scale(0.92); }
-  to   { opacity: 1; transform: scale(1); }
-}
-.hero-image-in {
-  animation: heroImageIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* ---- Staggered hero text slide-up ---- */
-@keyframes slideUp {
-  from { opacity: 0; transform: translate3d(0, 22px, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-.hero-slide-up {
-  animation: slideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.hero-slide-up-1 { animation-delay: 0.05s; }
-.hero-slide-up-2 { animation-delay: 0.18s; }
-.hero-slide-up-3 { animation-delay: 0.30s; }
-.hero-slide-up-4 { animation-delay: 0.42s; }
-.hero-slide-up-5 { animation-delay: 0.54s; }
-
-/* ---- Doodle underline: SVG stroke draw-on ---- */
-.doodle-underline path {
-  stroke-dasharray: 300;
-  stroke-dashoffset: 300;
-  transition: stroke-dashoffset 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
-}
-.is-visible .doodle-underline path,
-.doodle-underline.drawn path {
-  stroke-dashoffset: 0;
-}
-
-/* ---- Component styles (properly layered so Tailwind utility classes can override them) ---- */
-@layer components {
-  /* Pill button: hover lift + arrow nudge */
-  .pill-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.75rem;
-    border-radius: 9999px;
-    font-weight: 800;
-    font-size: 0.875rem;
-    transition: transform 0.22s cubic-bezier(0.16,1,0.3,1),
-                box-shadow 0.22s cubic-bezier(0.16,1,0.3,1);
-    will-change: transform;
-  }
-  .pill-btn:hover  { transform: translateY(-2px); }
-  .pill-btn:active { transform: scale(0.97); }
-  .pill-btn .pill-arrow {
-    transition: transform 0.22s ease;
-  }
-  .pill-btn:hover .pill-arrow { transform: translateX(4px); }
-
-  /* Product card: lift + image scale + arrow color on hover */
-  .artisan-card {
-    transition: transform 0.3s cubic-bezier(0.16,1,0.3,1),
-                box-shadow 0.3s cubic-bezier(0.16,1,0.3,1);
-    will-change: transform;
-  }
-  .artisan-card:hover { transform: translateY(-6px); }
-  .artisan-card:hover .card-img {
-    transform: scale(1.05) rotate(2deg);
-  }
-  .artisan-card .card-img {
-    transition: transform 0.45s cubic-bezier(0.16,1,0.3,1);
-    will-change: transform;
-  }
-  .artisan-card:hover .card-arrow-btn {
-    background-color: #E0A94A;
-    color: #230737;
-    transform: translateX(3px);
-  }
-  .card-arrow-btn {
-    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
-  }
-}
-
-/* ---- Wave divider positioning ---- */
-.wave-top, .wave-bottom {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  overflow: hidden;
-  line-height: 0;
-  pointer-events: none;
-}
-.wave-top    { top: -1px; }
-.wave-bottom { bottom: -1px; }
-.wave-top svg, .wave-bottom svg { display: block; width: 100%; }
-
-/* ---- Navbar blur-on-scroll ---- */
-.navbar-scrolled {
-  background: rgba(255,255,255,0.97) !important;
-  box-shadow: 0 4px 24px rgba(74,25,109,0.08) !important;
-}
-
-/* ---- Customer Reviews Infinite Marquee ---- */
-@keyframes marqueeReviews {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-reviews-marquee {
-  display: flex;
-  width: max-content;
-  animation: marqueeReviews 32s linear infinite;
-  will-change: transform;
-}
-
-.animate-reviews-marquee:hover,
-.animate-reviews-marquee:active {
-  animation-play-state: paused;
 }
