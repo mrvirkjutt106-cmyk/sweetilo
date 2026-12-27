@@ -68,9 +68,9 @@ export default function Footer() {
   return (
     <footer className="relative">
       <Wave className="-mb-px text-lilac-pale" />
-      <div className="bg-lilac-pale pb-32 pt-8 lg:pb-10">
+      <div className="bg-lilac-pale pb-28 pt-3 lg:pb-6 lg:pt-4">
         <div className="shell">
-          <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-12">
+          <div className="grid gap-7 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-12">
             <div className="text-center md:text-left">
               <Link href="/" aria-label="Sweetilo home" className="inline-block">
                 <Image
@@ -79,10 +79,10 @@ export default function Footer() {
                   width={900}
                   height={510}
                   sizes="220px"
-                  className="h-auto w-[200px]"
+                  className="h-auto w-[165px]"
                 />
               </Link>
-              <p className="mx-auto mt-5 max-w-xs text-[15px] leading-relaxed text-ink-soft md:mx-0">
+              <p className="mx-auto mt-3 max-w-xs text-[15px] leading-relaxed text-ink-soft md:mx-0">
                 Lahore&apos;s micro-batch homemade bakery. COTHM certified baker, halal certified,
                 100% French butter.
               </p>
@@ -91,7 +91,7 @@ export default function Footer() {
             <div className="flex justify-between gap-3 text-[13px] sm:text-[15px] md:contents">
               <div>
                 <h2 className="text-sm font-medium text-ink sm:text-[15px]">Collections</h2>
-                <ul className="mt-4 space-y-3">
+                <ul className="mt-3 space-y-2">
                   {CATEGORIES.map((cat) => (
                     <li key={cat.id}>
                       <Link href={`/category/${cat.slug}`} className={linkClass}>
@@ -104,7 +104,7 @@ export default function Footer() {
 
               <div>
                 <h2 className="text-sm font-medium text-ink sm:text-[15px]">Sweetilo</h2>
-                <ul className="mt-4 space-y-3">
+                <ul className="mt-3 space-y-2">
                   <li><Link href="/menu" className={linkClass}>Full menu</Link></li>
                   <li><Link href="/custom-order" className={linkClass}>Custom orders</Link></li>
                   <li><Link href="/about" className={linkClass}>Our story</Link></li>
@@ -114,7 +114,7 @@ export default function Footer() {
 
               <div>
                 <h2 className="text-sm font-medium text-ink sm:text-[15px]">Contact</h2>
-                <ul className="mt-4 space-y-3">
+                <ul className="mt-3 space-y-2">
                   <li className="text-ink-soft">10:00 AM – 1:00 AM daily</li>
                   <li>
                     <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={linkClass}>
@@ -127,16 +127,19 @@ export default function Footer() {
                     </a>
                   </li>
                 </ul>
-                <SocialLinks className="mt-5 hidden md:flex" />
+                <SocialLinks className="mt-4 hidden md:flex" />
               </div>
             </div>
 
             <SocialLinks className="flex justify-center md:hidden" />
           </div>
 
-          <p className="mt-14 border-t border-plum/15 pt-6 text-center text-sm text-ink-soft md:text-left">
-            © {new Date().getFullYear()} Sweetilo Homemade Bakery. Made with love in Lahore, Pakistan.
-          </p>
+          <div className="mt-7 border-t border-plum/15 pt-5 text-center text-[13px] text-ink-soft sm:text-sm md:text-left">
+            {/* Narrow on phones, so the floating WhatsApp button never covers it */}
+            <p className="mx-auto max-w-[220px] sm:max-w-none">
+              © {new Date().getFullYear()} Sweetilo Homemade Bakery. Made with love in Lahore, Pakistan.
+            </p>
+          </div>
         </div>
       </div>
     </footer>
