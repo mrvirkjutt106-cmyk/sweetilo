@@ -10,9 +10,9 @@ export default function WhatsAppFAB() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Order or chat on WhatsApp"
-      className="fixed bottom-24 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-cream/30 bg-plum text-cream shadow-lift transition-colors duration-300 hover:bg-plum-deep lg:bottom-8 lg:right-8"
+      className="fixed bottom-24 right-4 z-40 flex h-16 w-16 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lift transition-colors duration-300 hover:bg-[#1EBE5A] lg:bottom-8 lg:right-8 lg:h-[68px] lg:w-[68px]"
     >
-      <WhatsAppIcon className="h-7 w-7" />
+      <WhatsAppIcon className="h-9 w-9" />
     </a>
   );
 }

@@ -25,9 +25,24 @@ export default function Navbar() {
   const { toggleBucket, totalItems } = useBucket();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
+  // Slide away on the way down, come back on the way up
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    let lastY = Math.max(window.scrollY, 0);
+    const onScroll = () => {
+      const limit = document.documentElement.scrollHeight - window.innerHeight;
+      // Clamped so the bounce at either end of the page on iOS doesn't count as a scroll
+      const y = Math.min(Math.max(window.scrollY, 0), limit);
+      setScrolled(y > 12);
+      if (y < 100) {
+        setHidden(false);
+        lastY = y;
+      } else if (Math.abs(y - lastY) > 6) {
+        setHidden(y > lastY);
+        lastY = y;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -49,6 +64,7 @@ export default function Navbar() {
   if (prevPathname !== pathname) {
     setPrevPathname(pathname);
     setMenuOpen(false);
+    setHidden(false);
   }
 
   const isActive = (href) =>
@@ -60,8 +76,9 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 bg-cream transition-shadow duration-500 ${
-          scrolled ? "shadow-[0_10px_30px_-20px_rgba(56,5,79,0.45)]" : ""
+        onFocus={() => setHidden(false)}
+        className={`sticky top-0 z-50 bg-cream transition-[transform,box-shadow] duration-500 ease-fold ${
+          hidden ? "-translate-y-full" : scrolled ? "shadow-[0_10px_30px_-20px_rgba(56,5,79,0.45)]" : ""
         }`}
       >
         <div className="shell flex h-[76px] items-center justify-between gap-6 lg:h-[88px]">
