@@ -14,7 +14,7 @@ export default function MenuPage() {
           alt: "Ganache cake, chunk cookies, a tres leches cup and a bottle of pistachio milk",
           width: 932,
           height: 820,
-          imageClass: "bottom-[1%] left-1/2 h-[95%] w-auto max-w-none -translate-x-1/2",
+          imageClass: "bottom-[6%] left-1/2 h-[80%] w-auto max-w-none -translate-x-1/2 lg:bottom-[1%] lg:h-[95%]",
         }}
       >
         Cakes, cookies, dessert cups and glass bottle milks, made with French butter, Belgian
