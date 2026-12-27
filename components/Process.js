@@ -24,7 +24,7 @@ export default function Process() {
       <div className="lg:sticky lg:top-36 lg:self-start">
         <Reveal>
           <SectionHeading lead="The" lines={["Sweetilo", "Process"]} />
-          <p className="mt-6 max-w-sm text-base leading-relaxed text-ink-soft sm:text-[17px]">
+          <p className="mt-6 max-w-sm max-sm:mx-auto text-base leading-relaxed text-ink-soft sm:text-[17px]">
             No shortcuts, no preservatives, no rushing. Just real ingredients chosen with love, from
             an empty bowl to your doorstep.
           </p>

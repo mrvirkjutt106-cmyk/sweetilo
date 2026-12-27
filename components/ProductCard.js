@@ -39,14 +39,14 @@ export default function ProductCard({ product }) {
         <p className="mt-1.5 hidden text-sm leading-relaxed text-ink-soft sm:line-clamp-2">
           {product.description}
         </p>
-        <p className="mt-2 flex flex-wrap items-center gap-x-1.5 text-xs text-ink-soft sm:text-sm">
+        <p className="mt-2 flex flex-wrap items-center gap-x-1.5 max-sm:justify-center text-xs text-ink-soft sm:text-sm">
           <Star className="h-3.5 w-3.5 fill-plum text-plum" aria-hidden="true" />
           <span className="sr-only">Rated</span>
           {product.rating} ({product.reviewsCount})
           <span className="hidden sm:inline">· {product.prepTime}</span>
         </p>
 
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4 max-sm:justify-center max-sm:gap-x-3">
           <span className="text-base font-medium text-plum sm:text-lg">
             {product.price ? formatPrice(product.price) : "On request"}
           </span>

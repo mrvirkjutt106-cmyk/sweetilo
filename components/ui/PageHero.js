@@ -14,11 +14,11 @@ export default function PageHero({ eyebrow, title, children, image, actions }) {
           <p className="eyebrow text-lilac-pale">{eyebrow}</p>
           <h1 className="display mt-4 !text-[clamp(2.6rem,5.2vw,4.5rem)]">{title}</h1>
           {children && (
-            <div className="mt-5 max-w-md text-base leading-relaxed text-lilac-pale sm:text-[17px]">
+            <div className="mt-5 max-w-md max-sm:mx-auto text-base leading-relaxed text-lilac-pale sm:text-[17px]">
               {children}
             </div>
           )}
-          {actions && <div className="mt-8 flex flex-wrap items-center gap-6">{actions}</div>}
+          {actions && <div className="mt-8 flex flex-wrap items-center gap-6 max-sm:justify-center">{actions}</div>}
         </div>
       </div>
     </section>

@@ -263,7 +263,7 @@ export default function ReviewsPage() {
             <button type="button" onClick={() => setModalOpen(true)} className="btn btn-light">
               Write a Review <Plus className="h-5 w-5" strokeWidth={1.5} />
             </button>
-            <p className="flex items-center gap-3">
+            <p className="flex items-center gap-3 text-left">
               <span className="text-4xl tracking-[-0.03em] text-cream">4.96</span>
               <span className="text-sm leading-snug text-lilac-pale">
                 out of 5
@@ -279,9 +279,9 @@ export default function ReviewsPage() {
 
       {/* ── Filters & Controls ── */}
       <section className="shell py-8">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-6 border-b border-plum/15">
+        <div className="flex flex-col md:flex-row items-center sm:items-start md:items-center justify-between gap-4 pb-6 border-b border-plum/15">
           {/* Category Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto hide-scrollbar pb-1 md:pb-0">
+          <div className="flex items-center gap-2 max-sm:flex-wrap max-sm:justify-center sm:overflow-x-auto w-full md:w-auto hide-scrollbar pb-1 md:pb-0">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
@@ -295,7 +295,7 @@ export default function ReviewsPage() {
           </div>
 
           {/* Rating Filter Dropdown */}
-          <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end">
+          <div className="flex items-center gap-3 max-sm:flex-col w-full md:w-auto justify-between md:justify-end">
             <span className="text-sm font-medium text-ink-soft">
               Showing {filteredReviews.length} reviews
             </span>
@@ -322,7 +322,7 @@ export default function ReviewsPage() {
             >
               <div>
                 {/* Header: Stars + Verified Badge */}
-                <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="flex items-center justify-between gap-2 max-sm:flex-col max-sm:gap-3 mb-3">
                   <div className="flex items-center gap-1 text-plum">
                     {[...Array(item.rating)].map((_, i) => (
                       <Star key={i} className="w-4 h-4 fill-current" />
@@ -350,7 +350,7 @@ export default function ReviewsPage() {
               </div>
 
               {/* Footer: Author Info & Helpful Action */}
-              <div className="pt-4 border-t border-plum/15 flex items-center justify-between text-sm">
+              <div className="pt-4 border-t border-plum/15 flex items-center justify-between max-sm:flex-col max-sm:gap-3 text-sm">
                 <div>
                   <h3 className="font-medium text-ink text-sm">
                     {item.author}
@@ -398,11 +398,11 @@ export default function ReviewsPage() {
 
       <Wave className="-mb-px text-plum" />
       <section className="bg-plum text-cream">
-        <div className="shell flex flex-col items-start justify-between gap-8 py-12 md:flex-row md:items-center lg:py-16">
+        <div className="shell flex flex-col items-start justify-between gap-8 max-sm:items-center py-12 md:flex-row md:items-center lg:py-16">
           <h2 className="title">
             Ready to taste <em>Cloud9?</em>
           </h2>
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-wrap items-center gap-6 max-sm:justify-center">
             <Link href="/menu" className="btn btn-light">
               See the menu <ArrowRight className="arrow h-5 w-5" strokeWidth={1.5} />
             </Link>

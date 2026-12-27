@@ -167,7 +167,7 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className={`border-b border-plum/15 py-4 text-2xl tracking-[-0.02em] ${
+                className={`border-b border-plum/15 py-4 text-center text-2xl tracking-[-0.02em] ${
                   isActive(link.href) ? "font-light italic text-plum" : "text-ink"
                 }`}
               >

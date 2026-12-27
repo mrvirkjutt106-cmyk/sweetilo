@@ -571,7 +571,7 @@ export default function CustomOrderPage() {
                 {/* Left: Form Container */}
                 <div className="lg:col-span-8 bg-white rounded-card border border-plum/15 p-4 sm:p-10 shadow-paper">
                   <div className="border-b border-plum/15 pb-5 mb-8">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between max-sm:justify-center">
                       <div>
                         <h2 className="text-2xl font-medium text-ink">
                           Bespoke Order Specifications
@@ -838,7 +838,7 @@ export default function CustomOrderPage() {
                       </div>
 
                       {/* Clickable Flavor Badges */}
-                      <div className="flex flex-wrap gap-2 mb-3">
+                      <div className="flex flex-wrap gap-2 mb-3 max-sm:justify-center">
                         {SIGNATURE_FLAVORS.map((flavor) => {
                           const isSelected = formData.flavorPreferences.includes(flavor);
                           return (
@@ -964,8 +964,8 @@ export default function CustomOrderPage() {
 
                     {/* ----------------- TERMS & CONDITIONS / ORDER POLICIES SECTION ----------------- */}
                     <div className="pt-6 border-t border-plum/15">
-                      <div className="rounded-card bg-lilac-mist border-2 border-plum/15 p-4 sm:p-8 space-y-6">
-                        <div className="flex items-center gap-3">
+                      <div className="rounded-card bg-lilac-mist border-2 border-plum/15 p-4 sm:p-8 space-y-6 max-sm:text-center">
+                        <div className="flex items-center gap-3 max-sm:flex-col">
                           <div className="w-10 h-10 rounded-2xl bg-plum text-white flex items-center justify-center shrink-0 ">
                             <FileText className="w-5 h-5 text-lilac" />
                           </div>
@@ -982,12 +982,12 @@ export default function CustomOrderPage() {
                         {/* Three Structured Policy Cards */}
                         <div className="grid grid-cols-1 gap-4">
                           {/* 1. Advance Notice */}
-                          <div className="bg-white rounded-2xl p-3 sm:p-5 border border-plum/15 flex items-start gap-3.5">
+                          <div className="bg-white rounded-2xl p-3 sm:p-5 border border-plum/15 flex items-start gap-3.5 max-sm:flex-col max-sm:items-center max-sm:gap-2">
                             <div className="w-8 h-8 rounded-2xl bg-lilac-pale text-plum flex items-center justify-center shrink-0 mt-0.5">
                               <Clock className="w-4 h-4 text-plum" />
                             </div>
                             <div className="space-y-1">
-                              <h4 className="text-sm font-medium text-ink flex items-center gap-2">
+                              <h4 className="text-sm font-medium text-ink flex flex-wrap items-center gap-2 max-sm:justify-center">
                                 <span>Advance Notice</span>
                                 <span className="text-sm font-medium text-plum bg-lilac-pale px-2 py-0.5 rounded-full">
                                   Policy 01
@@ -1003,12 +1003,12 @@ export default function CustomOrderPage() {
                           </div>
 
                           {/* 2. Payment Requirement */}
-                          <div className="bg-white rounded-2xl p-3 sm:p-5 border border-plum/15 flex items-start gap-3.5">
+                          <div className="bg-white rounded-2xl p-3 sm:p-5 border border-plum/15 flex items-start gap-3.5 max-sm:flex-col max-sm:items-center max-sm:gap-2">
                             <div className="w-8 h-8 rounded-2xl bg-lilac-pale text-plum flex items-center justify-center shrink-0 mt-0.5">
                               <ShieldCheck className="w-4 h-4 text-plum" />
                             </div>
                             <div className="space-y-1">
-                              <h4 className="text-sm font-medium text-ink flex items-center gap-2">
+                              <h4 className="text-sm font-medium text-ink flex flex-wrap items-center gap-2 max-sm:justify-center">
                                 <span>Payment Requirement</span>
                                 <span className="text-sm font-medium text-plum bg-lilac-pale px-2 py-0.5 rounded-full">
                                   Policy 02
@@ -1024,12 +1024,12 @@ export default function CustomOrderPage() {
                           </div>
 
                           {/* 3. Estimated Pricing Policy */}
-                          <div className="bg-white rounded-2xl p-3 sm:p-5 border border-plum/15 flex items-start gap-3.5">
+                          <div className="bg-white rounded-2xl p-3 sm:p-5 border border-plum/15 flex items-start gap-3.5 max-sm:flex-col max-sm:items-center max-sm:gap-2">
                             <div className="w-8 h-8 rounded-2xl bg-lilac-pale text-plum flex items-center justify-center shrink-0 mt-0.5">
                               <Scale className="w-4 h-4 text-plum" />
                             </div>
                             <div className="space-y-1">
-                              <h4 className="text-sm font-medium text-ink flex items-center gap-2">
+                              <h4 className="text-sm font-medium text-ink flex flex-wrap items-center gap-2 max-sm:justify-center">
                                 <span>Estimated Pricing Policy</span>
                                 <span className="text-sm font-medium text-plum bg-lilac-pale px-2 py-0.5 rounded-full">
                                   Policy 03
@@ -1047,7 +1047,7 @@ export default function CustomOrderPage() {
 
                         {/* Mandatory Acknowledgement Checkbox */}
                         <div className="pt-2">
-                          <label className="flex items-start gap-3 cursor-pointer group">
+                          <label className="flex items-start gap-3 cursor-pointer group text-left">
                             <input
                               type="checkbox"
                               checked={termsAgreed}
@@ -1106,7 +1106,7 @@ export default function CustomOrderPage() {
                 <div className="lg:col-span-4 space-y-6">
                   {/* Baker Consultation Card */}
                   <div className="bg-white rounded-card p-4 sm:p-7 border border-plum/15 shadow-paper relative overflow-hidden">
-                    <div className="w-12 h-12 rounded-2xl bg-lilac-pale text-plum flex items-center justify-center mb-4">
+                    <div className="w-12 h-12 rounded-2xl bg-lilac-pale text-plum flex items-center justify-center mb-4 max-sm:mx-auto">
                       <Award className="w-6 h-6 text-plum" />
                     </div>
 
@@ -1118,19 +1118,19 @@ export default function CustomOrderPage() {
                     </p>
 
                     <div className="space-y-3 text-sm text-ink pt-2 border-t border-plum/15">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 max-sm:justify-center">
                         <CheckCircle2 className="w-4 h-4 text-plum shrink-0" />
                         <span>100% French Grass-fed Butter</span>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 max-sm:justify-center">
                         <CheckCircle2 className="w-4 h-4 text-plum shrink-0" />
                         <span>Pure Belgian Couverture Chocolate</span>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 max-sm:justify-center">
                         <CheckCircle2 className="w-4 h-4 text-plum shrink-0" />
                         <span>Zero Artificial Preservatives or Fillers</span>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 max-sm:justify-center">
                         <CheckCircle2 className="w-4 h-4 text-plum shrink-0" />
                         <span>Climate-Controlled Shockproof Delivery</span>
                       </div>
@@ -1147,7 +1147,7 @@ export default function CustomOrderPage() {
                     </h3>
 
                     <div className="space-y-4 pt-2 text-sm">
-                      <div className="flex items-start gap-3">
+                      <div className="flex items-start gap-3 max-sm:flex-col max-sm:items-center max-sm:gap-2">
                         <div className="w-6 h-6 rounded-full bg-white/20 text-lilac font-medium flex items-center justify-center shrink-0 text-sm">
                           1
                         </div>
@@ -1159,7 +1159,7 @@ export default function CustomOrderPage() {
                         </div>
                       </div>
 
-                      <div className="flex items-start gap-3">
+                      <div className="flex items-start gap-3 max-sm:flex-col max-sm:items-center max-sm:gap-2">
                         <div className="w-6 h-6 rounded-full bg-white/20 text-lilac font-medium flex items-center justify-center shrink-0 text-sm">
                           2
                         </div>
@@ -1171,7 +1171,7 @@ export default function CustomOrderPage() {
                         </div>
                       </div>
 
-                      <div className="flex items-start gap-3">
+                      <div className="flex items-start gap-3 max-sm:flex-col max-sm:items-center max-sm:gap-2">
                         <div className="w-6 h-6 rounded-full bg-white/20 text-lilac font-medium flex items-center justify-center shrink-0 text-sm">
                           3
                         </div>

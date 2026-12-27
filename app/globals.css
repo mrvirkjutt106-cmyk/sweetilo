@@ -48,6 +48,16 @@ html.lenis body {
 }
 
 @layer components {
+  /* Phones: headings, text and buttons sit in the middle. Form fields stay left. */
+  @media (max-width: 639px) {
+    main {
+      text-align: center;
+    }
+    main form {
+      text-align: left;
+    }
+  }
+
   .shell {
     @apply mx-auto w-full max-w-[1240px] px-2 sm:px-4 md:px-8;
   }

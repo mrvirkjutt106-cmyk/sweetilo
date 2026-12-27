@@ -88,7 +88,7 @@ export default function Footer() {
               </p>
             </div>
 
-            <div className="flex justify-between gap-2 text-[13px] leading-5 sm:leading-normal sm:text-[15px] md:contents">
+            <div className="flex justify-between gap-2 text-center text-[13px] leading-5 md:text-left sm:leading-normal sm:text-[15px] md:contents">
               <div>
                 <h2 className="text-sm font-medium text-ink sm:text-[15px]">Collections</h2>
                 <ul className="mt-2 space-y-1.5 md:mt-3 md:space-y-2">

@@ -36,11 +36,11 @@ export default function HomePage() {
                 <br />
                 <em>Cloud9</em>
               </h1>
-              <p className="mt-6 max-w-sm text-base leading-relaxed text-lilac-pale sm:text-lg">
+              <p className="mt-6 max-w-sm text-base max-sm:mx-auto leading-relaxed text-lilac-pale sm:text-lg">
                 Handcrafted cakes, molten cookies, dessert cups and glass bottle milks, delivered to
                 your heart.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-7">
+              <div className="mt-8 flex flex-wrap items-center gap-7 max-sm:justify-center">
                 <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-light">
                   Order Now <ArrowRight className="arrow h-5 w-5" strokeWidth={1.5} />
                 </a>
@@ -72,7 +72,7 @@ export default function HomePage() {
             <ul className="grid flex-1 grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-4">
               {CATEGORIES.map((cat) => (
                 <li key={cat.id}>
-                  <Link href={`/category/${cat.slug}`} className="group flex min-h-[64px] items-center gap-3">
+                  <Link href={`/category/${cat.slug}`} className="group flex min-h-[64px] items-center gap-3 max-sm:flex-col max-sm:gap-1.5">
                     <span className="flex h-16 w-16 shrink-0 items-center justify-center">
                       <Image
                         src={cat.cutout.src}
@@ -113,7 +113,7 @@ export default function HomePage() {
 
         <ul className="mt-12 grid grid-cols-2 gap-y-8 lg:mt-16 lg:grid-cols-4 lg:divide-x lg:divide-plum/20">
           {FEATURES.map(({ icon: Icon, lines }) => (
-            <li key={lines[0]} className="flex items-center gap-4 lg:justify-center">
+            <li key={lines[0]} className="flex items-center gap-4 max-sm:flex-col max-sm:gap-2.5 lg:justify-center">
               <Icon className="h-8 w-8 shrink-0 text-plum" strokeWidth={1.25} />
               <span className="text-sm leading-snug sm:text-[15px]">
                 {lines[0]}
@@ -145,7 +145,7 @@ export default function HomePage() {
         <Reveal>
           <SectionHeading lead="Loved" lines={["Across Lahore"]} className="mb-10 lg:mb-14" />
         </Reveal>
-        <div className="hide-scrollbar -mx-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-2 pb-4 sm:-mx-4 sm:px-4 md:-mx-8 md:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0">
+        <div className="hide-scrollbar -mx-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[11vw] pb-4 sm:-mx-4 sm:px-4 md:-mx-8 md:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0">
           {TESTIMONIALS.map((t, i) => (
             <Reveal
               key={t.author}
@@ -153,7 +153,7 @@ export default function HomePage() {
               className="flex w-[78vw] max-w-[320px] shrink-0 snap-center lg:w-auto lg:max-w-none"
             >
               <figure className="flex w-full flex-col rounded-fold bg-lilac-mist p-7 pt-12">
-                <div className="flex gap-1 text-plum" role="img" aria-label={`${t.rating} out of 5 stars`}>
+                <div className="flex gap-1 text-plum max-sm:justify-center" role="img" aria-label={`${t.rating} out of 5 stars`}>
                   {Array.from({ length: t.rating }, (_, n) => (
                     <Star key={n} className="h-4 w-4 fill-current" />
                   ))}

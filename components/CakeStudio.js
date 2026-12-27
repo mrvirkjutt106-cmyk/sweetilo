@@ -85,14 +85,14 @@ Could you confirm availability for delivery?`;
           <h2 className="title mt-2">
             Design <em>Your</em> Cake
           </h2>
-          <p className="mt-4 max-w-md text-base leading-relaxed text-lilac-pale sm:text-[17px]">
+          <p className="mt-4 max-w-md max-sm:mx-auto text-base leading-relaxed text-lilac-pale sm:text-[17px]">
             Choose a glaze, a size and the finishing touches, then send it straight to our baker on
             WhatsApp.
           </p>
 
           <fieldset className="mt-8">
-            <legend className="text-[15px]">Glaze</legend>
-            <div className="mt-3 flex flex-wrap gap-3">
+            <legend className="text-[15px] max-sm:mx-auto">Glaze</legend>
+            <div className="mt-3 flex flex-wrap gap-3 max-sm:justify-center">
               {GLAZE_PRESETS.map((g) => {
                 const selected = selectedGlaze.id === g.id;
                 return (
@@ -118,7 +118,7 @@ Could you confirm availability for delivery?`;
           </fieldset>
 
           <fieldset className="mt-5">
-            <legend className="text-[15px]">Cake size</legend>
+            <legend className="text-[15px] max-sm:mx-auto">Cake size</legend>
             <div className="mt-3 grid grid-cols-3 gap-3">
               {TIERS.map((option) => (
                 <button
@@ -137,7 +137,7 @@ Could you confirm availability for delivery?`;
           </fieldset>
 
           <fieldset className="mt-5">
-            <legend className="text-[15px]">Finishing touches</legend>
+            <legend className="text-[15px] max-sm:mx-auto">Finishing touches</legend>
             <div className="mt-3 grid grid-cols-2 gap-3">
               <button
                 type="button"
@@ -160,7 +160,7 @@ Could you confirm availability for delivery?`;
             </div>
           </fieldset>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5 border-t border-cream/25 pt-7">
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5 max-sm:justify-center border-t border-cream/25 pt-7">
             <p>
               <span className="block text-sm text-lilac-pale">Estimated total</span>
               <span className="text-3xl tracking-[-0.02em]">{formatPrice(totalPrice)}</span>

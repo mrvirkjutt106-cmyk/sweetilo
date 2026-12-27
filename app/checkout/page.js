@@ -263,7 +263,7 @@ export default function CheckoutPage() {
           <div className="lg:col-span-7 space-y-8">
             {/* Step 1: Customer Contact */}
             <div className="bg-white rounded-card p-4 sm:p-8 border border-plum/15 space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-plum/15">
+              <div className="flex items-center gap-3 pb-3 border-b max-sm:justify-center border-plum/15">
                 <span className="w-7 h-7 rounded-full bg-plum text-white text-sm font-medium flex items-center justify-center">
                   1
                 </span>
@@ -318,7 +318,7 @@ export default function CheckoutPage() {
 
             {/* Step 2: Delivery Destination */}
             <div className="bg-white rounded-card p-4 sm:p-8 border border-plum/15 space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-plum/15">
+              <div className="flex items-center gap-3 pb-3 border-b max-sm:justify-center border-plum/15">
                 <span className="w-7 h-7 rounded-full bg-plum text-white text-sm font-medium flex items-center justify-center">
                   2
                 </span>
@@ -363,7 +363,7 @@ export default function CheckoutPage() {
 
             {/* Step 3: Delivery Window & Add-ons */}
             <div className="bg-white rounded-card p-4 sm:p-8 border border-plum/15 space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b border-plum/15">
+              <div className="flex items-center gap-3 pb-3 border-b max-sm:justify-center border-plum/15">
                 <span className="w-7 h-7 rounded-full bg-plum text-white text-sm font-medium flex items-center justify-center">
                   3
                 </span>

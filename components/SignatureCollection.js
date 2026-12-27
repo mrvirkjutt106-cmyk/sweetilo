@@ -149,17 +149,17 @@ export default function SignatureCollection() {
       </div>
 
       {/* Swipe row: phones */}
-      <div className="hide-scrollbar -mx-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-2 pb-6 md:hidden">
+      <div className="hide-scrollbar -mx-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[15vw] pb-6 md:hidden">
         {ITEMS.map((product, i) => (
           <article
             key={product.id}
             className={`relative h-[460px] w-[70vw] max-w-[300px] shrink-0 snap-center overflow-hidden bg-gradient-to-b ${TINTS[i]}`}
             style={{ borderRadius: "46% 2.5rem 46% 1.25rem / 16% 2.5rem 14% 1.25rem" }}
           >
-            <div className="px-7 pt-16">
+            <div className="px-5 pt-14">
               <Count n={i + 1} />
               <h3 className="mt-3 text-[1.9rem] leading-[1.08] tracking-[-0.02em]">{product.name}</h3>
-              <div className="mt-5 flex items-center gap-4">
+              <div className="mt-5 flex items-center justify-center gap-4">
                 <AddButton product={product} />
                 <span className="text-lg">{formatPrice(product.price)}</span>
               </div>
@@ -170,7 +170,7 @@ export default function SignatureCollection() {
               width={product.cutout.width}
               height={product.cutout.height}
               sizes="60vw"
-              className="absolute bottom-4 right-[6%] h-auto max-h-[46%] w-[80%] object-contain object-right-bottom drop-shadow-[0_18px_16px_rgba(40,6,56,0.35)]"
+              className="absolute inset-x-0 bottom-4 mx-auto h-auto max-h-[46%] w-[80%] object-contain object-bottom drop-shadow-[0_18px_16px_rgba(40,6,56,0.35)]"
             />
           </article>
         ))}

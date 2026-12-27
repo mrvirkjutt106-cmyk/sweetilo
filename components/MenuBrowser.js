@@ -92,7 +92,7 @@ export default function MenuBrowser({ grouped = false }) {
         </div>
       </div>
 
-      <div className="hide-scrollbar -mx-2 mt-5 flex gap-2 overflow-x-auto px-2 sm:mx-0 sm:flex-wrap sm:px-0">
+      <div className="mt-5 flex flex-wrap gap-2 max-sm:justify-center">
         {chips.map((chip) => (
           <button
             key={chip.id}

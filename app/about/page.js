@@ -96,14 +96,14 @@ export default function AboutPage() {
           {VALUES.map(({ icon: Icon, title, text }, i) => (
             <li key={title}>
               <Reveal delay={i * 70}>
-                <Icon className="h-9 w-9 text-plum" strokeWidth={1.25} />
+                <Icon className="h-9 w-9 text-plum max-sm:mx-auto" strokeWidth={1.25} />
                 <h3 className="mt-4 text-xl tracking-[-0.01em]">{title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">{text}</p>
               </Reveal>
             </li>
           ))}
         </ul>
-        <div className="mt-14 flex flex-wrap items-center gap-7">
+        <div className="mt-14 flex flex-wrap items-center gap-7 max-sm:justify-center">
           <Link href="/menu" className="btn btn-primary">
             Taste it yourself <ArrowRight className="arrow h-5 w-5" strokeWidth={1.5} />
           </Link>
