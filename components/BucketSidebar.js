@@ -1,225 +1,103 @@
 "use client";
 
-import React, { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  X,
-  Plus,
-  Minus,
-  Trash2,
-  ShoppingBag,
-  ArrowRight,
-  Sparkles,
-  Truck,
-  ShieldCheck,
-} from "lucide-react";
+import { X, Plus, Minus, ShoppingBag, Trash2, MessageCircle } from "lucide-react";
 import { useBucket } from "@/context/BucketContext";
 import ProductImage from "@/components/ui/ProductImage";
-
+import { BAG_QUANTITY_LIMIT, ITEM_NOTE_LIMIT } from "@/lib/order";
 
 export default function BucketSidebar() {
-  const {
-    bucket,
-    isBucketOpen,
-    setIsBucketOpen,
-    removeFromBucket,
-    updateQuantity,
-    totalItems,
-  } = useBucket();
+  const { bucket, isBucketOpen, setIsBucketOpen, removeFromBucket, updateQuantity, updateNotes, totalItems } = useBucket();
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
 
-  // Hold the page still behind the drawer, and let Escape close it
   useEffect(() => {
-    if (!isBucketOpen) return;
-    window.lenis?.stop();
-    const onKey = (e) => e.key === "Escape" && setIsBucketOpen(false);
-    window.addEventListener("keydown", onKey);
+    const dialog = dialogRef.current;
+    if (!isBucketOpen || !dialog) return;
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    // Native modal dialogs keep keyboard focus inside and make the page inert.
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
     return () => {
-      window.lenis?.start();
-      window.removeEventListener("keydown", onKey);
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
     };
-  }, [isBucketOpen, setIsBucketOpen]);
+  }, [isBucketOpen]);
 
+  const close = () => setIsBucketOpen(false);
   return (
-    <AnimatePresence>
-      {isBucketOpen && (
-        <div className="fixed inset-0 z-[70] overflow-hidden">
-          {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setIsBucketOpen(false)}
-            className="absolute inset-0 bg-ink/50 transition-opacity"
-          />
-
-          {/* Drawer Panel */}
-          <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="w-screen min-w-0 max-w-md bg-white shadow-paper flex flex-col"
-            >
-              {/* Header */}
-              <div className="p-6 border-b border-plum/15 flex items-center justify-between bg-lilac-mist">
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-plum text-white flex items-center justify-center ">
-                    <ShoppingBag className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <h2 className="text-xl font-medium text-ink">
-                      Bakery Bucket
-                    </h2>
-                    <p className="text-sm text-ink-soft font-medium">
-                      {totalItems} {totalItems === 1 ? "creation" : "creations"} selected
-                    </p>
-                  </div>
-                </div>
-                <button
-                  onClick={() => setIsBucketOpen(false)}
-                  className="p-2 rounded-full text-ink-soft hover:text-plum hover:bg-white/80 transition-colors"
-                  aria-label="Close cart"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* Express Delivery Badge */}
-              <div className="bg-lilac-mist border-b border-plum/15 px-6 py-2.5 flex items-center gap-2 text-sm text-plum font-medium">
-                <Truck className="w-4 h-4 text-plum flex-shrink-0" />
-                <span>Express Chilled Delivery Across Lahore • Fresh Daily</span>
-              </div>
-
-              {/* Items List */}
-              <div data-lenis-prevent className="flex-1 overflow-y-auto p-6 space-y-4">
-                {bucket.length === 0 ? (
-                  <div className="h-full flex flex-col items-center justify-center text-center py-12">
-                    <div className="w-20 h-20 rounded-full bg-lilac-pale border border-plum/15 flex items-center justify-center mb-4 text-plum ">
-                      <ShoppingBag className="w-9 h-9" />
-                    </div>
-                    <h3 className="text-lg font-medium text-ink mb-1">
-                      Your bucket is empty
-                    </h3>
-                    <p className="text-sm text-ink-soft max-w-xs mb-6">
-                      Add our Belgian Noir Ganache, Tres Leches tubs, or molten NYC cookies to your bucket.
-                    </p>
-                    <button
-                      onClick={() => setIsBucketOpen(false)}
-                      className="btn btn-primary"
-                    >
-                      Browse Delights
-                    </button>
-                  </div>
-                ) : (
-                  bucket.map((item) => (
-                    <div
-                      key={item.product.id}
-                      className="flex gap-4 p-3.5 rounded-2xl border border-plum/15 bg-lilac-mist hover:bg-white hover:border-plum/15 transition-all "
-                    >
-                      <div className="relative w-20 h-20 rounded-2xl overflow-hidden flex-shrink-0 bg-lilac-mist ">
-                        <ProductImage src={item.product.image} alt={item.product.name} sizes="80px" />
-                      </div>
-
-                      <div className="min-w-0 flex-1 flex flex-col justify-between">
-                        <div>
-                          <div className="flex items-start justify-between gap-1">
-                            <h4 className="text-sm font-medium text-ink leading-tight">
-                              {item.product.name}
-                            </h4>
-                            <button
-                              onClick={() => removeFromBucket(item.product.id)}
-                              className="text-ink-soft hover:text-rose-700 transition-colors p-1"
-                              title="Remove item"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                          <p className="text-sm text-ink-soft mt-0.5">
-                            {item.product.weight || item.product.categoryName} • Fresh Baked
-                          </p>
-                        </div>
-
-                        <div className="flex flex-wrap items-center justify-between gap-2 mt-2">
-                          {/* Quantity selector */}
-                          <div className="flex items-center border border-plum/15 rounded-2xl bg-white px-1.5 py-0.5 ">
-                            <button
-                              onClick={() =>
-                                updateQuantity(item.product.id, item.quantity - 1)
-                              }
-                              aria-label="Decrease quantity" className="w-8 h-8 flex items-center justify-center text-ink-soft hover:text-plum"
-                            >
-                              <Minus className="w-3 h-3" />
-                            </button>
-                            <span className="w-6 text-center text-sm font-medium text-ink">
-                              {item.quantity}
-                            </span>
-                            <button
-                              onClick={() =>
-                                updateQuantity(item.product.id, item.quantity + 1)
-                              }
-                              aria-label="Increase quantity" className="w-8 h-8 flex items-center justify-center text-ink-soft hover:text-plum"
-                            >
-                              <Plus className="w-3 h-3" />
-                            </button>
-                          </div>
-
-                          <span className="text-sm font-medium text-plum flex items-center gap-1">
-                            <Sparkles className="w-3 h-3 text-plum" />
-                            Handcrafted
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  ))
-                )}
-              </div>
-
-              {/* Footer Checkout CTA */}
-              {bucket.length > 0 && (
-                <div className="p-6 border-t border-plum/15 bg-lilac-mist space-y-4">
-                  <div className="space-y-1.5 text-sm text-ink-soft">
-                    <div className="flex justify-between">
-                      <span>Total Selected</span>
-                      <strong className="text-ink font-medium">
-                        {totalItems} {totalItems === 1 ? "Item" : "Items"}
-                      </strong>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Packaging</span>
-                      <span className="text-plum font-medium">
-                        Bespoke Insulated Box
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Dispatch</span>
-                      <span className="text-plum font-medium">
-                        Priority Same-Day
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Checkout CTA */}
-                  <Link
-                    href="/checkout"
-                    onClick={() => setIsBucketOpen(false)}
-                    className="btn btn-primary w-full"
-                  >
-                    <span>Proceed to Order Details</span>
-                    <ArrowRight className="w-4 h-4 text-lilac" />
-                  </Link>
-
-                  <div className="flex items-center justify-center gap-1.5 text-sm text-ink-soft font-medium">
-                    <ShieldCheck className="w-3.5 h-3.5 text-plum" />
-                    <span>COTHM Certified Quality Guarantee</span>
-                  </div>
-                </div>
-              )}
-            </motion.div>
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="bag-title"
+      aria-describedby="bag-description"
+      onCancel={(event) => { event.preventDefault(); close(); }}
+      onClose={() => { if (!dialogRef.current?.open) close(); }}
+      onClick={(event) => {
+        if (event.target !== event.currentTarget) return;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) close();
+      }}
+      className="fixed inset-y-0 right-0 m-0 ml-auto h-[100dvh] max-h-none w-full max-w-[30rem] overflow-hidden border-0 bg-cream p-0 text-ink shadow-2xl backdrop:bg-ink/45"
+    >
+      <div className="flex h-full flex-col">
+        <header className="flex items-start justify-between gap-4 border-b border-plum/10 px-6 py-6 sm:px-8">
+          <div>
+            <p className="eyebrow mb-2 text-plum">A little happiness to go</p>
+            <h2 id="bag-title" className="font-serif text-3xl">Your bakery bag <span className="font-sans text-base text-ink-soft">({totalItems})</span></h2>
+            <p id="bag-description" className="mt-2 text-sm text-ink-soft">Your favourites, made with a personal touch.</p>
           </div>
+          <button ref={closeRef} type="button" onClick={close} aria-label="Close bag" className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-lilac-pale"><X size={21} aria-hidden="true" /></button>
+        </header>
+
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-6 sm:px-8">
+          {bucket.length === 0 ? (
+            <div className="flex min-h-full flex-col items-center justify-center py-12 text-center">
+              <span className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-lilac-pale text-plum"><ShoppingBag size={32} strokeWidth={1.3} aria-hidden="true" /></span>
+              <h3 className="font-serif text-3xl">Something lovely awaits.</h3>
+              <p className="mb-7 mt-3 max-w-xs leading-relaxed text-ink-soft">Choose a homemade favourite from our menu to start your order.</p>
+              <Link href="/menu" onClick={close} className="btn btn-primary">Explore the menu</Link>
+            </div>
+          ) : (
+            <ul className="space-y-6">
+              {bucket.map(({ id, product, quantity, notes }) => (
+                <li key={id} className="border-b border-plum/10 pb-6 last:border-0">
+                  <div className="flex gap-4">
+                    <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-lilac-pale"><ProductImage src={product.image} alt={product.name} sizes="96px" /></div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start justify-between gap-1">
+                        <div>
+                          <h3 className="font-medium leading-snug">{product.name}</h3>
+                          <p className="mt-1 text-sm text-ink-soft">Price confirmed on WhatsApp</p>
+                        </div>
+                        <button type="button" onClick={() => removeFromBucket(id)} aria-label={`Remove ${product.name}`} className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-soft hover:bg-white hover:text-plum"><Trash2 size={16} aria-hidden="true" /></button>
+                      </div>
+                      <div className="mt-3 inline-flex items-center rounded-full border border-plum/15 bg-white">
+                        <button type="button" onClick={() => updateQuantity(id, quantity - 1)} aria-label={`Decrease ${product.name} quantity`} className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-lilac-mist"><Minus size={15} aria-hidden="true" /></button>
+                        <output className="min-w-7 text-center text-sm font-medium" aria-label={`${product.name} quantity`} aria-live="polite">{quantity}</output>
+                        <button type="button" onClick={() => updateQuantity(id, quantity + 1)} disabled={quantity >= BAG_QUANTITY_LIMIT} aria-label={`Increase ${product.name} quantity`} className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-lilac-mist disabled:cursor-not-allowed disabled:opacity-40"><Plus size={15} aria-hidden="true" /></button>
+                      </div>
+                    </div>
+                  </div>
+                  <label htmlFor={`bag-note-${id}`} className="mb-2 mt-4 block text-sm text-ink-soft">Any preferences? <span className="text-ink-soft">(optional)</span></label>
+                  <input id={`bag-note-${id}`} value={notes} onChange={(event) => updateNotes(id, event.target.value)} maxLength={ITEM_NOTE_LIMIT} placeholder="Size, portion or a little note…" className="field !min-h-11 !py-2.5" />
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-      )}
-    </AnimatePresence>
+
+        {bucket.length > 0 && (
+          <footer className="space-y-4 border-t border-plum/10 bg-white px-6 py-6 sm:px-8">
+            <div className="flex items-center justify-between text-sm"><span className="text-ink-soft">Selected for your order</span><strong className="font-medium">{totalItems} {totalItems === 1 ? "item" : "items"}</strong></div>
+            <Link href="/checkout" onClick={close} className="btn btn-primary w-full">Add your order details</Link>
+            <p className="flex gap-2 text-sm leading-relaxed text-ink-soft"><MessageCircle size={17} className="mt-0.5 shrink-0 text-plum" aria-hidden="true" />We’ll confirm sizes, prices and availability with you on WhatsApp.</p>
+          </footer>
+        )}
+      </div>
+    </dialog>
   );
 }
