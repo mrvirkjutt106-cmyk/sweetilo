@@ -1,149 +1,54 @@
 "use client";
-
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ChevronDown, Search, X } from "lucide-react";
-import ProductGrid from "@/components/ui/ProductGrid";
-import SectionHeading from "@/components/ui/SectionHeading";
-import Reveal from "@/components/ui/Reveal";
+import { Search, SlidersHorizontal, X } from "lucide-react";
+import Link from "next/link";
 import { CATEGORIES, PRODUCTS } from "@/data/data";
+import ProductCard from "@/components/ProductCard";
 
-const matches = (item, query) =>
-  [item.name, item.description, ...(item.ingredients || [])].some((text) =>
-    text.toLowerCase().includes(query)
-  );
-
-// Search, filter and sort over every product. `grouped` shows one section per
-// collection until the visitor searches, filters or sorts.
-export default function MenuBrowser({ grouped = false }) {
+export default function MenuBrowser() {
   const [category, setCategory] = useState("all");
   const [search, setSearch] = useState("");
-  const [sortBy, setSortBy] = useState("featured");
   const inputRef = useRef(null);
-
-  // The header search icon links here with #menu-search
   useEffect(() => {
-    const focusSearch = () => {
-      if (window.location.hash === "#menu-search") inputRef.current?.focus({ preventScroll: true });
-    };
+    const focusSearch = () => { if (window.location.hash === "#menu-search") inputRef.current?.focus(); };
     focusSearch();
     window.addEventListener("hashchange", focusSearch);
     return () => window.removeEventListener("hashchange", focusSearch);
   }, []);
-
   const query = search.trim().toLowerCase();
-  const products = useMemo(() => {
-    const list = PRODUCTS.filter(
-      (item) => (category === "all" || item.category === category) && (!query || matches(item, query))
-    );
-    if (sortBy === "rating") return list.sort((a, b) => b.rating - a.rating);
-    if (sortBy === "name") return list.sort((a, b) => a.name.localeCompare(b.name));
-    return list;
-  }, [category, query, sortBy]);
-
-  const reset = () => {
-    setSearch("");
-    setCategory("all");
-    setSortBy("featured");
-  };
-
-  const showGroups = grouped && category === "all" && !query && sortBy === "featured";
-  const chips = [{ id: "all", name: "All" }, ...CATEGORIES];
+  const products = useMemo(() => PRODUCTS.filter((product) => (category === "all" || product.category === category) && (!query || [product.name, product.categoryName, product.description, ...(product.keywords || [])].some((text) => text.toLowerCase().includes(query)))), [category, query]);
+  const reset = () => { setSearch(""); setCategory("all"); inputRef.current?.focus(); };
 
   return (
-    <section className="shell pb-16 pt-6 lg:pb-24">
-      <div id="menu-search" className="scroll-mt-28 flex flex-col gap-4 md:flex-row md:items-center">
-        <div className="relative flex-1">
-          <Search
-            className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-plum"
-            strokeWidth={1.5}
-          />
-          <input
-            ref={inputRef}
-            type="text"
-            aria-label="Search the menu"
-            placeholder="Search chocolate, rabri, pistachio…"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="field !rounded-full !pl-14 !pr-14"
-          />
-          {search && (
-            <button
-              type="button"
-              onClick={() => setSearch("")}
-              aria-label="Clear search"
-              className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-plum"
-            >
-              <X className="h-5 w-5" strokeWidth={1.5} />
-            </button>
-          )}
+    <section className="shell py-10 md:py-14" aria-label="Browse the Sweetilo menu">
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div id="menu-search" className="relative w-full scroll-mt-32 lg:max-w-[390px]">
+          <Search size={19} strokeWidth={1.5} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-soft" aria-hidden="true" />
+          <label htmlFor="product-search" className="sr-only">Search the menu</label>
+          <input ref={inputRef} id="product-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Find your homemade favourite…" className="field !rounded-full !pl-12 !pr-12 [&::-webkit-search-cancel-button]:appearance-none" />
+          {search && <button type="button" onClick={() => { setSearch(""); inputRef.current?.focus(); }} aria-label="Clear search" className="icon-button absolute right-1 top-1/2 -translate-y-1/2"><X size={18} /></button>}
         </div>
-        <div className="relative md:w-56">
-          <select
-            aria-label="Sort the menu"
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-            className="field cursor-pointer appearance-none !rounded-full !pl-5 !pr-12"
-          >
-            <option value="featured">Featured first</option>
-            <option value="rating">Top rated</option>
-            <option value="name">A to Z</option>
-          </select>
-          <ChevronDown className="pointer-events-none absolute right-5 top-1/2 h-4 w-4 -translate-y-1/2 text-plum" />
+        <p className="inline-flex items-center gap-2 text-sm text-ink-soft"><SlidersHorizontal size={15} aria-hidden="true" /> A small menu. Made with a lot of care.</p>
+      </div>
+      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+        {[{ id: "all", name: "Everything" }, ...CATEGORIES].map((item) => <button key={item.id} type="button" onClick={() => setCategory(item.id)} className={`chip ${category === item.id ? "chip-active" : ""}`} aria-pressed={category === item.id}>{item.name}</button>)}
+      </div>
+      <p className="mb-7 mt-8 text-sm text-ink-soft" aria-live="polite">{products.length} {products.length === 1 ? "homemade favourite" : "homemade favourites"}{query ? ` matching “${search.trim()}”` : ""}</p>
+      {products.length ? (
+        <div className="grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((product) => <ProductCard key={product.id} product={product} />)}
+          {!query && category === "all" && <div className="flex min-h-[360px] flex-col items-start justify-center rounded-3xl border border-plum/10 bg-lilac-mist p-8 md:p-10"><p className="eyebrow">Make it your own</p><h2 className="mt-4 font-serif text-4xl leading-tight">A cake as special<br />as your occasion.</h2><p className="mt-4 text-base leading-relaxed text-ink-soft">A birthday, a little milestone, or just because. Let&apos;s create something personal.</p><Link href="/custom-order" className="btn btn-primary mt-7">Plan a custom cake</Link></div>}
         </div>
-      </div>
-
-      <div className="mt-5 flex flex-wrap gap-2 max-sm:justify-center">
-        {chips.map((chip) => (
-          <button
-            key={chip.id}
-            type="button"
-            onClick={() => setCategory(chip.id)}
-            aria-pressed={category === chip.id}
-            className={`chip ${category === chip.id ? "chip-active" : ""}`}
-          >
-            {chip.name}
-            <span className="font-light">
-              {chip.id === "all" ? PRODUCTS.length : PRODUCTS.filter((p) => p.category === chip.id).length}
-            </span>
-          </button>
-        ))}
-      </div>
-
-      {showGroups ? (
-        CATEGORIES.map((cat) => {
-          const [first, ...rest] = cat.name.split(" ");
-          return (
-            <section key={cat.id} aria-label={cat.name} className="pt-16 lg:pt-20">
-              <Reveal>
-                <SectionHeading lead={first} lines={[rest.join(" ")]} className="mb-9">
-                  {cat.tagline}
-                </SectionHeading>
-              </Reveal>
-              <ProductGrid products={PRODUCTS.filter((p) => p.category === cat.id)} />
-            </section>
-          );
-        })
       ) : (
-        <div className="pt-10">
-          <p className="mb-7 text-[15px] text-ink-soft" aria-live="polite">
-            {products.length} {products.length === 1 ? "treat" : "treats"}
-            {query && ` for “${search.trim()}”`}
-          </p>
-          {products.length > 0 ? (
-            <ProductGrid products={products} />
-          ) : (
-            <div className="rounded-fold bg-lilac-mist px-6 py-20 text-center">
-              <h2 className="text-2xl tracking-[-0.02em]">Nothing matches that yet</h2>
-              <p className="mx-auto mt-2 max-w-sm text-ink-soft">
-                Try another flavour, or tell us what you have in mind as a custom order.
-              </p>
-              <button type="button" onClick={reset} className="btn btn-primary mt-6">
-                Show the full menu
-              </button>
-            </div>
-          )}
+        <div className="rounded-3xl bg-lilac-mist px-6 py-16 text-center">
+          <Search size={28} strokeWidth={1.25} className="mx-auto text-plum-mid" aria-hidden="true" />
+          <h2 className="mt-5 font-serif text-4xl">Let&apos;s find your favourite.</h2>
+          <p className="mx-auto mt-3 max-w-md text-ink-soft">Nothing matches this search. Try cakes, chicken bread, nuggets, fries, or brownies.</p>
+          <button type="button" className="btn btn-primary mt-7" onClick={reset}>Show the whole menu</button>
         </div>
       )}
+      <div className="mt-14 rounded-2xl border border-plum/10 bg-white p-6 text-sm leading-relaxed text-ink-soft sm:p-8"><span className="font-semibold text-ink">A personal touch, from the first hello.</span> Add your favourites to your bag and share your preferred date. We&apos;ll confirm portions, prices, and availability with you on WhatsApp. Please tell us about any allergies before ordering.</div>
+      <p className="mt-5 text-xs text-ink-soft">Images are illustrative. The final presentation of your homemade order may vary.</p>
     </section>
   );
 }

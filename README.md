@@ -1,125 +1,89 @@
-# 🍰 Sweetilo — Premium Homemade Cloud Bakehouse
+# Sweetilo — Homemade Bakery
 
-> **“Baked on Cloud9, delivered to your heart.”**  
-> A boutique homemade bakery prototype crafted with passion, featuring micro-batch cakes, molten cookies, dessert jars, and vintage bottled brews.
+**Baked on Cloud9, delivered to your heart.**
 
----
+A responsive storefront for Sweetilo, a homemade bakery in Lahore, Pakistan. The current menu focuses on **cakes, chicken bread, nuggets, fries, and brownies**.
 
-## 🌟 Overview
+## Experience
 
-**Sweetilo** is a web application prototype for a high-end homemade cloud bakery operating in **Lahore**. Certified by **COTHM** (College of Tourism & Hotel Management), Sweetilo balances traditional artisanal craftsmanship with a modern digital storefront experience.
+The site uses warm cream, Sweetilo purple, soft lavender, editorial serif headings, and generous product imagery. Customers can browse the menu, choose items for an order request, and continue the conversation with Sweetilo on WhatsApp.
 
----
+Prices, portions, availability, and delivery or collection details are confirmed with the bakery. A website request or a WhatsApp draft is not a confirmed order or a completed payment.
 
-## ✨ Key Features & Architecture
+## Stack
 
-### 1. Folded-Paper Home Page
-- Hero, page headers and section edges share one set of folded-paper shapes (`components/ui/Fold.js`).
-- Signature Collection fan (`components/SignatureCollection.js`), driven by `data/data.js`.
-- "Design Your Cake" section (`components/CakeStudio.js`): glaze, size and toppings with a live price, sent to WhatsApp.
+- Next.js 15 App Router and React 19
+- Tailwind CSS
+- Lucide icons
+- Shared catalog data and React context for the order bag
 
-### 2. Bespoke Custom Order Studio (`/custom-order`)
-- Comprehensive design & quote request form:
-  - Full Name & WhatsApp-preferred Contact Number
-  - Delivery Address across Lahore
-  - Desired Delivery Date with calendar picker and minimum 3-day notice validation
-  - Desired Delivery Time slot presets & custom time
-  - Product Type dropdown (Cakes, Cupcakes, Dessert Cups, Cookie Platters, Dessert Tables)
-  - Flavor Preferences with interactive selection pills + custom dietary notes
-  - Serving Size / Guest Headcount
-  - Reference Image Upload dropzone with live preview and removal
-- **Prominent Order Policies & Important Notes**:
-  - **Advance Notice**: All custom orders must be placed a maximum of 3 days prior to the desired delivery date.
-  - **Payment Requirement**: Custom orders are only confirmed upon full payment in advance.
-  - **Estimated Pricing Policy**: Initial payment is based on an estimated quote; final costs exceeding the estimate are settled by the customer, and any surplus is strictly refunded by Sweetilo.
-- Interactive submission flow with confetti celebration, unique Quote ID generation (`#SWQ-XXXXX`), and direct WhatsApp link to the Head Baker.
+See `package.json` and `package-lock.json` for the installed dependencies and exact versions.
 
-### 3. Navigation & Brand Identity
-- Sticky header with the official logo (`public/sweetilo-logo.png`, a trimmed web-size copy of `public/Official Logo.png`).
-- One palette in `tailwind.config.js`: logo purple (`plum`, `#500870`), its tints (`lilac`) and warm `cream`.
-- One type family, Hanken Grotesk. Shared `.btn`, `.chip`, `.field` and `.title` classes live in `app/globals.css`.
+## Local setup
 
-### 4. Floating Interactive Bucket (Cart) Drawer
-- Dynamic slide-over drawer powered by React Context (`BucketContext`).
-- Real-time quantity adjustments, custom order notes, complimentary greeting card personalization, and reservation flow.
-- Sitewide price removal in accordance with Sweetilo's bespoke artisanal consultation and reservation model.
+Use Node.js 20 or newer and npm 10 or newer.
 
-### 5. COTHM Baker Story & Brand Showcase (`/about`)
-- Highlights the founder's COTHM bakery credentials, artisanal ingredient sourcing (100% French grass-fed butter, Belgian couverture chocolate), and homemade philosophy.
-
----
-
-## 🛠️ Technology Stack
-
-- **Framework**: [Next.js 15](https://nextjs.org/) (App Router, React 19)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Celebrations**: [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti)
-- **Deployment**: [Vercel](https://vercel.com/)
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 18.18+ or 20+
-- npm, yarn, or pnpm
-
-### 1. Clone & Install
 ```bash
-git clone https://github.com/mrvirkjutt106-cmyk/sweetilo-prototype.git
-cd sweetilo-prototype
-npm install
-```
-
-### 2. Run Local Development Server
-```bash
+git clone https://github.com/mrvirkjutt106-cmyk/sweetilo.git
+cd sweetilo
+npm ci
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) to view the live prototype.
 
-### 3. Production Build
+Open [localhost:3000](http://localhost:3000).
+
+### Production
+
 ```bash
 npm run build
 npm run start
 ```
 
----
+The production server also uses port 3000 by default. Deployment is compatible with Vercel’s Next.js support.
 
-## 📦 Project Structure
+### Contact configuration
 
-```text
-sweetilo-prototype/
-├── app/
-│   ├── about/              # COTHM Baker story & vision page
-│   ├── category/[slug]/    # Dynamic category collections (cakes, cookies, cups, drinks)
-│   ├── checkout/           # Handcrafted reservation & quote dispatch
-│   ├── custom-order/       # Bespoke custom orders & specifications studio
-│   ├── menu/               # All-inclusive filterable menu
-│   ├── globals.css         # Global styling & design tokens
-│   ├── layout.js           # Root layout with Navbar, Footer & Bucket Context
-│   └── page.js             # Homepage with Hero Carousel & chef showcases
-├── components/
-│   ├── ui/                 # Fold shapes, page header, headings, product grid, reveal
-│   ├── SignatureCollection.js
-│   ├── Process.js
-│   ├── CakeStudio.js       # Cake options and price
-│   ├── MenuBrowser.js      # Search, filter and sort (menu + explore)
-│   ├── BucketSidebar.js    # Slide-over cart drawer
-│   ├── Footer.js
-│   ├── Navbar.js
-│   └── ProductCard.js
-├── context/
-│   └── BucketContext.js    # Global cart state & local storage synchronization
-├── data/
-│   └── data.js             # Product catalog, categories & heroFeaturedProducts
-├── public/
-│   └── Official Logo.png   # Brand mark asset
-└── tailwind.config.js      # Tailored brand color palette configuration
+The shared WhatsApp helper is in `lib/site.js`. To replace the existing business number, set the following in `.env.local` or the deployment environment, using an international number with digits only:
+
+```dotenv
+NEXT_PUBLIC_WHATSAPP_NUMBER=923008457933
 ```
 
----
+WhatsApp links contain a message for the customer to review and send. The website does not silently send messages.
 
-## 📄 License
-This project is an exclusive prototype developed for Sweetilo Homemade Bakehouse. All rights reserved.
+## Main routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Bakery introduction, product discovery, and ordering guidance |
+| `/menu` | The five-category menu |
+| `/category/[slug]` | Individual category pages |
+| `/custom-order` | A custom-cake request with date, servings, and design details |
+| `/checkout` | Review an order request before continuing to WhatsApp |
+| `/about` | The homemade bakery story |
+| `/reviews` | Share feedback directly through WhatsApp |
+
+The feedback page does not display fabricated reviews, ratings, or verification badges. It opens a draft message rather than pretending to publish feedback to a review service.
+
+## Project organization
+
+- `app/`: routes, shared layout, and global styles
+- `components/`: navigation, footer, menu, product, and order components
+- `context/`: shared order state
+- `data/data.js`: menu categories and products
+- `lib/site.js`: public contact helpers and formatting
+- `lib/order.js`: validated bag persistence, selection limits, local dates, and WhatsApp message builders
+- `public/`: brand and food artwork
+- `.agents/rules/sweetilo-brand.md`: current product and brand guidance
+
+## Content and image provenance
+
+The redesign retains existing Sweetilo logo and cake artwork from this repository. New food images are AI-generated illustrations of the menu categories; they are not photographs of actual fulfilled Sweetilo orders. Replace illustrative images with the bakery’s own accurate product photographs when available.
+
+Keep product descriptions, prices, portion sizes, delivery terms, opening hours, and dietary or ingredient claims grounded in information confirmed by the owner. Do not reintroduce the retired cookies, dessert cups, specialty drinks, or other old catalog categories without a new business brief.
+
+## Keeping the storefront current
+
+Update the shared catalog and contact helpers when the bakery changes its offerings or contact details. Current prices and portions can be added once supplied by the owner. The custom-cake form retains the existing three-day notice period; availability and fulfillment are confirmed in conversation.
+
+Bag selections are stored locally as product IDs, quantities, and notes. Distinct notes stay on separate lines, and retired products cannot reappear from old saved bags. Customer contact details are used to prepare a WhatsApp draft and are not stored as website orders.

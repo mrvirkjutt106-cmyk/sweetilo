@@ -1,519 +1,153 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import {
-  ShoppingBag,
-  ArrowLeft,
-  CheckCircle2,
-  Sparkles,
-  ShieldCheck,
-  Clock,
-  MapPin,
-  Heart,
-} from "lucide-react";
-import confetti from "canvas-confetti";
+import { ShoppingBag, MessageCircle, MapPin, Heart, Check } from "lucide-react";
 import { useBucket } from "@/context/BucketContext";
 import ProductImage from "@/components/ui/ProductImage";
+import { whatsappLink } from "@/lib/site";
+import { buildOrderMessage, cleanText, localDateAfter, subscribeToCalendarChange, validDateOnOrAfter, validPhone } from "@/lib/order";
 
+const initialDetails = { fullName: "", phone: "", date: "", fulfilment: "delivery", address: "", notes: "" };
+const getMinimumDate = () => localDateAfter();
+const getServerMinimumDate = () => "";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// SECURITY: Input sanitization helpers
-// All user-supplied fields are sanitized before being stored in state or
-// rendered into the DOM. React already escapes JSX text nodes, but we
-// additionally strip control characters and enforce length limits to prevent
-// resource exhaustion and future bugs if data is ever sent to a backend.
-// ─────────────────────────────────────────────────────────────────────────────
-const INPUT_LIMITS = {
-  fullName: 100,
-  phone:    30,
-  email:    254, // RFC 5321 max
-  address:  300,
-  notes:    500,
-};
-
-function sanitizeInput(value, maxLen = 200) {
-  if (typeof value !== "string") return "";
-  // Strip null bytes and ASCII control characters that are never valid in
-  // text fields but could be used for log injection or header injection.
-  return value.replace(/[\x00-\x1F\x7F]/g, "").slice(0, maxLen);
+function Field({ name, label, error, hint, multiline = false, ...props }) {
+  const Tag = multiline ? "textarea" : "input";
+  const id = `order-${name}`;
+  return (
+    <div>
+      <label htmlFor={id} className="label">{label}{props.required && <span aria-hidden="true" className="text-plum"> *</span>}</label>
+      <Tag {...props} id={id} name={name} aria-invalid={error ? "true" : undefined} aria-describedby={[hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined} className={`field ${error ? "!border-rose-600" : ""}`} />
+      {hint && <p id={`${id}-hint`} className="mt-2 text-sm leading-relaxed text-ink-soft">{hint}</p>}
+      {error && <p id={`${id}-error`} className="mt-2 text-sm text-rose-700">{error}</p>}
+    </div>
+  );
 }
 
-// Whitelisted city values — Lahore exclusive delivery
-const ALLOWED_CITIES = ["Lahore"];
-const ALLOWED_SLOTS  = ["express", "evening"];
-
-
 export default function CheckoutPage() {
-  const { bucket, totalItems, clearBucket } = useBucket();
+  const { bucket, hydrated, totalItems, setIsBucketOpen } = useBucket();
+  const [details, setDetails] = useState(initialDetails);
+  const [errors, setErrors] = useState({});
+  const minimumDate = useSyncExternalStore(subscribeToCalendarChange, getMinimumDate, getServerMinimumDate);
+  const [prepared, setPrepared] = useState(null);
 
-  // Form states
-  const [formData, setFormData] = useState({
-    fullName: "Ayesha Khan",
-    phone: "0300 8472910",
-    email: "ayesha.khan@example.com",
-    city: "Lahore",
-    address: "House 42, Street 8, Sector Y, DHA Phase 3",
-    deliverySlot: "express",
-    notes: "Please pack with extra ribbon, it's an anniversary treat!",
-    includeSparkler: true,
-  });
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [orderComplete, setOrderComplete] = useState(null);
-
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-
-    if (type === "checkbox") {
-      setFormData((prev) => ({ ...prev, [name]: checked }));
-      return;
-    }
-
-    // ── SECURITY: Sanitize every text input before storing in state ──────
-    // Enforce per-field length limits and strip control characters.
-    const maxLen = INPUT_LIMITS[name] ?? 200;
-    const sanitized = sanitizeInput(value, maxLen);
-    setFormData((prev) => ({ ...prev, [name]: sanitized }));
+  const onChange = (event) => {
+    const { name, value } = event.target;
+    setDetails((current) => ({ ...current, [name]: value }));
+    setErrors((current) => ({ ...current, [name]: undefined, ...(name === "fulfilment" && value === "pickup" ? { address: undefined } : {}) }));
+    setPrepared(null);
   };
 
-  const handlePlaceOrder = (e) => {
-    e.preventDefault();
-
-    // ── SECURITY: Server-side-style validation on the client ─────────────
-    // In production this validation MUST also run on the server/API route.
-    // Whitelist city and deliverySlot to prevent arbitrary values entering state.
-    const safeCity = ALLOWED_CITIES.includes(formData.city) ? formData.city : "Lahore";
-    const safeSlot = ALLOWED_SLOTS.includes(formData.deliverySlot) ? formData.deliverySlot : "express";
-
-    const sanitizedData = {
-      fullName:        sanitizeInput(formData.fullName,  INPUT_LIMITS.fullName),
-      phone:           sanitizeInput(formData.phone,     INPUT_LIMITS.phone),
-      email:           sanitizeInput(formData.email,     INPUT_LIMITS.email),
-      city:            safeCity,
-      address:         sanitizeInput(formData.address,   INPUT_LIMITS.address),
-      deliverySlot:    safeSlot,
-      notes:           sanitizeInput(formData.notes,     INPUT_LIMITS.notes),
-      includeSparkler: Boolean(formData.includeSparkler),
+  const submit = (event) => {
+    event.preventDefault();
+    if (!bucket.length) return;
+    const safe = {
+      fullName: cleanText(details.fullName, 100), phone: cleanText(details.phone, 30),
+      date: details.date, fulfilment: details.fulfilment === "pickup" ? "pickup" : "delivery",
+      address: cleanText(details.address, 300), notes: cleanText(details.notes, 500),
     };
-
-    if (!sanitizedData.fullName || !sanitizedData.phone || !sanitizedData.address) {
-      // Form-level HTML validation should catch this, but we guard defensively.
+    const nextErrors = {};
+    if (safe.fullName.length < 2) nextErrors.fullName = "Please enter your name.";
+    if (!validPhone(safe.phone)) nextErrors.phone = "Please enter a valid phone number, including your area or country code.";
+    if (!validDateOnOrAfter(safe.date, localDateAfter())) nextErrors.date = "Please choose today or a future date. Availability will be confirmed.";
+    if (safe.fulfilment === "delivery" && safe.address.length < 8) nextErrors.address = "Please add your street address and area so we can check delivery.";
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length) {
+      document.getElementById(`order-${Object.keys(nextErrors)[0]}`)?.focus();
       return;
     }
-
-    setIsSubmitting(true);
-
-    setTimeout(() => {
-      setIsSubmitting(false);
-
-      // ── SECURITY: Use crypto.randomUUID() for order IDs ─────────────────
-      // Math.random() produces predictable values; cryptographically random
-      // UUIDs make order IDs unguessable and prevent IDOR enumeration.
-      const rawUUID = (
-        typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-          ? crypto.randomUUID()
-          : `${Date.now()}-${Math.random().toString(36).slice(2)}`
-      );
-      const orderId = `SW-${rawUUID.replace(/-/g, "").slice(0, 10).toUpperCase()}`;
-
-      const generatedOrder = {
-        orderId,
-        items: [...bucket],
-        customer: sanitizedData,   // use the sanitized copy, not raw formData
-        date: new Date().toLocaleString(),
-      };
-      setOrderComplete(generatedOrder);
-      window.scrollTo(0, 0);
-
-      // Confetti celebration
-      try {
-        confetti({
-          particleCount: 130,
-          spread: 80,
-          origin: { y: 0.6 },
-          colors: ["#500870", "#74409A", "#C9ABDD", "#F5EFF9"],
-        });
-      } catch { /* ignore confetti errors */ }
-
-      clearBucket();
-    }, 1200);
+    const url = whatsappLink(buildOrderMessage(bucket, safe));
+    setPrepared({ url, signature: JSON.stringify({ bucket, details }) });
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
+  if (!hydrated) return <section className="shell py-24"><p role="status" className="text-ink-soft">Getting your bag ready…</p></section>;
 
-  // If order complete modal
-  if (orderComplete) {
-    return (
-      <div className="min-h-[80vh] py-16 flex items-center justify-center px-2 sm:px-4">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="max-w-lg w-full bg-white rounded-card p-5 sm:p-10 shadow-paper border border-plum/15 text-center relative overflow-hidden"
-        >
-          <div className="w-20 h-20 rounded-full bg-lilac-pale text-plum flex items-center justify-center mx-auto mb-6 ">
-            <CheckCircle2 className="w-10 h-10 text-plum" />
-          </div>
+  if (!bucket.length) return (
+    <section className="shell flex min-h-[65vh] flex-col items-center justify-center py-20 text-center">
+      <span className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-lilac-pale text-plum"><ShoppingBag size={32} strokeWidth={1.3} aria-hidden="true" /></span>
+      <p className="eyebrow mb-3 text-plum">Your homemade favourites</p>
+      <h1 className="title">Let’s fill your bakery bag.</h1>
+      <p className="mb-8 mt-5 max-w-md leading-relaxed text-ink-soft">Cakes, chicken bread, nuggets, fries or brownies. Pick something you love, and we’ll take it from there.</p>
+      <Link href="/menu" className="btn btn-primary">Explore the menu</Link>
+    </section>
+  );
 
-          <span className="text-sm font-medium text-plum">
-            Baked on Cloud9 • Dispatched
-          </span>
-          <h1 className="text-3xl font-medium text-ink mt-1 mb-2">
-            Order Confirmed!
-          </h1>
-          <p className="text-sm text-ink-soft max-w-sm mx-auto mb-6 leading-relaxed">
-            Your sweet treats are officially in the oven. Our COTHM certified bakers are preparing your micro-batch packaging right now.
-          </p>
-
-          <div className="bg-lilac-mist rounded-2xl p-4 text-left text-sm space-y-2 mb-6 border border-plum/15">
-            <div className="flex justify-between">
-              <span className="text-ink-soft">Order ID:</span>
-              <strong className="text-plum font-mono text-sm">{orderComplete.orderId}</strong>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-ink-soft">Recipient:</span>
-              <strong className="text-ink">
-                {orderComplete.customer.fullName} ({orderComplete.customer.city})
-              </strong>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-ink-soft">Delivery Address:</span>
-              <span className="text-ink text-right line-clamp-1 max-w-[240px]">
-                {orderComplete.customer.address}
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-ink-soft">Estimated Dispatch:</span>
-              <strong className="text-plum font-medium">35 – 45 Minutes</strong>
-            </div>
-            <div className="flex justify-between pt-2 border-t border-plum/15 font-medium text-sm text-ink">
-              <span>Items in Batch:</span>
-              <span className="text-plum font-medium">
-                {orderComplete.items.reduce((s, i) => s + i.quantity, 0)} Handcrafted Treats
-              </span>
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            <Link
-              href="/"
-              className="btn btn-primary w-full"
-            >
-              Back to Home
-            </Link>
-            <Link
-              href="/about"
-              className="btn btn-outline w-full"
-            >
-              Read Our Baker Story
-            </Link>
-          </div>
-        </motion.div>
-      </div>
-    );
-  }
-
-  // If empty bucket
-  if (bucket.length === 0) {
-    return (
-      <div className="min-h-[70vh] py-16 flex flex-col items-center justify-center px-2 sm:px-4 text-center">
-        <div className="w-20 h-20 rounded-full bg-lilac-pale text-plum flex items-center justify-center mb-6">
-          <ShoppingBag className="w-10 h-10" />
-        </div>
-        <h1 className="text-3xl font-medium text-ink mb-2">
-          Your Bakery Bucket is Empty
-        </h1>
-        <p className="text-ink-soft text-sm max-w-sm mb-6">
-          You haven&apos;t selected any cakes, cookies, or dessert cups yet. Choose your favorites to place your order.
-        </p>
-        <Link
-          href="/"
-          className="btn btn-primary"
-        >
-          Explore Collections
-        </Link>
-      </div>
-    );
-  }
-
+  const showPrepared = prepared?.signature === JSON.stringify({ bucket, details });
   return (
-    <div className="py-10 md:py-16 min-h-screen">
-      <div className="shell">
-        {/* Back Link */}
-        <div className="mb-6">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft hover:text-plum transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Continue Browsing</span>
-          </Link>
+    <div className="shell py-10 sm:py-16">
+      <Link href="/menu" className="text-sm font-medium text-plum underline underline-offset-4">Back to the menu</Link>
+      <header className="mb-10 mt-8 max-w-2xl">
+        <p className="eyebrow mb-3 text-plum">From our home to yours</p>
+        <h1 className="title">Make it your order.</h1>
+        <p className="mt-5 text-lg leading-relaxed text-ink-soft">A few details help us get everything just right. We’ll talk through the final details with you on WhatsApp.</p>
+      </header>
+
+      <form noValidate onSubmit={submit} className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-12">
+        <div className="space-y-6">
+          <section aria-labelledby="contact-heading" className="rounded-2xl border border-plum/10 bg-white p-6 sm:p-8">
+            <h2 id="contact-heading" className="mb-2 font-serif text-2xl">Who are we baking for?</h2>
+            <p className="mb-6 text-sm text-ink-soft">Fields marked * are required.</p>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Field name="fullName" label="Your name" required autoComplete="name" maxLength={100} value={details.fullName} onChange={onChange} error={errors.fullName} placeholder="Your full name" />
+              <Field name="phone" label="Phone number" type="tel" required autoComplete="tel" inputMode="tel" maxLength={30} value={details.phone} onChange={onChange} error={errors.phone} placeholder="03XX XXXXXXX" />
+            </div>
+          </section>
+
+          <section aria-labelledby="when-heading" className="rounded-2xl border border-plum/10 bg-white p-6 sm:p-8">
+            <h2 id="when-heading" className="mb-6 font-serif text-2xl">When and where?</h2>
+            <Field name="date" label="Preferred date" type="date" required min={minimumDate || undefined} value={details.date} onChange={onChange} error={errors.date} hint="This is your preferred date. We’ll confirm availability and timing on WhatsApp." />
+            <fieldset className="mt-6">
+              <legend className="label">How would you like your order?</legend>
+              <div className="grid gap-3 min-[380px]:grid-cols-2">
+                {[{ value: "delivery", label: "Delivery request", icon: MapPin }, { value: "pickup", label: "Pickup request", icon: ShoppingBag }].map(({ value, label, icon: Icon }) => (
+                  <label key={value} className={`flex min-h-16 cursor-pointer items-center gap-3 rounded-xl border p-4 text-sm font-medium transition-colors ${details.fulfilment === value ? "border-plum bg-lilac-mist text-plum" : "border-plum/15 text-ink-soft hover:border-plum/40"}`}>
+                    <input type="radio" name="fulfilment" value={value} checked={details.fulfilment === value} onChange={onChange} className="h-4 w-4 shrink-0 accent-plum" />
+                    <Icon size={17} className="hidden shrink-0 sm:block" aria-hidden="true" />{label}
+                  </label>
+                ))}
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-ink-soft">Delivery availability and fees, or pickup arrangements, will be confirmed with you.</p>
+            </fieldset>
+            {details.fulfilment === "delivery" && <div className="mt-6"><Field name="address" label="Delivery address and area" multiline rows={3} required autoComplete="street-address" maxLength={300} value={details.address} onChange={onChange} error={errors.address} placeholder="House or apartment, street, area and city" /></div>}
+          </section>
+
+          <section aria-labelledby="notes-heading" className="rounded-2xl border border-plum/10 bg-white p-6 sm:p-8">
+            <h2 id="notes-heading" className="mb-5 font-serif text-2xl">The little details.</h2>
+            <Field name="notes" label="Portion sizes, allergies or a special note" multiline rows={4} maxLength={500} value={details.notes} onChange={onChange} placeholder="Tell us the sizes you need, a cake message, or anything else we should know." hint="Please mention any allergies before confirming your order. We’ll discuss what we can accommodate." />
+            <p className="mt-5 text-sm leading-relaxed text-ink-soft">Planning a detailed cake design? <Link href="/custom-order" className="font-medium text-plum underline underline-offset-4">Use our custom cake request.</Link></p>
+          </section>
         </div>
 
-        <div className="mb-10">
-          <p className="eyebrow text-ink-soft">Almost there</p>
-          <h1 className="title mt-2">
-            Your <em>Order</em>
-          </h1>
-        </div>
-
-        {/* 2-Column Split: Form Left, Sticky Summary Right */}
-        <form onSubmit={handlePlaceOrder} className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Left Form: Details */}
-          <div className="lg:col-span-7 space-y-8">
-            {/* Step 1: Customer Contact */}
-            <div className="bg-white rounded-card p-4 sm:p-8 border border-plum/15 space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b max-sm:justify-center border-plum/15">
-                <span className="w-7 h-7 rounded-full bg-plum text-white text-sm font-medium flex items-center justify-center">
-                  1
-                </span>
-                <h3 className="text-lg font-medium text-ink">
-                  Contact Information
-                </h3>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="label">
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    name="fullName"
-                    required
-                    value={formData.fullName}
-                    onChange={handleChange}
-                    className="field"
-                  />
-                </div>
-
-                <div>
-                  <label className="label">
-                    Phone (WhatsApp updates) *
-                  </label>
-                  <input
-                    type="text"
-                    name="phone"
-                    required
-                    value={formData.phone}
-                    onChange={handleChange}
-                    className="field"
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className="label">
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="field"
-                  />
-                </div>
-              </div>
+        <aside className="lg:sticky lg:top-28">
+          <div className="overflow-hidden rounded-2xl border border-plum/10 bg-white">
+            <div className="flex items-center justify-between gap-3 border-b border-plum/10 px-6 py-5 sm:px-8">
+              <h2 className="font-serif text-2xl">Your lovely selection</h2>
+              <button type="button" onClick={() => setIsBucketOpen(true)} className="min-h-11 text-sm font-medium text-plum underline underline-offset-4">Edit bag</button>
             </div>
-
-            {/* Step 2: Delivery Destination */}
-            <div className="bg-white rounded-card p-4 sm:p-8 border border-plum/15 space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b max-sm:justify-center border-plum/15">
-                <span className="w-7 h-7 rounded-full bg-plum text-white text-sm font-medium flex items-center justify-center">
-                  2
-                </span>
-                <h3 className="text-lg font-medium text-ink">
-                  Delivery Destination
-                </h3>
+            <div className="px-6 py-6 sm:px-8">
+              <ul className="space-y-5">
+                {bucket.map(({ id, product, quantity, notes }) => (
+                  <li key={id} className="flex items-start gap-4">
+                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-cream"><ProductImage src={product.image} alt={product.name} sizes="64px" /></div>
+                    <div className="min-w-0 flex-1 py-1"><h3 className="font-medium">{product.name}</h3><p className="mt-1 text-sm text-ink-soft">Quantity: {quantity}</p>{notes && <p className="mt-2 break-words text-sm leading-relaxed text-ink-soft">{notes}</p>}</div>
+                  </li>
+                ))}
+              </ul>
+              <div className="mb-6 mt-6 space-y-3 border-t border-plum/10 pt-5 text-sm">
+                <div className="flex justify-between"><span className="text-ink-soft">Items selected</span><span className="font-medium">{totalItems}</span></div>
+                <div className="flex justify-between gap-4"><span className="text-ink-soft">Your total</span><span className="text-right font-medium text-plum">Confirmed on WhatsApp</span></div>
               </div>
-
-              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-lilac-pale border border-plum/15 text-sm font-medium text-plum">
-                <MapPin className="w-4 h-4 text-plum shrink-0" />
-                <span>Delivering across all areas of Lahore (DHA, Gulberg, Model Town, Bahria & more)</span>
-              </div>
-
-              <div>
-                <label className="label">
-                  Complete Street Address (House/Apartment, Phase/Block) *
-                </label>
-                <textarea
-                  name="address"
-                  rows={2}
-                  required
-                  value={formData.address}
-                  onChange={handleChange}
-                  className="field"
-                />
-              </div>
-
-              <div>
-                <label className="label">
-                  Special Instructions (e.g. Cake Message, Ring Bell)
-                </label>
-                <input
-                  type="text"
-                  name="notes"
-                  value={formData.notes}
-                  onChange={handleChange}
-                  placeholder="e.g. Write 'Happy Birthday Sarah' on the greeting note"
-                  className="field"
-                />
-              </div>
+              {Object.values(errors).some(Boolean) && <p role="alert" className="mb-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700">Please check the highlighted details before continuing.</p>}
+              <button type="submit" className="btn btn-primary w-full"><MessageCircle size={19} aria-hidden="true" />Continue on WhatsApp</button>
+              <p className="mt-4 text-sm leading-relaxed text-ink-soft">WhatsApp opens with your request ready to send. Your order is confirmed only after we agree the details, total and payment with you.</p>
+              {showPrepared && <div role="status" className="mt-5 rounded-xl border border-plum/15 bg-lilac-mist p-4 text-sm leading-relaxed"><p className="mb-2 flex items-center gap-2 font-medium text-plum"><Check size={17} aria-hidden="true" />Your request is ready to send.</p><p>Press Send in WhatsApp to share it with us. If a new tab didn’t open, <a href={prepared.url} target="_blank" rel="noopener noreferrer" className="font-medium text-plum underline underline-offset-4">open WhatsApp here.</a></p></div>}
             </div>
-
-            {/* Step 3: Delivery Window & Add-ons */}
-            <div className="bg-white rounded-card p-4 sm:p-8 border border-plum/15 space-y-4">
-              <div className="flex items-center gap-3 pb-3 border-b max-sm:justify-center border-plum/15">
-                <span className="w-7 h-7 rounded-full bg-plum text-white text-sm font-medium flex items-center justify-center">
-                  3
-                </span>
-                <h3 className="text-lg font-medium text-ink">
-                  Delivery Slot & Celebration Kit
-                </h3>
-              </div>
-
-              <div className="space-y-2">
-                <label className="flex items-center gap-3 p-3.5 rounded-2xl border border-plum/15 bg-lilac-mist hover:bg-lilac-pale cursor-pointer">
-                  <input
-                    type="radio"
-                    name="deliverySlot"
-                    value="express"
-                    checked={formData.deliverySlot === "express"}
-                    onChange={handleChange}
-                    className="accent-plum"
-                  />
-                  <div className="text-sm">
-                    <strong className="text-ink">
-                      Cloud9 Priority Dispatch (45 – 60 Mins)
-                    </strong>
-                    <p className="text-ink-soft text-sm">
-                      Dispatched straight from our nearest bakehouse oven.
-                    </p>
-                  </div>
-                </label>
-
-                <label className="flex items-center gap-3 p-3.5 rounded-2xl border border-plum/15 bg-lilac-mist hover:bg-lilac-pale cursor-pointer">
-                  <input
-                    type="radio"
-                    name="deliverySlot"
-                    value="evening"
-                    checked={formData.deliverySlot === "evening"}
-                    onChange={handleChange}
-                    className="accent-plum"
-                  />
-                  <div className="text-sm">
-                    <strong className="text-ink">
-                      Evening Celebration Slot (7:00 PM – 9:00 PM)
-                    </strong>
-                    <p className="text-ink-soft text-sm">
-                      Perfect for dinner parties and surprise gifts.
-                    </p>
-                  </div>
-                </label>
-              </div>
-
-              {/* Sparkler & Card Addon */}
-              <div className="pt-2">
-                <label className="flex items-center gap-3 p-3.5 rounded-2xl bg-lilac-pale border border-plum/15 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    name="includeSparkler"
-                    checked={formData.includeSparkler}
-                    onChange={handleChange}
-                    className="w-4 h-4 rounded accent-plum"
-                  />
-                  <div className="text-sm">
-                    <strong className="text-plum block">
-                      Complimentary Gold Sparkler Candle + Handwritten Greeting Card
-                    </strong>
-                    <p className="text-ink-soft text-sm">
-                      Includes 1 smokeless gold celebration fountain sparkler and custom calligraphy card.
-                    </p>
-                  </div>
-                </label>
-              </div>
-            </div>
+            <p className="flex items-center justify-center gap-2 bg-cream px-5 py-4 text-sm text-plum"><Heart size={16} strokeWidth={1.5} aria-hidden="true" />Made at home. Shared with love.</p>
           </div>
-
-          {/* Right Summary (Sticky, NO PRICES) */}
-          <div className="lg:col-span-5">
-            <div className="sticky top-24 space-y-6">
-              <div className="bg-white rounded-card p-4 sm:p-8 border border-plum/15 shadow-paper space-y-5">
-                <div className="flex items-center justify-between pb-3 border-b border-plum/15">
-                  <h3 className="text-xl font-medium text-ink">
-                    Order Summary
-                  </h3>
-                  <span className="text-sm bg-lilac-pale text-plum font-medium px-2.5 py-1 rounded-full border border-plum/15">
-                    {totalItems} Delights
-                  </span>
-                </div>
-
-                {/* Items preview list */}
-                <div className="max-h-72 overflow-y-auto space-y-3 pr-1">
-                  {bucket.map((item) => (
-                    <div
-                      key={item.product.id}
-                      className="flex items-center gap-3 text-sm"
-                    >
-                      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl">
-                        <ProductImage src={item.product.image} alt={item.product.name} sizes="48px" />
-                      </div>
-                      <div className="flex-1">
-                        <h4 className="font-medium text-ink line-clamp-1">
-                          {item.product.name}
-                        </h4>
-                        <span className="text-ink-soft text-sm">
-                          Qty: {item.quantity} • {item.product.categoryName}
-                        </span>
-                      </div>
-                      <span className="text-sm font-medium text-plum">
-                        Micro-Batch
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Packaging & Service Specs */}
-                <div className="space-y-2 text-sm border-t border-plum/15 pt-4 text-ink-soft">
-                  <div className="flex justify-between">
-                    <span>Packaging</span>
-                    <strong className="text-ink">Insulated Cooling Tote</strong>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Dispatch Mode</span>
-                    <strong className="text-plum">Priority Handcrafted</strong>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Baker Standard</span>
-                    <strong className="text-plum">COTHM Certified</strong>
-                  </div>
-                </div>
-
-                {/* Place Order CTA Button */}
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="btn btn-primary w-full"
-                >
-                  {isSubmitting ? (
-                    <span className="animate-pulse">Placing Bakery Order...</span>
-                  ) : (
-                    <>
-                      <Sparkles className="w-4 h-4 text-lilac" />
-                      <span>Confirm & Place Order</span>
-                    </>
-                  )}
-                </button>
-
-                <div className="flex items-center justify-center gap-2 text-sm text-ink-soft pt-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-plum" />
-                  <span>100% Satisfaction Guarantee • Fresh Baked Promise</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </form>
-      </div>
+        </aside>
+      </form>
     </div>
   );
 }

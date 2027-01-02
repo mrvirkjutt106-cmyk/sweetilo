@@ -1,63 +1,38 @@
 "use client";
 
-import { useState } from "react";
-import { Check, Plus, Star } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { Check, Plus } from "lucide-react";
 import { useBucket } from "@/context/BucketContext";
 import ProductImage from "@/components/ui/ProductImage";
-import { formatPrice } from "@/lib/site";
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, compact = false }) {
   const { addToBucket } = useBucket();
-  const [isAdded, setIsAdded] = useState(false);
-
-  const handleAdd = () => {
-    addToBucket(product, 1);
-    setIsAdded(true);
-    setTimeout(() => setIsAdded(false), 1400);
-  };
+  const [added, setAdded] = useState(false);
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  function add() {
+    const result = addToBucket(product, 1);
+    if (!result?.success) { setAdded(false); return; }
+    setAdded(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setAdded(false), 1800);
+  }
 
   return (
     <article className="group flex h-full flex-col">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-fold bg-lilac-pale">
-        <ProductImage
-          src={product.image}
-          alt={product.name}
-          sizes="(min-width: 1280px) 300px, (min-width: 768px) 32vw, 48vw"
-          className="transition-transform duration-1000 ease-fold group-hover:scale-105"
-        />
-        {product.badge && (
-          <span className="absolute right-3 top-3 max-w-[70%] truncate rounded-full bg-cream px-3 py-1 text-xs font-medium text-plum">
-            {product.badge}
-          </span>
-        )}
-      </div>
-
-      <div className="flex flex-1 flex-col px-1 pt-4">
-        <h3 className="text-base font-medium leading-snug tracking-[-0.01em] text-ink sm:text-lg">
-          {product.name}
-        </h3>
-        <p className="mt-1.5 hidden text-sm leading-relaxed text-ink-soft sm:line-clamp-2">
-          {product.description}
-        </p>
-        <p className="mt-2 flex flex-wrap items-center gap-x-1.5 max-sm:justify-center text-xs text-ink-soft sm:text-sm">
-          <Star className="h-3.5 w-3.5 fill-plum text-plum" aria-hidden="true" />
-          <span className="sr-only">Rated</span>
-          {product.rating} ({product.reviewsCount})
-          <span className="hidden sm:inline">· {product.prepTime}</span>
-        </p>
-
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4 max-sm:justify-center max-sm:gap-x-3">
-          <span className="text-base font-medium text-plum sm:text-lg">
-            {product.price ? formatPrice(product.price) : "On request"}
-          </span>
-          <button
-            type="button"
-            onClick={handleAdd}
-            aria-label={`Add ${product.name} to bucket`}
-            className="btn btn-primary !min-h-[44px] !gap-2 !px-4 !py-2 !text-sm sm:!px-5"
-          >
-            {isAdded ? "Added" : "Add"}
-            {isAdded ? <Check className="h-4 w-4" strokeWidth={1.75} /> : <Plus className="h-4 w-4" strokeWidth={1.75} />}
+      <Link href={`/category/${product.category}`} className={`photo-frame block rounded-[22px] ${compact ? "aspect-[4/4.5]" : "aspect-[4/3.5]"}`} aria-label={`Explore ${product.categoryName}`}>
+        <ProductImage src={product.image} alt={product.name} sizes={compact ? "(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"} className="menu-photo" />
+        {!compact && product.badge && <span className="absolute left-4 top-4 rounded-full bg-cream/95 px-3 py-1.5 text-xs font-medium text-plum">{product.badge}</span>}
+      </Link>
+      <div className="flex flex-1 flex-col pt-5">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-plum-mid">{product.kind === "sweet" ? "Something sweet" : "Something savoury"}</p>
+        <h3 className={`mt-1 font-serif font-medium leading-tight tracking-[-0.02em] ${compact ? "text-[26px]" : "text-[31px]"}`}><Link href={`/category/${product.category}`} className="transition-colors hover:text-plum">{product.name}</Link></h3>
+        <p className={`mt-2 leading-relaxed text-ink-soft ${compact ? "text-sm" : "text-base"}`}>{compact ? product.shortDescription : product.description}</p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
+          <span className="text-xs text-ink-soft">Price on request</span>
+          <button type="button" onClick={add} aria-label={`Add ${product.name} to your bag`} className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${added ? "border-plum bg-plum text-white" : "border-plum/25 text-plum hover:border-plum hover:bg-plum hover:text-white"}`}>
+            {added ? <Check size={16} aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}{added ? "Added" : "Add"}
           </button>
         </div>
       </div>
